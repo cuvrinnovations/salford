@@ -89,14 +89,14 @@ export default function FeaturesStepsSection() {
                   onClick={() => setActiveStep(idx)}
                   className={`w-full text-left p-5 rounded-2xl transition-all duration-300 border flex items-center justify-between ${
                     isActive
-                      ? 'bg-[#052424] text-white border-orange-500/50 shadow-xl shadow-orange-500/10 scale-[1.02]'
+                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-orange-500/25 scale-[1.02]'
                       : 'bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 border-white/10 hover:border-white/20'
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
                       className={`text-2xl font-black font-mono transition-colors ${
-                        isActive ? 'text-orange-400' : 'text-slate-500'
+                        isActive ? 'text-white' : 'text-slate-500'
                       }`}
                     >
                       {step.num}
@@ -104,7 +104,7 @@ export default function FeaturesStepsSection() {
                     <div>
                       <span
                         className={`text-[10px] font-mono tracking-widest uppercase block ${
-                          isActive ? 'text-slate-300' : 'text-slate-500'
+                          isActive ? 'text-white/80' : 'text-slate-500'
                         }`}
                       >
                         {step.label}
@@ -117,7 +117,7 @@ export default function FeaturesStepsSection() {
 
                   <ChevronRight
                     className={`w-5 h-5 transition-transform ${
-                      isActive ? 'rotate-90 text-orange-400' : 'text-slate-500'
+                      isActive ? 'rotate-90 text-white' : 'text-slate-500'
                     }`}
                   />
                 </button>
@@ -137,31 +137,31 @@ export default function FeaturesStepsSection() {
                 {/* Header */}
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-orange-400 font-mono text-xs font-bold uppercase tracking-wider">
+                    <span className="px-3.5 py-1.5 rounded-full bg-black/40 border border-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider">
                       Step {steps[activeStep].num} • {steps[activeStep].label}
                     </span>
-                    <span className="text-xs font-mono text-emerald-400 font-bold">
+                    <span className="text-xs font-mono text-white font-bold drop-shadow-sm">
                       ● {steps[activeStep].metric}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug drop-shadow-sm">
                     {steps[activeStep].title}
                   </h3>
 
-                  <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-sans">
+                  <p className="mt-4 text-white/90 text-sm sm:text-base leading-relaxed max-w-xl font-sans font-medium">
                     {steps[activeStep].description}
                   </p>
                 </div>
 
                 {/* Step Stats and Metrics Grid */}
-                <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-3">
+                <div className="mt-8 pt-6 border-t border-white/20 flex flex-wrap gap-3">
                   {steps[activeStep].stats.map((stat, i) => (
                     <span
                       key={i}
-                      className="px-3.5 py-1.5 rounded-xl bg-white/[0.08] border border-white/15 text-xs font-mono text-white flex items-center gap-2"
+                      className="px-3.5 py-1.5 rounded-xl bg-black/30 border border-white/20 text-xs font-mono text-white flex items-center gap-2"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-white" />
                       <span>{stat}</span>
                     </span>
                   ))}

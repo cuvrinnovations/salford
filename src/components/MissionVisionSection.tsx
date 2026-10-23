@@ -166,11 +166,11 @@ export default function MissionVisionSection() {
                       max="10"
                       value={safetyPriority}
                       onChange={(e) => setSafetyPriority(Number(e.target.value))}
-                      className="w-full h-1.5 bg-[#052424]/20 rounded-lg appearance-none cursor-pointer accent-[#052424]"
+                      className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500"
                     />
                     <div className="flex justify-between items-center text-[10px] sm:text-xs font-mono font-bold text-[#052424]/60 mt-2">
                       <span>1 - LOW</span>
-                      <span className="text-[#052424] bg-[#052424]/5 px-2 py-0.5 rounded">
+                      <span className="text-orange-600 bg-orange-50 font-bold px-2 py-0.5 rounded border border-orange-200">
                         {safetyPriority} - {safetyPriority > 7 ? 'ABSOLUTE MANDATE' : 'MEDIUM'}
                       </span>
                       <span>10 - HIGH</span>
@@ -187,8 +187,8 @@ export default function MissionVisionSection() {
           </div>
 
           {/* ============================================================== */}
-          {/* RIGHT PANEL: Dark Notch Container (Our Core Mission)           */}
-          {/* Using clip-path: var(--d27fb6da) matching screenshot           */}
+          {/* RIGHT PANEL: Salford Signature Gradient Container (Our Core Mission) */}
+          {/* Using clip-path: var(--d27fb6da) matching Terminal Industries notch */}
           {/* ============================================================== */}
           <div className="lg:col-span-6 relative">
             <div
@@ -197,8 +197,7 @@ export default function MissionVisionSection() {
                 '--d27fb6da': `url(#${clipId})`,
                 clipPath: 'var(--d27fb6da)',
                 WebkitClipPath: 'var(--d27fb6da)',
-                backgroundColor: '#052424', // Terminal Industries signature deep dark green/teal
-                backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(255, 159, 28, 0.18) 0%, rgba(16, 185, 129, 0.15) 30%, transparent 70%)',
+                background: 'linear-gradient(135deg, #FF9F1C 0%, #E71D36 100%)',
               } as React.CSSProperties}
             >
               
@@ -206,17 +205,17 @@ export default function MissionVisionSection() {
               <div>
                 <div className="text-xl sm:text-2xl font-normal tracking-tight text-white/90 mb-1">
                   <span className="font-bold text-white">With Salford</span>{' '}
-                  <span className="text-white/60">our mission delivers</span>
+                  <span className="text-white/70">our mission delivers</span>
                 </div>
 
                 <div className="my-3">
-                  <p className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-mono">
+                  <p className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-mono drop-shadow-sm">
                     10,000,000+
                   </p>
-                  <div className="flex items-center gap-2 mt-1 text-xs sm:text-sm text-emerald-400 font-mono font-semibold">
+                  <div className="flex items-center gap-2 mt-1 text-xs sm:text-sm text-white/90 font-mono font-semibold">
                     <span>Target Clean & Dignified Highway Miles</span>
                     <span>•</span>
-                    <span className="text-white">100% Zero Emission</span>
+                    <span className="text-white font-bold">100% Zero Emission</span>
                   </div>
                 </div>
 
@@ -224,7 +223,7 @@ export default function MissionVisionSection() {
                 <div className="relative w-full my-6 py-2">
                   <svg className="w-full h-4 overflow-visible" preserveAspectRatio="none" viewBox="0 0 600 12">
                     {/* Base faint track */}
-                    <line x1="0" y1="6" x2="600" y2="6" stroke="rgba(255, 255, 255, 0.15)" strokeWidth="1" />
+                    <line x1="0" y1="6" x2="600" y2="6" stroke="rgba(255, 255, 255, 0.35)" strokeWidth="1" />
                     
                     {/* Glowing traveling laser beam */}
                     <line
@@ -232,27 +231,27 @@ export default function MissionVisionSection() {
                       y1="6"
                       x2="600"
                       y2="6"
-                      stroke="#FF9F1C"
-                      strokeWidth="2"
+                      stroke="#FFFFFF"
+                      strokeWidth="2.5"
                       strokeDasharray="120 480"
                       filter={`url(#laser-glow-${rawId})`}
                       className="animate-[dash-route_2.5s_linear_infinite]"
                     />
 
                     {/* Bright center point */}
-                    <circle cx="300" cy="6" r="3.5" fill="#10B981" filter={`url(#laser-glow-${rawId})`} />
+                    <circle cx="300" cy="6" r="3.5" fill="#FFFFFF" filter={`url(#laser-glow-${rawId})`} />
                   </svg>
                 </div>
 
                 {/* Mission Deliverables by Category matching screenshot */}
                 <div className="space-y-3.5 mb-8">
-                  <p className="text-xs sm:text-sm font-semibold text-white/90">
+                  <p className="text-xs sm:text-sm font-semibold text-white">
                     Mission commitments across National Highway 66:
                   </p>
 
                   <div className="space-y-2.5 text-xs sm:text-sm">
-                    <div className="flex items-center justify-between py-1 border-b border-white/5">
-                      <span className="text-white/70">
+                    <div className="flex items-center justify-between py-1 border-b border-white/20">
+                      <span className="text-white/90">
                         <strong className="text-white">EV Supercharging</strong> (350kW DC Dispensers, 18 Min Top-up):
                       </span>
                       <span className="font-mono font-bold text-white shrink-0 ml-3">
@@ -260,17 +259,17 @@ export default function MissionVisionSection() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1 border-b border-white/5">
-                      <span className="text-white/70">
+                    <div className="flex items-center justify-between py-1 border-b border-white/20">
+                      <span className="text-white/90">
                         <strong className="text-white">Commercial Driver Welfare</strong> (Free Snooze Pods, Showers):
                       </span>
-                      <span className="font-mono font-bold text-emerald-400 shrink-0 ml-3">
+                      <span className="font-mono font-bold text-white shrink-0 ml-3">
                         Zero Cost Care
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1 border-b border-white/5">
-                      <span className="text-white/70">
+                    <div className="flex items-center justify-between py-1 border-b border-white/20">
+                      <span className="text-white/90">
                         <strong className="text-white">Regional Farm Sourcing</strong> (Malabar Heritage Food Court):
                       </span>
                       <span className="font-mono font-bold text-white shrink-0 ml-3">
@@ -279,10 +278,10 @@ export default function MissionVisionSection() {
                     </div>
 
                     <div className="flex items-center justify-between py-1">
-                      <span className="text-white/70">
+                      <span className="text-white/90">
                         <strong className="text-white">Emergency Trauma Care</strong> (24/7 Medical Stabilization):
                       </span>
-                      <span className="font-mono font-bold text-amber-400 shrink-0 ml-3">
+                      <span className="font-mono font-bold text-white shrink-0 ml-3">
                         &lt; 5 Min Response
                       </span>
                     </div>
@@ -291,7 +290,7 @@ export default function MissionVisionSection() {
               </div>
 
               {/* Nested Inner Dark Card matching screenshot ("Want to know more?") */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#091F1F]/90 border border-white/10 backdrop-blur-md">
+              <div className="p-5 sm:p-6 rounded-2xl bg-black/40 border border-white/20 backdrop-blur-md">
                 <h4 className="text-base sm:text-lg font-bold text-white mb-1">
                   Want to partner with Salford?
                 </h4>

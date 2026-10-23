@@ -92,31 +92,31 @@ export default function LogoWallSection() {
             return (
               <div
                 key={idx}
-                className="group relative p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200 hover:bg-[#052424] hover:text-white hover:border-[#052424] transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:-translate-y-1 overflow-hidden"
+                className="group relative p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200 hover:bg-nex-gradient hover:text-white hover:border-transparent transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1 overflow-hidden"
               >
                 {/* Terminal Industries Corner Crosshairs (+) */}
-                <span className="absolute top-2.5 left-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-orange-400/80 transition-colors select-none">
+                <span className="absolute top-2.5 left-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-white/80 transition-colors select-none">
                   +
                 </span>
-                <span className="absolute top-2.5 right-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-orange-400/80 transition-colors select-none">
+                <span className="absolute top-2.5 right-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-white/80 transition-colors select-none">
                   +
                 </span>
-                <span className="absolute bottom-2.5 left-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-orange-400/80 transition-colors select-none">
+                <span className="absolute bottom-2.5 left-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-white/80 transition-colors select-none">
                   +
                 </span>
-                <span className="absolute bottom-2.5 right-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-orange-400/80 transition-colors select-none">
+                <span className="absolute bottom-2.5 right-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-white/80 transition-colors select-none">
                   +
                 </span>
 
                 {/* Top Badge & Verified Indicator */}
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/10 border border-slate-200 group-hover:border-white/20 flex items-center justify-center transition-colors shadow-sm">
-                      <Icon className="w-6 h-6 text-[#052424] group-hover:text-orange-400 transition-colors" />
+                    <div className="w-12 h-12 rounded-2xl bg-white group-hover:bg-white/20 border border-slate-200 group-hover:border-white/30 flex items-center justify-center transition-colors shadow-sm">
+                      <Icon className="w-6 h-6 text-[#052424] group-hover:text-white transition-colors" />
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white group-hover:bg-emerald-500/20 text-[#052424] group-hover:text-emerald-400 border border-slate-200 group-hover:border-emerald-500/30 text-[10px] font-mono font-bold tracking-wider uppercase transition-colors">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white group-hover:bg-white/20 text-[#052424] group-hover:text-white border border-slate-200 group-hover:border-white/30 text-[10px] font-mono font-bold tracking-wider uppercase transition-colors">
+                      <CheckCircle2 className="w-3 h-3 text-emerald-500 group-hover:text-white" />
                       <span>{partner.status}</span>
                     </span>
                   </div>
@@ -126,21 +126,21 @@ export default function LogoWallSection() {
                     {partner.name}
                   </h3>
                   
-                  <p className="text-xs font-semibold text-slate-500 group-hover:text-orange-300 transition-colors">
+                  <p className="text-xs font-semibold text-slate-500 group-hover:text-white/80 transition-colors">
                     {partner.entity}
                   </p>
 
-                  <p className="text-xs text-slate-600 group-hover:text-slate-300 mt-3 leading-relaxed transition-colors font-sans">
+                  <p className="text-xs text-slate-600 group-hover:text-white/90 mt-3 leading-relaxed transition-colors font-sans">
                     {partner.role}
                   </p>
                 </div>
 
                 {/* Footer Code Reference */}
-                <div className="mt-6 pt-4 border-t border-slate-200 group-hover:border-white/10 flex items-center justify-between text-xs font-mono transition-colors">
-                  <span className="text-slate-400 group-hover:text-slate-400 text-[11px]">
+                <div className="mt-6 pt-4 border-t border-slate-200 group-hover:border-white/20 flex items-center justify-between text-xs font-mono transition-colors">
+                  <span className="text-slate-400 group-hover:text-white/80 text-[11px]">
                     {partner.reg}
                   </span>
-                  <div className="flex items-center gap-1 text-[11px] text-[#052424] group-hover:text-orange-400 font-bold">
+                  <div className="flex items-center gap-1 text-[11px] text-[#052424] group-hover:text-white font-bold">
                     <span>ALLIANCE</span>
                     <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
@@ -152,45 +152,45 @@ export default function LogoWallSection() {
         </div>
 
         {/* Live Corridor Metric Ribbon below the partner grid */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-[#052424] text-white border border-white/10 shadow-xl grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-nex-gradient text-white border border-white/20 shadow-2xl shadow-orange-500/25 grid grid-cols-2 md:grid-cols-4 gap-6">
           <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-white/80">
               NH 66 Corridor Alignment
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-white mt-1 font-mono">
-              592 <span className="text-xs text-orange-400 font-sans">KM</span>
+            <span className="text-2xl sm:text-3xl font-black text-white mt-1 font-mono drop-shadow-sm">
+              592 <span className="text-xs text-white/80 font-sans">KM</span>
             </span>
-            <span className="text-[11px] text-slate-300 mt-0.5">Continuous 6-Lane Coastal Spine</span>
+            <span className="text-[11px] text-white/90 mt-0.5 font-medium">Continuous 6-Lane Coastal Spine</span>
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-white/80">
               EV Charging Throughput
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-emerald-400 mt-1 font-mono">
-              32 <span className="text-xs text-slate-400 font-sans">BAYS</span>
+            <span className="text-2xl sm:text-3xl font-black text-white mt-1 font-mono drop-shadow-sm">
+              32 <span className="text-xs text-white/80 font-sans">BAYS</span>
             </span>
-            <span className="text-[11px] text-slate-300 mt-0.5">Simultaneous 350kW DC Fast Charging</span>
+            <span className="text-[11px] text-white/90 mt-0.5 font-medium">Simultaneous 350kW DC Fast Charging</span>
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-white/80">
               Solar Energy Generation
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-cyan-300 mt-1 font-mono">
-              450 <span className="text-xs text-slate-400 font-sans">KW</span>
+            <span className="text-2xl sm:text-3xl font-black text-white mt-1 font-mono drop-shadow-sm">
+              450 <span className="text-xs text-white/80 font-sans">KW</span>
             </span>
-            <span className="text-[11px] text-slate-300 mt-0.5">Daily Clean Rooftop Solar Offset</span>
+            <span className="text-[11px] text-white/90 mt-0.5 font-medium">Daily Clean Rooftop Solar Offset</span>
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-white/80">
               Statutory Governance
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-amber-400 mt-1 font-mono">
+            <span className="text-2xl sm:text-3xl font-black text-white mt-1 font-mono drop-shadow-sm">
               100%
             </span>
-            <span className="text-[11px] text-slate-300 mt-0.5">Central Registrar Statutory Compliance</span>
+            <span className="text-[11px] text-white/90 mt-0.5 font-medium">Central Registrar Statutory Compliance</span>
           </div>
         </div>
 

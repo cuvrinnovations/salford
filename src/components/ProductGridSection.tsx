@@ -84,31 +84,31 @@ export default function ProductGridSection() {
                       fill
                       className="object-cover object-center brightness-[0.75] contrast-[1.1] hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#052424] via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-mono font-bold text-orange-400">
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono font-bold text-orange-400">
                       {item.step}
                     </div>
 
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-mono text-slate-200">
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[10px] font-mono text-white">
                       {item.tag}
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold text-white tracking-tight leading-snug">
+                  <h3 className="text-xl font-black text-white tracking-tight leading-snug drop-shadow-sm">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
+                  <p className="mt-3 text-xs sm:text-sm text-white/90 leading-relaxed font-sans font-medium">
                     {item.description}
                   </p>
                 </div>
 
-                {/* Tilt Action Button */}
-                <div className="mt-8 pt-6 border-t border-white/10">
+                {/* Action Button */}
+                <div className="mt-8 pt-6 border-t border-white/20">
                   <a
                     href={item.href}
-                    className="button-tilt w-full flex items-center justify-between text-xs font-mono"
+                    className="w-full py-3.5 px-6 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-between text-xs font-mono font-bold transition-all shadow-md"
                   >
                     <span>{item.action}</span>
                     <ArrowUpRight className="w-4 h-4 text-orange-400" />

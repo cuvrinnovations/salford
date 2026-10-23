@@ -125,7 +125,7 @@ export default function CorridorMapSection() {
                   onClick={() => setSelectedCity(city)}
                   className={`w-full text-left p-4 rounded-2xl transition-all duration-300 flex items-center justify-between border ${
                     isSelected
-                      ? 'bg-[#052424] text-white border-[#052424] shadow-xl scale-[1.02]'
+                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-orange-500/25 scale-[1.02]'
                       : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#052424] border-slate-200'
                   }`}
                 >
@@ -133,7 +133,7 @@ export default function CorridorMapSection() {
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs transition-colors ${
                         isSelected
-                          ? 'bg-orange-500 text-black shadow-md'
+                          ? 'bg-black/40 text-white shadow-md border border-white/20'
                           : 'bg-slate-200 text-slate-700'
                       }`}
                     >
@@ -194,7 +194,7 @@ export default function CorridorMapSection() {
                       fill
                       className="object-cover object-center brightness-[0.75] contrast-[1.1]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#052424] via-transparent to-black/30" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
                     
                     <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs font-mono text-white">
                       <MapPin className="w-3.5 h-3.5 text-orange-400 inline mr-1" />
@@ -206,52 +206,52 @@ export default function CorridorMapSection() {
                     </div>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-sm">
                     {selectedCity.name}
                   </h3>
-                  <p className="text-slate-300 text-xs sm:text-sm mt-1">
+                  <p className="text-white/90 text-xs sm:text-sm mt-1 font-medium">
                     {selectedCity.location}
                   </p>
                 </div>
 
                 {/* Hub Metrics */}
-                <div className="my-6 py-4 border-y border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="my-6 py-4 border-y border-white/20 grid grid-cols-2 sm:grid-cols-3 gap-4">
                   <div>
-                    <span className="text-slate-400 text-xs font-mono uppercase tracking-wider block">
+                    <span className="text-white/80 text-xs font-mono uppercase tracking-wider block">
                       EV Chargers Free
                     </span>
-                    <span className="text-xl sm:text-2xl font-black text-white mt-1 font-mono block">
-                      {selectedCity.availableBays} <span className="text-xs text-slate-400 font-normal">/ {selectedCity.evBays} Free</span>
+                    <span className="text-xl sm:text-2xl font-black text-white mt-1 font-mono block drop-shadow-sm">
+                      {selectedCity.availableBays} <span className="text-xs text-white/80 font-normal">/ {selectedCity.evBays} Free</span>
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-slate-400 text-xs font-mono uppercase tracking-wider block">
+                    <span className="text-white/80 text-xs font-mono uppercase tracking-wider block">
                       Dine Capacity
                     </span>
-                    <span className="text-xl sm:text-2xl font-black text-white mt-1 font-mono block">
-                      {selectedCity.diningCapacity}+ <span className="text-xs text-slate-400 font-normal">Seats</span>
+                    <span className="text-xl sm:text-2xl font-black text-white mt-1 font-mono block drop-shadow-sm">
+                      {selectedCity.diningCapacity}+ <span className="text-xs text-white/80 font-normal">Seats</span>
                     </span>
                   </div>
 
                   <div className="col-span-2 sm:col-span-1">
-                    <span className="text-slate-400 text-xs font-mono uppercase tracking-wider block">
+                    <span className="text-white/80 text-xs font-mono uppercase tracking-wider block">
                       FastTag RFID
                     </span>
-                    <span className="text-sm font-bold text-emerald-400 mt-2 block flex items-center gap-1">
-                      <CheckCircle2 className="w-4 h-4" /> Auto Ingress
+                    <span className="text-sm font-bold text-white mt-2 block flex items-center gap-1 drop-shadow-sm">
+                      <CheckCircle2 className="w-4 h-4 text-white" /> Auto Ingress
                     </span>
                   </div>
                 </div>
 
                 {/* Direct Action */}
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="text-xs text-slate-300">
+                  <div className="text-xs text-white/90 font-medium">
                     Real-time bay reservations synced via NexMile super-app
                   </div>
                   <a
                     href="#journey"
-                    className="button-tilt-primary py-2.5 px-6 text-xs font-mono"
+                    className="py-2.5 px-6 rounded-full bg-black/80 hover:bg-black text-white text-xs font-mono font-bold shadow-md transition-all"
                   >
                     Reserve Highway Bay
                   </a>

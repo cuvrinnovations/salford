@@ -112,22 +112,23 @@ export default function TabbedAccordionSection() {
             return (
               <NotchedCard
                 key={idx}
+                variant={isOpen ? 'gradient' : 'dark'}
                 glowColor="amber"
                 showLineAnimation={isOpen}
                 asButton={false}
-                className="overflow-hidden"
+                className="overflow-hidden transition-all duration-300"
               >
                 <button
                   onClick={() => toggleAccordion(idx)}
                   className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 text-white"
                 >
-                  <span className="text-base sm:text-lg font-bold leading-snug">
+                  <span className={`text-base sm:text-lg font-bold leading-snug transition-colors ${isOpen ? 'text-white' : 'text-slate-200'}`}>
                     {faq.q}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                       isOpen
-                        ? 'bg-orange-500 text-black border-orange-400'
+                        ? 'bg-black text-white border-white/20 shadow-md'
                         : 'bg-white/10 text-slate-300 border-white/20'
                     }`}
                   >
@@ -136,7 +137,7 @@ export default function TabbedAccordionSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-4 animate-in fade-in duration-200">
+                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-xs sm:text-sm text-white/95 font-medium leading-relaxed border-t border-white/20 pt-4 animate-in fade-in duration-200">
                     {faq.a}
                   </div>
                 )}

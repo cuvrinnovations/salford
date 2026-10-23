@@ -10,6 +10,7 @@ interface NotchedCardProps {
   minHeight?: string;
   asButton?: boolean;
   onClick?: () => void;
+  variant?: 'gradient' | 'dark';
 }
 
 export default function NotchedCard({
@@ -20,6 +21,7 @@ export default function NotchedCard({
   minHeight = 'auto',
   asButton = false,
   onClick,
+  variant = 'gradient',
 }: NotchedCardProps) {
   const rawId = useId().replace(/[:_]/g, '');
   const clipId = `clip-nc-${rawId}`;
@@ -32,11 +34,13 @@ export default function NotchedCard({
     cyan: 'radial-gradient(circle at 85% 15%, rgba(0, 229, 255, 0.20) 0%, rgba(255, 159, 28, 0.10) 35%, transparent 70%)',
   }[glowColor];
 
-  const strokeColor = {
-    amber: '#FF9F1C',
-    emerald: '#10B981',
-    cyan: '#00E5FF',
-  }[glowColor];
+  const strokeColor = variant === 'gradient'
+    ? '#FFFFFF'
+    : {
+        amber: '#FF9F1C',
+        emerald: '#10B981',
+        cyan: '#00E5FF',
+      }[glowColor];
 
   const Comp = asButton ? 'button' : 'div';
 
@@ -100,8 +104,10 @@ export default function NotchedCard({
           '--d27fb6da': `url(#${clipId})`,
           clipPath: 'var(--d27fb6da)',
           WebkitClipPath: 'var(--d27fb6da)',
-          backgroundColor: '#052424', // Terminal Industries signature deep dark green/teal
-          backgroundImage: glowStyles,
+          background: variant === 'gradient'
+            ? 'linear-gradient(135deg, #FF9F1C 0%, #E71D36 100%)'
+            : '#0D101A',
+          backgroundImage: variant === 'gradient' ? undefined : glowStyles,
           minHeight,
         } as React.CSSProperties}
       >
@@ -111,7 +117,14 @@ export default function NotchedCard({
         {showLineAnimation && (
           <div className="absolute inset-x-0 bottom-0 pointer-events-none z-10 px-6 pb-2">
             <svg className="w-full h-2.5 overflow-visible" preserveAspectRatio="none" viewBox="0 0 600 10">
-              <line x1="0" y1="5" x2="600" y2="5" stroke="rgba(255, 255, 255, 0.12)" strokeWidth="1" />
+              <line
+                x1="0"
+                y1="5"
+                x2="600"
+                y2="5"
+                stroke={variant === 'gradient' ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)'}
+                strokeWidth="1"
+              />
               <line
                 x1="0"
                 y1="5"

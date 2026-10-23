@@ -96,21 +96,21 @@ export default function PlatformExpandableSection() {
                   onClick={() => setActiveTab(idx)}
                   className={`cursor-pointer rounded-2xl border transition-all duration-300 p-6 ${
                     isOpen
-                      ? 'bg-[#052424] text-white border-[#052424] shadow-xl scale-[1.01]'
+                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-orange-500/25 scale-[1.01]'
                       : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#052424] border-slate-200'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <span className={`text-xs font-mono font-bold ${isOpen ? 'text-orange-400' : 'text-slate-400'}`}>
+                      <span className={`text-xs font-mono font-bold ${isOpen ? 'text-white' : 'text-slate-400'}`}>
                         {cap.num}
                       </span>
-                      <span className={`text-[10px] font-mono tracking-widest uppercase ${isOpen ? 'text-slate-300' : 'text-slate-500'}`}>
+                      <span className={`text-[10px] font-mono tracking-widest uppercase ${isOpen ? 'text-white/80' : 'text-slate-500'}`}>
                         {cap.category}
                       </span>
                     </div>
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-orange-400" />
+                      <Minus className="w-4 h-4 text-white" />
                     ) : (
                       <Plus className="w-4 h-4 text-slate-400" />
                     )}
@@ -125,7 +125,7 @@ export default function PlatformExpandableSection() {
                   </h3>
 
                   {isOpen && (
-                    <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed animate-in fade-in duration-300 font-sans">
+                    <p className="mt-3 text-xs sm:text-sm text-white/90 leading-relaxed animate-in fade-in duration-300 font-sans font-medium">
                       {cap.description}
                     </p>
                   )}
@@ -148,21 +148,21 @@ export default function PlatformExpandableSection() {
                   fill
                   className="object-cover object-center transition-all duration-700 brightness-[0.55] contrast-[1.15]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#052424] via-[#052424]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
 
                 <div className="relative z-10">
-                  <span className="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-400 font-mono text-xs font-bold uppercase tracking-wider mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider mb-3 inline-block">
                     {capabilities[activeTab].category}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-md">
                     {capabilities[activeTab].title}
                   </h3>
 
-                  <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-3">
+                  <div className="mt-6 pt-5 border-t border-white/20 flex flex-wrap gap-3">
                     {capabilities[activeTab].metrics.map((m, i) => (
                       <span
                         key={i}
-                        className="px-3.5 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs font-mono text-white"
+                        className="px-3.5 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-xs font-mono text-white shadow-sm"
                       >
                         ⚡ {m}
                       </span>
