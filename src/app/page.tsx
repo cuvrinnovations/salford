@@ -3,7 +3,7 @@ import HeroSection from '@/components/HeroSection';
 import NotchSeparator from '@/components/NotchSeparator';
 import LogoWallSection from '@/components/LogoWallSection';
 import ProductGridSection from '@/components/ProductGridSection';
-import EfficiencyCalculatorSection from '@/components/EfficiencyCalculatorSection';
+import MissionVisionSection from '@/components/MissionVisionSection';
 import FeaturesStepsSection from '@/components/FeaturesStepsSection';
 import PlatformExpandableSection from '@/components/PlatformExpandableSection';
 import ScrollHighwayJourney from '@/components/ScrollHighwayJourney';
@@ -31,8 +31,8 @@ export default function Home() {
       {/* 4. Product Problem Grid (Terminal Industries product-grid: Fix one problem today) */}
       <ProductGridSection />
 
-      {/* 5. Interactive Highway Transit Efficiency Calculator (Terminal Industries Yard Efficiency Calculator) */}
-      <EfficiencyCalculatorSection />
+      {/* 5. Split White & Dark Mission & Vision Section (Terminal Industries Dual-Tone Section with Notch & Line Animation) */}
+      <MissionVisionSection />
 
       {/* 6. Step-by-Step Highway Orchestration (Terminal Industries features-steps 01-04) */}
       <FeaturesStepsSection />
