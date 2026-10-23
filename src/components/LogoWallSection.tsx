@@ -43,11 +43,11 @@ const partners = [
 
 export default function LogoWallSection() {
   return (
-    <section className="relative py-20 px-6 sm:px-12 bg-[#06070B] border-b border-white/5 overflow-hidden">
+    <section className="relative py-20 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
       <div className="max-w-7xl mx-auto">
         
         {/* Intro Tagline matching Terminal Industries logo-grid-wrapper */}
-        <p className="text-center font-mono text-xs uppercase tracking-widest text-slate-400 mb-10">
+        <p className="text-center font-mono text-xs uppercase tracking-widest text-[#052424]/60 mb-10 font-semibold">
           Powering the highway corridors behind the brands you know
         </p>
 
@@ -58,20 +58,20 @@ export default function LogoWallSection() {
             return (
               <div
                 key={idx}
-                className="group relative p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-orange-500/40 hover:bg-white/[0.06] transition-all duration-300 flex flex-col justify-between"
+                className="group relative p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 hover:border-[#052424] hover:bg-[#052424] hover:text-white transition-all duration-300 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <Icon className="w-5 h-5 text-slate-400 group-hover:text-orange-400 transition-colors" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-orange-400 transition-colors" />
+                  <Icon className="w-5 h-5 text-slate-500 group-hover:text-orange-400 transition-colors" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-orange-400 transition-colors" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white tracking-tight group-hover:text-orange-400 transition-colors">
+                  <h4 className="text-sm font-bold tracking-tight">
                     {partner.name}
                   </h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">
+                  <p className="text-[11px] text-slate-500 group-hover:text-slate-300 mt-0.5 leading-tight">
                     {partner.role}
                   </p>
-                  <p className="text-[9px] font-mono text-slate-400 mt-2 tracking-wider">
+                  <p className="text-[9px] font-mono text-slate-400 group-hover:text-slate-400 mt-2 tracking-wider">
                     {partner.reg}
                   </p>
                 </div>

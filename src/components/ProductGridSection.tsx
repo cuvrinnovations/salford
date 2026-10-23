@@ -1,7 +1,8 @@
 'use client';
 
-import { ArrowUpRight, Zap, Building2, MapPin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
+import NotchedCard from '@/components/NotchedCard';
 
 const products = [
   {
@@ -13,6 +14,7 @@ const products = [
     href: '#journey',
     image: '/assets/ev_charging_hub.jpg',
     tag: 'Instant Access',
+    glowColor: 'amber' as const,
   },
   {
     step: '02 SINGLE SITE & GROWING',
@@ -23,6 +25,7 @@ const products = [
     href: '#amenities',
     image: '/assets/campus_clean.jpg',
     tag: 'Full Hospitality',
+    glowColor: 'emerald' as const,
   },
   {
     step: '03 CORRIDOR SCALE',
@@ -33,80 +36,82 @@ const products = [
     href: '#corridors',
     image: '/assets/twilight_campus.jpg',
     tag: '5 Regional Hubs',
+    glowColor: 'cyan' as const,
   },
 ];
 
 export default function ProductGridSection() {
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-[#06070B] border-b border-white/5 overflow-hidden">
+    <section className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
       <div className="max-w-7xl mx-auto">
         
-        {/* Header matching Terminal Industries product-grid */}
+        {/* Header: Crisp White Background with Dark Technical Typography */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
-              [ MODULAR WAYSIDE ADOPTION ]
+            <span className="font-mono text-xs uppercase tracking-widest text-[#052424]/60 font-semibold mb-3 block">
+              [ MODULAR WAYSIDE ADOPTION • TERMINAL STANDARDS ]
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
               Fix one highway problem today. <br />
               <span className="text-nex-gradient">Expand on your timetable.</span>
             </h2>
           </div>
-          <p className="max-w-md text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="max-w-md text-[#052424]/70 text-sm sm:text-base leading-relaxed">
             Whether you need a reliable 18-minute EV charge, a quiet corporate conference room on the go, or a family-friendly rest hub, Salford adapts to your schedule.
           </p>
         </div>
 
-        {/* 3-Column Product Grid */}
+        {/* 3-Column Product Grid with NotchedCard Architecture */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {products.map((item, idx) => (
-            <div
+            <NotchedCard
               key={idx}
-              className="group relative rounded-3xl overflow-hidden glass-card border border-white/10 hover:border-orange-500/50 transition-all duration-500 flex flex-col justify-between"
+              glowColor={item.glowColor}
+              showLineAnimation={true}
+              className="h-full"
             >
-              {/* Image Preview with Terminal Overlay */}
-              <div className="relative h-60 w-full overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 brightness-[0.7] contrast-[1.1]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D101A] via-transparent to-black/30" />
-                
-                {/* Step badge */}
-                <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-orange-400 tracking-wider">
-                  {item.step}
-                </div>
-
-                <div className="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-mono text-slate-300">
-                  {item.tag}
-                </div>
-              </div>
-
-              {/* Card Content */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between bg-[#0D101A]/95">
+              <div className="p-6 sm:p-8 flex flex-col justify-between h-full min-h-[480px]">
+                {/* Image Preview with Top Notch Alignment */}
                 <div>
-                  <h3 className="text-xl font-bold text-white group-hover:text-orange-400 transition-colors leading-snug">
+                  <div className="relative h-48 w-full rounded-2xl overflow-hidden mb-6 border border-white/10">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      className="object-cover object-center brightness-[0.75] contrast-[1.1] hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#052424] via-transparent to-transparent" />
+                    
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-mono font-bold text-orange-400">
+                      {item.step}
+                    </div>
+
+                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[10px] font-mono text-slate-200">
+                      {item.tag}
+                    </div>
+                  </div>
+
+                  <h3 className="text-xl font-bold text-white tracking-tight leading-snug">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+
+                  <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
                     {item.description}
                   </p>
                 </div>
 
-                {/* Tilt Button */}
+                {/* Tilt Action Button */}
                 <div className="mt-8 pt-6 border-t border-white/10">
                   <a
                     href={item.href}
-                    className="button-tilt w-full flex items-center justify-between group-hover:border-orange-500/60"
+                    className="button-tilt w-full flex items-center justify-between text-xs font-mono"
                   >
                     <span>{item.action}</span>
-                    <ArrowUpRight className="w-4 h-4 ml-2 text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-4 h-4 text-orange-400" />
                   </a>
                 </div>
               </div>
-            </div>
+            </NotchedCard>
           ))}
         </div>
 

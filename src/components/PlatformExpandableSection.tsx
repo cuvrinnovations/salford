@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Zap, Utensils, Briefcase, BedDouble, Plus, Minus } from 'lucide-react';
+import { Zap, Utensils, Briefcase, BedDouble, Plus, Minus } from 'lucide-react';
+import NotchedCard from '@/components/NotchedCard';
 
 const capabilities = [
   {
@@ -15,6 +16,7 @@ const capabilities = [
     image: '/assets/ev_charging_hub.jpg',
     metrics: ['32 Fast-Charging Bays', '350 kW Peak Power', 'CCS2 & GB/T Direct'],
     icon: Zap,
+    glowColor: 'amber' as const,
   },
   {
     id: 'dining',
@@ -26,6 +28,7 @@ const capabilities = [
     image: '/assets/food_court.jpg',
     metrics: ['450+ Diners Seating', 'Pre-Order on NexMile', 'Zero Food Wait'],
     icon: Utensils,
+    glowColor: 'emerald' as const,
   },
   {
     id: 'business',
@@ -37,6 +40,7 @@ const capabilities = [
     image: '/assets/meeting_room.jpg',
     metrics: ['1 Gbps Dedicated Wi-Fi', '6 Executive Pods', 'RFID Hourly Access'],
     icon: Briefcase,
+    glowColor: 'cyan' as const,
   },
   {
     id: 'rest',
@@ -48,6 +52,7 @@ const capabilities = [
     image: '/assets/twilight_campus.jpg',
     metrics: ['24 Private Snooze Pods', '24/7 Hot Showers', 'Emergency Trauma Bay'],
     icon: BedDouble,
+    glowColor: 'amber' as const,
   },
 ];
 
@@ -55,10 +60,10 @@ export default function PlatformExpandableSection() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-[#080A12] border-b border-white/5 overflow-hidden">
+    <section className="relative py-28 px-6 sm:px-12 bg-[#06070B] border-b border-white/5 overflow-hidden select-none">
       <div className="max-w-7xl mx-auto">
         
-        {/* Header matching Terminal Industries features-carousel-expandable */}
+        {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
@@ -74,14 +79,13 @@ export default function PlatformExpandableSection() {
           </p>
         </div>
 
-        {/* Interactive Expandable Carousel / Card Accordion */}
+        {/* 2-Column: Left Accordion, Right Active NotchedCard */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Column: Capability Accordion List */}
           <div className="lg:col-span-5 flex flex-col gap-3">
             {capabilities.map((cap, idx) => {
               const isOpen = activeTab === idx;
-              const Icon = cap.icon;
               return (
                 <div
                   key={cap.id}
@@ -126,35 +130,43 @@ export default function PlatformExpandableSection() {
             })}
           </div>
 
-          {/* Right Column: Visual Stage with Active Real Photo Asset */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden glass-card border border-white/15 relative min-h-[440px] flex flex-col justify-end p-8 sm:p-12 shadow-2xl">
-            <Image
-              src={capabilities[activeTab].image}
-              alt={capabilities[activeTab].title}
-              fill
-              className="object-cover object-center transition-all duration-700 brightness-[0.6] contrast-[1.15]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06070B] via-[#06070B]/50 to-transparent" />
+          {/* Right Column: Visual Stage with NotchedCard Silhouette */}
+          <div className="lg:col-span-7">
+            <NotchedCard
+              glowColor={capabilities[activeTab].glowColor}
+              showLineAnimation={true}
+              className="h-full"
+            >
+              <div className="relative min-h-[460px] h-full flex flex-col justify-end p-8 sm:p-12 overflow-hidden">
+                <Image
+                  src={capabilities[activeTab].image}
+                  alt={capabilities[activeTab].title}
+                  fill
+                  className="object-cover object-center transition-all duration-700 brightness-[0.55] contrast-[1.15]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#052424] via-[#052424]/60 to-transparent" />
 
-            <div className="relative z-10">
-              <span className="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-400 font-mono text-xs font-bold uppercase tracking-wider mb-3 inline-block">
-                {capabilities[activeTab].category}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                {capabilities[activeTab].title}
-              </h3>
-
-              <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-3">
-                {capabilities[activeTab].metrics.map((m, i) => (
-                  <span
-                    key={i}
-                    className="px-3.5 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs font-mono text-white"
-                  >
-                    ⚡ {m}
+                <div className="relative z-10">
+                  <span className="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-400 font-mono text-xs font-bold uppercase tracking-wider mb-3 inline-block">
+                    {capabilities[activeTab].category}
                   </span>
-                ))}
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    {capabilities[activeTab].title}
+                  </h3>
+
+                  <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-3">
+                    {capabilities[activeTab].metrics.map((m, i) => (
+                      <span
+                        key={i}
+                        className="px-3.5 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs font-mono text-white"
+                      >
+                        ⚡ {m}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            </NotchedCard>
           </div>
 
         </div>

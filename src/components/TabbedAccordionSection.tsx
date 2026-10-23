@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Plus, Minus, HelpCircle } from 'lucide-react';
+import NotchedCard from '@/components/NotchedCard';
 
 const categories = ['Core Infrastructure', 'EV Fast Charging', 'NexMile App', 'Cooperative Trust'];
 
@@ -65,16 +66,16 @@ export default function TabbedAccordionSection() {
   };
 
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-[#06070B] border-b border-white/5 overflow-hidden">
+    <section className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
       <div className="max-w-5xl mx-auto">
         
-        {/* Header matching Terminal Industries tabbed-accordion */}
+        {/* Header: Crisp White Background */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-xs uppercase tracking-wider mb-4">
-            <HelpCircle className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-[#052424] font-mono text-xs uppercase tracking-wider mb-4">
+            <HelpCircle className="w-3.5 h-3.5 text-orange-500" />
             <span>Frequently Asked Questions</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
             Here are the most common questions <br />
             <span className="text-nex-gradient">teams ask about Salford.</span>
           </h2>
@@ -91,8 +92,8 @@ export default function TabbedAccordionSection() {
               }}
               className={`px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all border ${
                 activeCategory === cat
-                  ? 'bg-orange-500 text-black border-orange-400 shadow-lg shadow-orange-500/20 scale-105'
-                  : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10 hover:text-white'
+                  ? 'bg-[#052424] text-white border-[#052424] shadow-lg scale-105'
+                  : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200 hover:text-black'
               }`}
             >
               {cat}
@@ -100,27 +101,30 @@ export default function TabbedAccordionSection() {
           ))}
         </div>
 
-        {/* Accordion Items List */}
+        {/* Accordion Items List with NotchedCard Styling */}
         <div className="space-y-4">
           {faqs[activeCategory].map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div
+              <NotchedCard
                 key={idx}
-                className="rounded-2xl glass-card border border-white/10 overflow-hidden transition-colors hover:border-orange-500/40"
+                glowColor="amber"
+                showLineAnimation={isOpen}
+                asButton={false}
+                className="overflow-hidden"
               >
                 <button
                   onClick={() => toggleAccordion(idx)}
-                  className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4"
+                  className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 text-white"
                 >
-                  <span className="text-base sm:text-lg font-bold text-white leading-snug">
+                  <span className="text-base sm:text-lg font-bold leading-snug">
                     {faq.q}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
                       isOpen
                         ? 'bg-orange-500 text-black border-orange-400'
-                        : 'bg-white/5 text-slate-400 border-white/10'
+                        : 'bg-white/10 text-slate-300 border-white/20'
                     }`}
                   >
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -128,11 +132,11 @@ export default function TabbedAccordionSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-4 animate-in fade-in duration-200">
+                  <div className="px-6 pb-6 sm:px-7 sm:pb-7 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-4 animate-in fade-in duration-200">
                     {faq.a}
                   </div>
                 )}
-              </div>
+              </NotchedCard>
             );
           })}
         </div>
