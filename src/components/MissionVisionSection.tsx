@@ -21,40 +21,39 @@ export default function MissionVisionSection() {
   return (
     <section id="vision" className="relative w-full py-20 px-4 sm:px-8 lg:px-12 bg-white text-[#052424] overflow-hidden select-none">
       
-      {/* SVG Definitions for the exact clip-path: var(--d27fb6da) notch shape */}
+      {/* SVG Definitions for the exact clip-path: var(--d27fb6da) notch shape with equalized, widened notches */}
       <svg className="absolute w-0 h-0 pointer-events-none" width="0" height="0" aria-hidden="true">
         <defs>
           <clipPath id={clipId} clipPathUnits="objectBoundingBox">
             {/*
-              Top edge: flat from 0 to 0.52, dips down to 0.045 at 0.56, flat to 0.72, rises back up to 0 at 0.76, flat to 1.
-              Right edge: straight to 1, 1.
-              Bottom edge: straight to 0, 1.
-              Left edge: straight up to 0.60, steps inward to 0.025 between 0.60 and 0.42, then straight up to 0, 0.
+              Equalized & Widened Notches:
+              - Top and Left notches share identical cut depth (0.035)
+              - Top and Left notches share identical widened span (0.32) and flat floor (0.18)
             */}
             <path
               d="M 0.02,0
-                 L 0.52,0
-                 Q 0.535,0 0.54,0.012
-                 L 0.545,0.024
-                 Q 0.55,0.028 0.56,0.028
-                 L 0.70,0.028
-                 Q 0.71,0.028 0.715,0.024
-                 L 0.72,0.012
-                 Q 0.725,0 0.74,0
+                 L 0.44,0
+                 Q 0.46,0 0.47,0.018
+                 L 0.48,0.035
+                 Q 0.49,0.035 0.51,0.035
+                 L 0.69,0.035
+                 Q 0.71,0.035 0.72,0.018
+                 L 0.73,0.01
+                 Q 0.74,0 0.76,0
                  L 0.98,0
                  Q 1,0 1,0.02
                  L 1,0.98
                  Q 1,1 0.98,1
                  L 0.02,1
                  Q 0,1 0,0.98
-                 L 0,0.56
-                 Q 0,0.54 0.008,0.535
-                 L 0.012,0.53
-                 Q 0.016,0.525 0.016,0.51
-                 L 0.016,0.47
-                 Q 0.016,0.455 0.012,0.45
-                 L 0.008,0.445
-                 Q 0,0.44 0,0.42
+                 L 0,0.66
+                 Q 0,0.64 0.018,0.63
+                 L 0.035,0.62
+                 Q 0.035,0.61 0.035,0.59
+                 L 0.035,0.41
+                 Q 0.035,0.39 0.018,0.38
+                 L 0.01,0.37
+                 Q 0,0.36 0,0.34
                  L 0,0.02
                  Q 0,0 0.02,0
                  Z"
