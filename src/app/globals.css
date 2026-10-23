@@ -161,3 +161,24 @@
   stroke-dasharray: 6 6;
   animation: dash-route 1.2s linear infinite;
 }
+
+/* Terminal Industries Notch Separator Keyframes & Clip Rules */
+@keyframes notch-dash {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.use-clip {
+  clip-path: var(--d27fb6da);
+  -webkit-clip-path: var(--d27fb6da);
+}
+
+.notch-separator__wrapper {
+  position: relative;
+  width: 100%;
+}
+

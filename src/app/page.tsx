@@ -1,5 +1,6 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
+import NotchSeparator from '@/components/NotchSeparator';
 import LogoWallSection from '@/components/LogoWallSection';
 import ProductGridSection from '@/components/ProductGridSection';
 import EfficiencyCalculatorSection from '@/components/EfficiencyCalculatorSection';
@@ -21,6 +22,9 @@ export default function Home() {
       {/* 2. Hero Section (Terminal Industries Pinned Sequence: Reinvented -> Connected -> Automated) */}
       <HeroSection />
 
+      {/* Signature Terminal Industries Notch Separator with clip-path: var(--d27fb6da) & Travelling Line Animation */}
+      <NotchSeparator accentText="SALFORD OS • NH 66 SPARK" />
+
       {/* 3. Logo Grid / Institutional Authority Strip (Terminal Industries logo-grid-wrapper) */}
       <LogoWallSection />
 
@@ -32,6 +36,9 @@ export default function Home() {
 
       {/* 6. Step-by-Step Highway Orchestration (Terminal Industries features-steps 01-04) */}
       <FeaturesStepsSection />
+
+      {/* Signature Notch Separator with Line Animation */}
+      <NotchSeparator accentText="350KW ULTRA-FAST CHARGING GRID" />
 
       {/* 7. Platform Capabilities Accordion (Terminal Industries features-carousel-expandable) */}
       <PlatformExpandableSection />
@@ -51,8 +58,12 @@ export default function Home() {
       {/* 12. Tabbed Category FAQs (Terminal Industries tabbed-accordion) */}
       <TabbedAccordionSection />
 
+      {/* Signature Notch Separator */}
+      <NotchSeparator accentText="THE HIGHWAY OF THE FUTURE" />
+
       {/* 13. High-Impact Footer Header & Directory (Terminal Industries footer-header) */}
       <FooterHeaderSection />
     </main>
   );
 }
+
