@@ -53,13 +53,10 @@ export default function Navbar() {
           <a href="#journey" className="hover:text-orange-400 transition-colors">
             Highway Journey
           </a>
-          <a href="#campus" className="hover:text-orange-400 transition-colors">
-            The Campus
-          </a>
           <a href="#amenities" className="hover:text-orange-400 transition-colors">
             Amenities
           </a>
-          <a href="#corridor" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
+          <a href="#corridors" className="hover:text-orange-400 transition-colors flex items-center gap-1.5">
             <span>Corridor Hubs</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           </a>
@@ -112,13 +109,6 @@ export default function Navbar() {
               Highway Journey
             </a>
             <a
-              href="#campus"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2 border-b border-slate-800/60 hover:text-orange-400"
-            >
-              The 4-Acre Campus
-            </a>
-            <a
               href="#amenities"
               onClick={() => setMobileMenuOpen(false)}
               className="py-2 border-b border-slate-800/60 hover:text-orange-400"
@@ -126,7 +116,7 @@ export default function Navbar() {
               Wayside Amenities
             </a>
             <a
-              href="#corridor"
+              href="#corridors"
               onClick={() => setMobileMenuOpen(false)}
               className="py-2 border-b border-slate-800/60 hover:text-orange-400 flex items-center justify-between"
             >

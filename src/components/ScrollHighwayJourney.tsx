@@ -59,18 +59,18 @@ export default function ScrollHighwayJourney() {
       });
 
       // 1. Initial State: Card 1 visible, others hidden
-      gsap.set(card1Ref.current, { opacity: 1, y: 0, scale: 1 });
-      gsap.set(card2Ref.current, { opacity: 0, y: 40, scale: 0.95 });
-      gsap.set(card3Ref.current, { opacity: 0, y: 40, scale: 0.95 });
-      gsap.set(card4Ref.current, { opacity: 0, y: 40, scale: 0.95 });
+      gsap.set(card1Ref.current, { opacity: 1, y: 0, scale: 1, pointerEvents: 'auto' });
+      gsap.set(card2Ref.current, { opacity: 0, y: 30, scale: 0.96, pointerEvents: 'none' });
+      gsap.set(card3Ref.current, { opacity: 0, y: 30, scale: 0.96, pointerEvents: 'none' });
+      gsap.set(card4Ref.current, { opacity: 0, y: 30, scale: 0.96, pointerEvents: 'none' });
 
       gsap.set(cabinOverlayRef.current, { opacity: 0 });
       gsap.set(entranceBgRef.current, { opacity: 0 });
 
       // Car movement down the screen and forward perspective
       tl.to(carRef.current, {
-        y: '22vh',
-        scale: 1.15,
+        y: '18vh',
+        scale: 1.12,
         duration: 3,
         ease: 'power1.inOut',
       }, 0);
@@ -84,33 +84,33 @@ export default function ScrollHighwayJourney() {
       }, 0);
 
       // Card 1 -> Card 2 transition (Cruising to In-Cabin Sync)
-      tl.to(card1Ref.current, { opacity: 0, y: -40, scale: 0.95, duration: 0.6 }, 0.6);
+      tl.to(card1Ref.current, { opacity: 0, y: -30, scale: 0.96, duration: 0.6, pointerEvents: 'none' }, 0.6);
       tl.to(cabinOverlayRef.current, { opacity: 0.55, duration: 0.8 }, 0.7);
-      tl.to(card2Ref.current, { opacity: 1, y: 0, scale: 1, duration: 0.8 }, 0.8);
+      tl.to(card2Ref.current, { opacity: 1, y: 0, scale: 1, duration: 0.8, pointerEvents: 'auto' }, 0.8);
 
       // Card 2 -> Card 3 transition (Cabin to Highway Exit Approach)
-      tl.to(card2Ref.current, { opacity: 0, y: -40, scale: 0.95, duration: 0.6 }, 1.5);
+      tl.to(card2Ref.current, { opacity: 0, y: -30, scale: 0.96, duration: 0.6, pointerEvents: 'none' }, 1.5);
       tl.to(cabinOverlayRef.current, { opacity: 0, duration: 0.6 }, 1.6);
-      tl.to(card3Ref.current, { opacity: 1, y: 0, scale: 1, duration: 0.8 }, 1.7);
+      tl.to(card3Ref.current, { opacity: 1, y: 0, scale: 1, duration: 0.8, pointerEvents: 'auto' }, 1.7);
 
       // Car slows down and pulls toward exit lane
       tl.to(carRef.current, {
-        x: '8vw',
-        y: '32vh',
-        scale: 1.25,
+        x: '6vw',
+        y: '26vh',
+        scale: 1.2,
         duration: 1.5,
         ease: 'power2.out',
       }, 1.6);
 
       // Card 3 -> Card 4 transition (Exit into Grand Salford Entrance)
-      tl.to(card3Ref.current, { opacity: 0, y: -40, scale: 0.95, duration: 0.6 }, 2.3);
+      tl.to(card3Ref.current, { opacity: 0, y: -30, scale: 0.96, duration: 0.6, pointerEvents: 'none' }, 2.3);
       tl.to(entranceBgRef.current, { opacity: 1, duration: 1.0 }, 2.4);
-      tl.to(card4Ref.current, { opacity: 1, y: 0, scale: 1, duration: 0.8 }, 2.5);
+      tl.to(card4Ref.current, { opacity: 1, y: 0, scale: 1, duration: 0.8, pointerEvents: 'auto' }, 2.5);
 
       // Car docks into Salford Gateway
       tl.to(carRef.current, {
         x: '0vw',
-        y: '38vh',
+        y: '32vh',
         scale: 1.05,
         opacity: 0.25,
         filter: 'blur(3px)',
@@ -257,12 +257,12 @@ export default function ScrollHighwayJourney() {
         {/* Center: The Vehicle cruising down the highway */}
         <div
           ref={carRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none will-change-transform flex flex-col items-center"
+          className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 z-10 pointer-events-none will-change-transform flex flex-col items-center"
         >
           {/* Volumetric Headlight Beams */}
-          <div className="relative w-48 sm:w-64 h-28 -mb-6 pointer-events-none">
-            <div className="absolute top-0 left-6 w-24 h-40 bg-gradient-to-t from-transparent via-amber-300/15 to-transparent -rotate-12 blur-lg [mask-image:linear-gradient(to_top,transparent,black)]" />
-            <div className="absolute top-0 right-6 w-24 h-40 bg-gradient-to-t from-transparent via-amber-300/15 to-transparent rotate-12 blur-lg [mask-image:linear-gradient(to_top,transparent,black)]" />
+          <div className="relative w-48 sm:w-64 h-24 -mb-6 pointer-events-none">
+            <div className="absolute top-0 left-6 w-24 h-36 bg-gradient-to-t from-transparent via-amber-300/15 to-transparent -rotate-12 blur-lg [mask-image:linear-gradient(to_top,transparent,black)]" />
+            <div className="absolute top-0 right-6 w-24 h-36 bg-gradient-to-t from-transparent via-amber-300/15 to-transparent rotate-12 blur-lg [mask-image:linear-gradient(to_top,transparent,black)]" />
           </div>
 
           {/* Futuristic EV Vehicle Silhouette Graphic */}
@@ -325,120 +325,120 @@ export default function ScrollHighwayJourney() {
         </div>
 
         {/* Milestone Narrative Storyboard Cards */}
-        <div className="relative z-20 pb-16 sm:pb-20 px-4 sm:px-8 max-w-4xl mx-auto w-full">
-          
-          {/* Card 1: NH 66 Coastal Expressway */}
-          <div
-            ref={card1Ref}
-            className="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl transition-all"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <span className="px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 font-mono text-xs font-semibold uppercase tracking-wider border border-orange-500/30">
-                01 • Highway Corridor
-              </span>
-              <span className="text-xs text-slate-400">NH 66 6-Lane Expressway</span>
+        <div className="relative z-20 pb-10 sm:pb-14 px-4 sm:px-8 max-w-4xl mx-auto w-full">
+          <div className="grid grid-cols-1 grid-rows-1">
+            {/* Card 1: NH 66 Coastal Expressway */}
+            <div
+              ref={card1Ref}
+              className="col-start-1 row-start-1 glass-card rounded-3xl p-6 sm:p-8 border border-white/10 shadow-2xl transition-all"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <span className="px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 font-mono text-xs font-semibold uppercase tracking-wider border border-orange-500/30">
+                  01 • Highway Corridor
+                </span>
+                <span className="text-xs text-slate-400">NH 66 6-Lane Expressway</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                A New Era of Highway Travel on <span className="text-nex-gradient">NH 66</span>
+              </h3>
+              <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                Cruising down Kerala’s freshly upgraded 6-lane National Highway 66.
+                Smooth black asphalt, tropical palm-lined vistas, and high-speed transit connecting Kochi to Kozhikode and beyond.
+              </p>
+              <div className="mt-4 flex items-center gap-2 text-xs text-orange-400 font-semibold">
+                <span>Scroll down to continue the journey</span>
+                <span className="animate-bounce font-mono">↓</span>
+              </div>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              A New Era of Highway Travel on <span className="text-nex-gradient">NH 66</span>
-            </h3>
-            <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
-              Cruising down Kerala’s freshly upgraded 6-lane National Highway 66.
-              Smooth black asphalt, tropical palm-lined vistas, and high-speed transit connecting Kochi to Kozhikode and beyond.
-            </p>
-            <div className="mt-4 flex items-center gap-2 text-xs text-orange-400 font-semibold">
-              <span>Scroll down to continue the journey</span>
-              <span className="animate-bounce font-mono">↓</span>
+
+            {/* Card 2: In-Cabin Telemetry & NexMile Sync */}
+            <div
+              ref={card2Ref}
+              className="col-start-1 row-start-1 glass-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl transition-all"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-xs font-semibold uppercase tracking-wider border border-cyan-500/30">
+                  02 • Smart In-Cabin Sync
+                </span>
+                <span className="text-xs text-slate-400">Connected Infotainment Hub</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                NexMile Super-App Coordinates Every Mile
+              </h3>
+              <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                The family relaxes inside the quiet cabin. The vehicle telemetry automatically synchronizes with the Salford network:
+                fast-charging bay #04 is reserved, and dining orders are pre-dispatched to the kitchen.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
+                <span className="flex items-center gap-1.5 text-cyan-400">
+                  <Zap className="w-3.5 h-3.5" /> 150kW Bay Queued
+                </span>
+                <span className="flex items-center gap-1.5 text-orange-400">
+                  <Utensils className="w-3.5 h-3.5" /> Malabar Meal Ready on Arrival
+                </span>
+              </div>
+            </div>
+
+            {/* Card 3: Approaching Exit 14 */}
+            <div
+              ref={card3Ref}
+              className="col-start-1 row-start-1 glass-card rounded-3xl p-6 sm:p-8 border border-orange-500/30 shadow-2xl transition-all"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <span className="px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 font-mono text-xs font-semibold uppercase tracking-wider border border-orange-500/30">
+                  03 • Exit Deceleration
+                </span>
+                <span className="text-xs text-slate-400">Approaching Exit 14</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Exit 14: Welcome to <span className="text-nex-gradient">Salford Oasis</span>
+              </h3>
+              <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                Decelerating off the expressway onto the dedicated Salford slip road. The illuminated 3D architectural pylon welcomes travelers to a fully integrated 4-acre world-class wayside city.
+              </p>
+              <div className="mt-4 flex items-center gap-3">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+                  ✓ Automated RFID FastTag Entry
+                </span>
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30">
+                  ⚡ 32 DC Chargers Online
+                </span>
+              </div>
+            </div>
+
+            {/* Card 4: Arrival & Welcome to Salford */}
+            <div
+              ref={card4Ref}
+              className="col-start-1 row-start-1 glass-card rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl transition-all bg-black/85"
+            >
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs font-semibold uppercase tracking-wider border border-emerald-500/30">
+                  04 • Destination Reached
+                </span>
+                <span className="text-xs font-mono text-orange-400">0.0 KM • PARKED</span>
+              </div>
+              <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Park • Charge • Dine • Rest • Recharge
+              </h3>
+              <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+                You have arrived at Salford Future Highway City. Step into luxury rest suites, savor traditional Kerala delicacies, or host executive boardroom conferences while your vehicle recharges in 20 minutes.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href="#amenities"
+                  className="px-5 py-2.5 rounded-xl bg-nex-gradient text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-orange-500/30"
+                >
+                  Explore Campus Amenities
+                </a>
+                <a
+                  href="#corridors"
+                  className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-all"
+                >
+                  View Network Map
+                </a>
+              </div>
             </div>
           </div>
-
-          {/* Card 2: In-Cabin Telemetry & NexMile Sync */}
-          <div
-            ref={card2Ref}
-            className="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 shadow-2xl transition-all absolute inset-x-4 sm:inset-x-8 bottom-16 sm:bottom-20"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-xs font-semibold uppercase tracking-wider border border-cyan-500/30">
-                02 • Smart In-Cabin Sync
-              </span>
-              <span className="text-xs text-slate-400">Connected Infotainment Hub</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              NexMile Super-App Coordinates Every Mile
-            </h3>
-            <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
-              The family relaxes inside the quiet cabin. The vehicle telemetry automatically synchronizes with the Salford network:
-              fast-charging bay #04 is reserved, and dining orders are pre-dispatched to the kitchen.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
-              <span className="flex items-center gap-1.5 text-cyan-400">
-                <Zap className="w-3.5 h-3.5" /> 150kW Bay Queued
-              </span>
-              <span className="flex items-center gap-1.5 text-orange-400">
-                <Utensils className="w-3.5 h-3.5" /> Malabar Meal Ready on Arrival
-              </span>
-            </div>
-          </div>
-
-          {/* Card 3: Approaching Exit 14 */}
-          <div
-            ref={card3Ref}
-            className="glass-card rounded-3xl p-6 sm:p-8 border border-orange-500/30 shadow-2xl transition-all absolute inset-x-4 sm:inset-x-8 bottom-16 sm:bottom-20"
-          >
-            <div className="flex items-center gap-3 mb-3">
-              <span className="px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 font-mono text-xs font-semibold uppercase tracking-wider border border-orange-500/30">
-                03 • Exit Deceleration
-              </span>
-              <span className="text-xs text-slate-400">Approaching Exit 14</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Exit 14: Welcome to <span className="text-nex-gradient">Salford Oasis</span>
-            </h3>
-            <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
-              Decelerating off the expressway onto the dedicated Salford slip road. The illuminated 3D architectural pylon welcomes travelers to a fully integrated 4-acre world-class wayside city.
-            </p>
-            <div className="mt-4 flex items-center gap-3">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 text-xs font-bold border border-emerald-500/30">
-                ✓ Automated RFID FastTag Entry
-              </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30">
-                ⚡ 32 DC Chargers Online
-              </span>
-            </div>
-          </div>
-
-          {/* Card 4: Arrival & Welcome to Salford */}
-          <div
-            ref={card4Ref}
-            className="glass-card rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl transition-all absolute inset-x-4 sm:inset-x-8 bottom-16 sm:bottom-20 bg-black/80"
-          >
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 font-mono text-xs font-semibold uppercase tracking-wider border border-emerald-500/30">
-                04 • Destination Reached
-              </span>
-              <span className="text-xs font-mono text-orange-400">0.0 KM • PARKED</span>
-            </div>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Park • Charge • Dine • Rest • Recharge
-            </h3>
-            <p className="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
-              You have arrived at Salford Future Highway City. Step into luxury rest suites, savor traditional Kerala delicacies, or host executive boardroom conferences while your vehicle recharges in 20 minutes.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a
-                href="#amenities"
-                className="px-5 py-2.5 rounded-xl bg-nex-gradient text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-orange-500/30"
-              >
-                Explore Campus Amenities
-              </a>
-              <a
-                href="#corridors"
-                className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold uppercase tracking-wider border border-white/10 transition-all"
-              >
-                View Network Map
-              </a>
-            </div>
-          </div>
-
         </div>
 
       </div>
