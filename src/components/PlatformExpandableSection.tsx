@@ -1,0 +1,165 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { ArrowUpRight, Zap, Utensils, Briefcase, BedDouble, Plus, Minus } from 'lucide-react';
+
+const capabilities = [
+  {
+    id: 'mobility',
+    num: '01',
+    category: 'CLEAN MOBILITY',
+    title: '350kW DC Ultra-Fast EV Charging Plaza',
+    description:
+      'Engineered for maximum highway throughput. 32 liquid-cooled DC dispensers powered by rooftop solar canopies and high-capacity battery energy storage (BESS), recharging electric vehicles in 18 minutes.',
+    image: '/assets/ev_charging_hub.jpg',
+    metrics: ['32 Fast-Charging Bays', '350 kW Peak Power', 'CCS2 & GB/T Direct'],
+    icon: Zap,
+  },
+  {
+    id: 'dining',
+    num: '02',
+    category: 'CULINARY HOSPITALITY',
+    title: 'Authentic Malabar Heritage Diner & Food Court',
+    description:
+      'Elevating roadside food quality to five-star standards. Featuring steaming Thalassery Dum Biryani, authentic Malabar breakfast, artisanal chai counters, and regional farm-fresh sourcing.',
+    image: '/assets/food_court.jpg',
+    metrics: ['450+ Diners Seating', 'Pre-Order on NexMile', 'Zero Food Wait'],
+    icon: Utensils,
+  },
+  {
+    id: 'business',
+    num: '03',
+    category: 'EXECUTIVE PODS',
+    title: 'Soundproof Boardrooms & Highway Co-Working',
+    description:
+      'High-speed corporate business on the move. Acoustic sound-isolated conference pods equipped with 4K video conferencing, 1 Gbps dedicated fiber mesh Wi-Fi, and barista service.',
+    image: '/assets/meeting_room.jpg',
+    metrics: ['1 Gbps Dedicated Wi-Fi', '6 Executive Pods', 'RFID Hourly Access'],
+    icon: Briefcase,
+  },
+  {
+    id: 'rest',
+    num: '04',
+    category: 'REJUVENATION & WELLNESS',
+    title: 'Luxury Snooze Pods & Driver Welfare Lounges',
+    description:
+      'Combat highway fatigue effectively. Sanitized shower cubicles, soundproof micro-stay snooze suites for families, and dedicated free rest facilities for commercial truck drivers.',
+    image: '/assets/twilight_campus.jpg',
+    metrics: ['24 Private Snooze Pods', '24/7 Hot Showers', 'Emergency Trauma Bay'],
+    icon: BedDouble,
+  },
+];
+
+export default function PlatformExpandableSection() {
+  const [activeTab, setActiveTab] = useState(0);
+
+  return (
+    <section className="relative py-28 px-6 sm:px-12 bg-[#080A12] border-b border-white/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Header matching Terminal Industries features-carousel-expandable */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
+              [ 4-ACRE INTEGRATED ECOSYSTEM ]
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
+              One Unified Network. <br />
+              <span className="text-nex-gradient">Infinite Possibilities.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-slate-400 text-sm sm:text-base leading-relaxed">
+            Every Salford wayside campus connects high-speed mobility with executive business and authentic Kerala hospitality. Explore each integrated pillar.
+          </p>
+        </div>
+
+        {/* Interactive Expandable Carousel / Card Accordion */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          {/* Left Column: Capability Accordion List */}
+          <div className="lg:col-span-5 flex flex-col gap-3">
+            {capabilities.map((cap, idx) => {
+              const isOpen = activeTab === idx;
+              const Icon = cap.icon;
+              return (
+                <div
+                  key={cap.id}
+                  onClick={() => setActiveTab(idx)}
+                  className={`cursor-pointer rounded-2xl border transition-all duration-300 p-6 ${
+                    isOpen
+                      ? 'bg-gradient-to-r from-orange-500/15 via-red-500/10 to-transparent border-orange-500/60 shadow-xl shadow-orange-500/10'
+                      : 'bg-white/[0.02] hover:bg-white/[0.05] border-white/10 text-slate-300'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-3">
+                      <span className="text-xs font-mono font-bold text-orange-400">
+                        {cap.num}
+                      </span>
+                      <span className="text-[10px] font-mono tracking-widest uppercase text-slate-400">
+                        {cap.category}
+                      </span>
+                    </div>
+                    {isOpen ? (
+                      <Minus className="w-4 h-4 text-orange-400" />
+                    ) : (
+                      <Plus className="w-4 h-4 text-slate-500" />
+                    )}
+                  </div>
+
+                  <h3
+                    className={`text-base font-bold transition-colors ${
+                      isOpen ? 'text-white' : 'text-slate-300'
+                    }`}
+                  >
+                    {cap.title}
+                  </h3>
+
+                  {isOpen && (
+                    <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed animate-in fade-in duration-300">
+                      {cap.description}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right Column: Visual Stage with Active Real Photo Asset */}
+          <div className="lg:col-span-7 rounded-3xl overflow-hidden glass-card border border-white/15 relative min-h-[440px] flex flex-col justify-end p-8 sm:p-12 shadow-2xl">
+            <Image
+              src={capabilities[activeTab].image}
+              alt={capabilities[activeTab].title}
+              fill
+              className="object-cover object-center transition-all duration-700 brightness-[0.6] contrast-[1.15]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#06070B] via-[#06070B]/50 to-transparent" />
+
+            <div className="relative z-10">
+              <span className="px-3 py-1 rounded-full bg-orange-500/20 border border-orange-500/40 text-orange-400 font-mono text-xs font-bold uppercase tracking-wider mb-3 inline-block">
+                {capabilities[activeTab].category}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                {capabilities[activeTab].title}
+              </h3>
+
+              <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap gap-3">
+                {capabilities[activeTab].metrics.map((m, i) => (
+                  <span
+                    key={i}
+                    className="px-3.5 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs font-mono text-white"
+                  >
+                    ⚡ {m}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
+}

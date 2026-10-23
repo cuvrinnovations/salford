@@ -68,21 +68,20 @@ export default function Navbar() {
           </a>
         </nav>
 
-        {/* Quick CTA Actions */}
+        {/* Quick CTA Actions matching Terminal Industries */}
         <div className="hidden lg:flex items-center gap-3">
           <a
-            href="tel:1800123456"
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white bg-[#141826] border border-slate-800 hover:border-slate-700 transition-all"
+            href="tel:18004257253"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-mono font-medium text-slate-300 hover:text-white bg-white/5 border border-white/10 hover:border-white/20 transition-all"
           >
             <PhoneCall className="w-3.5 h-3.5 text-orange-400" />
-            <span>24/7 SOS</span>
+            <span>1800-425-SALFORD</span>
           </a>
           <a
-            href="#app"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-nex-gradient shadow-lg shadow-orange-500/25 hover:brightness-110 active:scale-95 transition-all"
+            href="#journey"
+            className="button-tilt-primary py-2 px-5 text-xs flex items-center gap-1.5"
           >
-            <Zap className="w-4 h-4 text-white fill-white" />
-            <span>Reserve EV Bay</span>
+            <span>Reserve Highway Bay</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>

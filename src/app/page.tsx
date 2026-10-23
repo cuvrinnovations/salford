@@ -1,38 +1,58 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
+import LogoWallSection from '@/components/LogoWallSection';
+import ProductGridSection from '@/components/ProductGridSection';
+import EfficiencyCalculatorSection from '@/components/EfficiencyCalculatorSection';
+import FeaturesStepsSection from '@/components/FeaturesStepsSection';
+import PlatformExpandableSection from '@/components/PlatformExpandableSection';
 import ScrollHighwayJourney from '@/components/ScrollHighwayJourney';
-import CampusBentoGrid from '@/components/CampusBentoGrid';
 import CorridorMapSection from '@/components/CorridorMapSection';
 import NexMileAppSection from '@/components/NexMileAppSection';
 import SocietyTrustSection from '@/components/SocietyTrustSection';
-import Footer from '@/components/Footer';
+import TabbedAccordionSection from '@/components/TabbedAccordionSection';
+import FooterHeaderSection from '@/components/FooterHeaderSection';
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#06070B] text-slate-100 flex flex-col relative selection:bg-[#FF9F1C] selection:text-black">
-      {/* Sticky Glassmorphic Navigation */}
+      {/* 1. Minimalist Technical Navigation */}
       <Navbar />
 
-      {/* Hero Section with Ambient Flares & Live Metrics */}
+      {/* 2. Hero Section (Terminal Industries Pinned Sequence: Reinvented -> Connected -> Automated) */}
       <HeroSection />
 
-      {/* GSAP Scroll-Driven Highway Journey Parallax Experience */}
+      {/* 3. Logo Grid / Institutional Authority Strip (Terminal Industries logo-grid-wrapper) */}
+      <LogoWallSection />
+
+      {/* 4. Product Problem Grid (Terminal Industries product-grid: Fix one problem today) */}
+      <ProductGridSection />
+
+      {/* 5. Interactive Highway Transit Efficiency Calculator (Terminal Industries Yard Efficiency Calculator) */}
+      <EfficiencyCalculatorSection />
+
+      {/* 6. Step-by-Step Highway Orchestration (Terminal Industries features-steps 01-04) */}
+      <FeaturesStepsSection />
+
+      {/* 7. Platform Capabilities Accordion (Terminal Industries features-carousel-expandable) */}
+      <PlatformExpandableSection />
+
+      {/* 8. Highway Journey Parallax (NH 66 Car Cruise to Salford Oasis) */}
       <ScrollHighwayJourney />
 
-      {/* 4-Acre Wayside City Bento Grid Amenities */}
-      <CampusBentoGrid />
-
-      {/* Interactive NH 66 Kerala Corridor Network Map */}
+      {/* 9. Interactive NH 66 Kerala Corridor Cities Network */}
       <CorridorMapSection />
 
-      {/* NexMile Super-App Showcase with 1080p Video */}
+      {/* 10. NexMile Mobile App Walkthrough Video & Features */}
       <NexMileAppSection />
 
-      {/* Institutional Multi-State Society Governance & Accreditations */}
+      {/* 11. Institutional Multi-State Society Trust (MSCS/CR/1691/2026) */}
       <SocietyTrustSection />
 
-      {/* Full Dark Footer with 24/7 SOS Hotline & Directory */}
-      <Footer />
+      {/* 12. Tabbed Category FAQs (Terminal Industries tabbed-accordion) */}
+      <TabbedAccordionSection />
+
+      {/* 13. High-Impact Footer Header & Directory (Terminal Industries footer-header) */}
+      <FooterHeaderSection />
     </main>
   );
 }

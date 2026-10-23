@@ -40,7 +40,7 @@
   }
 }
 
-/* Signature Gradients & Glows */
+/* Salford Signature Gradients & Glows */
 .bg-nex-gradient {
   background: linear-gradient(135deg, #FF9F1C 0%, #E71D36 100%);
 }
@@ -71,6 +71,7 @@
   box-shadow: 0 0 50px rgba(231, 29, 54, 0.25);
 }
 
+/* Glassmorphism Cards */
 .glass-card {
   background: rgba(14, 18, 28, 0.72);
   backdrop-filter: blur(20px);
@@ -79,7 +80,64 @@
 }
 
 .glass-card:hover {
-  border-color: rgba(255, 159, 28, 0.35);
+  border-color: rgba(255, 159, 28, 0.4);
+}
+
+/* Terminal Industries Style Tilt Button */
+.button-tilt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.button-tilt::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent 40%, rgba(255, 159, 28, 0.7) 70%, rgba(231, 29, 54, 0.9) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.button-tilt:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(255, 159, 28, 0.25);
+  border-color: rgba(255, 159, 28, 0.6);
+}
+
+.button-tilt:hover::before {
+  opacity: 1;
+}
+
+.button-tilt-primary {
+  background: linear-gradient(135deg, #FF9F1C 0%, #E71D36 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(255, 159, 28, 0.3);
+}
+
+.button-tilt-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 35px rgba(255, 159, 28, 0.45);
 }
 
 /* Animations */
@@ -100,6 +158,6 @@
 }
 
 .animated-route-line {
-  stroke-dasharray: 6, 6;
+  stroke-dasharray: 6 6;
   animation: dash-route 1.2s linear infinite;
 }
