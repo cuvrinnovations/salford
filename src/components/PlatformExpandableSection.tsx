@@ -60,21 +60,25 @@ export default function PlatformExpandableSection() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-[#06070B] border-b border-white/5 overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
+      
+      {/* Background Subtle Architectural Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#05242405_1px,transparent_1px),linear-gradient(to_bottom,#05242405_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Header */}
+        {/* Header: Crisp White Background with Dark Technical Typography */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#052424]/60 font-semibold mb-3 block">
               [ 4-ACRE INTEGRATED ECOSYSTEM ]
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
               One Unified Network. <br />
               <span className="text-nex-gradient">Infinite Possibilities.</span>
             </h2>
           </div>
-          <p className="max-w-md text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="max-w-md text-[#052424]/70 text-sm sm:text-base leading-relaxed">
             Every Salford wayside campus connects high-speed mobility with executive business and authentic Kerala hospitality. Explore each integrated pillar.
           </p>
         </div>
@@ -92,36 +96,36 @@ export default function PlatformExpandableSection() {
                   onClick={() => setActiveTab(idx)}
                   className={`cursor-pointer rounded-2xl border transition-all duration-300 p-6 ${
                     isOpen
-                      ? 'bg-gradient-to-r from-orange-500/15 via-red-500/10 to-transparent border-orange-500/60 shadow-xl shadow-orange-500/10'
-                      : 'bg-white/[0.02] hover:bg-white/[0.05] border-white/10 text-slate-300'
+                      ? 'bg-[#052424] text-white border-[#052424] shadow-xl scale-[1.01]'
+                      : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#052424] border-slate-200'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono font-bold text-orange-400">
+                      <span className={`text-xs font-mono font-bold ${isOpen ? 'text-orange-400' : 'text-slate-400'}`}>
                         {cap.num}
                       </span>
-                      <span className="text-[10px] font-mono tracking-widest uppercase text-slate-400">
+                      <span className={`text-[10px] font-mono tracking-widest uppercase ${isOpen ? 'text-slate-300' : 'text-slate-500'}`}>
                         {cap.category}
                       </span>
                     </div>
                     {isOpen ? (
                       <Minus className="w-4 h-4 text-orange-400" />
                     ) : (
-                      <Plus className="w-4 h-4 text-slate-500" />
+                      <Plus className="w-4 h-4 text-slate-400" />
                     )}
                   </div>
 
                   <h3
                     className={`text-base font-bold transition-colors ${
-                      isOpen ? 'text-white' : 'text-slate-300'
+                      isOpen ? 'text-white' : 'text-[#052424]'
                     }`}
                   >
                     {cap.title}
                   </h3>
 
                   {isOpen && (
-                    <p className="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed animate-in fade-in duration-300">
+                    <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed animate-in fade-in duration-300 font-sans">
                       {cap.description}
                     </p>
                   )}

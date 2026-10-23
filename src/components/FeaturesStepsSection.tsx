@@ -55,27 +55,31 @@ export default function FeaturesStepsSection() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative py-28 px-6 sm:px-12 bg-[#06070B] text-white border-b border-white/5 overflow-hidden select-none">
+      
+      {/* Background Subtle Architectural Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Section Header: Crisp White Background */}
+        {/* Section Header: Dark Technical Typography */}
         <div className="max-w-3xl mb-16">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#052424]/60 font-semibold mb-3 block">
+          <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
             [ AUTONOMOUS HIGHWAY ORCHESTRATION ]
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
             Orchestrate Highway Execution <br />
             <span className="text-nex-gradient">From Approach To Departure</span>
           </h2>
-          <p className="mt-4 text-[#052424]/70 text-sm sm:text-base leading-relaxed">
+          <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
             Eliminate traditional rest stop congestion. Salford connects vehicle navigation, charging dispensers, dining kitchens, and gate access into one frictionless system.
           </p>
         </div>
 
-        {/* 2-Column: Left Step Selector on White, Right NotchedCard */}
+        {/* 2-Column: Left Step Selector on Dark Glass, Right NotchedCard */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           
-          {/* Step Selector List with Clean Underline Fields (Matching Screenshot) */}
+          {/* Step Selector List with Terminal Industries Technical Tabs */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
             {steps.map((step, idx) => {
               const isActive = activeStep === idx;
@@ -85,14 +89,14 @@ export default function FeaturesStepsSection() {
                   onClick={() => setActiveStep(idx)}
                   className={`w-full text-left p-5 rounded-2xl transition-all duration-300 border flex items-center justify-between ${
                     isActive
-                      ? 'bg-[#052424] text-white border-[#052424] shadow-xl scale-[1.02]'
-                      : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#052424] border-slate-200'
+                      ? 'bg-[#052424] text-white border-orange-500/50 shadow-xl shadow-orange-500/10 scale-[1.02]'
+                      : 'bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 border-white/10 hover:border-white/20'
                   }`}
                 >
                   <div className="flex items-center gap-4">
                     <span
                       className={`text-2xl font-black font-mono transition-colors ${
-                        isActive ? 'text-orange-400' : 'text-slate-400'
+                        isActive ? 'text-orange-400' : 'text-slate-500'
                       }`}
                     >
                       {step.num}
@@ -105,7 +109,7 @@ export default function FeaturesStepsSection() {
                       >
                         {step.label}
                       </span>
-                      <h4 className="text-sm sm:text-base font-bold tracking-tight">
+                      <h4 className="text-sm sm:text-base font-bold tracking-tight text-white">
                         {step.title}
                       </h4>
                     </div>
@@ -113,7 +117,7 @@ export default function FeaturesStepsSection() {
 
                   <ChevronRight
                     className={`w-5 h-5 transition-transform ${
-                      isActive ? 'rotate-90 text-orange-400' : 'text-slate-400'
+                      isActive ? 'rotate-90 text-orange-400' : 'text-slate-500'
                     }`}
                   />
                 </button>

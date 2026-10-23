@@ -35,59 +35,59 @@ const pillars = [
 
 export default function SocietyTrustSection() {
   return (
-    <section id="governance" className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#080A12] border-t border-white/5 overflow-hidden">
+    <section id="governance" className="relative py-28 px-4 sm:px-6 lg:px-8 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
       
-      {/* Background Subtle Flare */}
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[500px] bg-amber-500/10 rounded-full blur-[170px] pointer-events-none -z-10" />
+      {/* Background Subtle Architectural Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#05242405_1px,transparent_1px),linear-gradient(to_bottom,#05242405_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Section Header */}
+        {/* Section Header: Crisp White Background with Dark Technical Typography */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs uppercase tracking-wider mb-4">
-            <ShieldCheck className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-[#052424] font-mono text-xs uppercase tracking-wider mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             <span>Institutional Governance & Trust</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
             Backed By National <br />
             <span className="text-nex-gradient">Cooperative Excellence</span>
           </h2>
-          <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="mt-4 text-[#052424]/70 text-sm sm:text-base leading-relaxed">
             Salford Future Highway City is developed and stewarded by the Salford Multi-State Housing and Construction Cooperative Society Limited — building enduring public utility infrastructure with uncompromising transparency.
           </p>
         </div>
 
         {/* Official Statutory Seal Card */}
-        <div className="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 mb-12 relative overflow-hidden">
+        <div className="bg-[#F8FAFC] rounded-3xl p-8 sm:p-12 border border-slate-200 mb-12 relative overflow-hidden shadow-sm">
           <div className="flex flex-col md:flex-row items-center gap-8 justify-between">
             
             <div className="flex items-center gap-6">
               {/* Gold Emblem Representation */}
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-300 p-1 shrink-0 shadow-xl shadow-amber-500/20 flex items-center justify-center">
-                <div className="w-full h-full rounded-full bg-[#0D101A] flex flex-col items-center justify-center text-center p-2 border border-amber-400/40">
-                  <Award className="w-7 h-7 sm:w-8 sm:h-8 text-amber-400" />
-                  <span className="text-[8px] font-mono font-bold text-amber-300 mt-0.5">MSCS INDIA</span>
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-300 p-1 shrink-0 shadow-xl shadow-amber-500/10 flex items-center justify-center">
+                <div className="w-full h-full rounded-full bg-white flex flex-col items-center justify-center text-center p-2 border border-amber-400/40">
+                  <Award className="w-7 h-7 sm:w-8 sm:h-8 text-amber-600" />
+                  <span className="text-[8px] font-mono font-bold text-amber-700 mt-0.5">MSCS INDIA</span>
                 </div>
               </div>
 
               <div>
-                <p className="text-xs font-mono text-amber-400 font-semibold tracking-wider uppercase">
+                <p className="text-xs font-mono text-amber-700 font-semibold tracking-wider uppercase">
                   Government of India Statutory Recognition
                 </p>
-                <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#052424] mt-1">
                   Salford Multi-State Housing and Construction Cooperative Society Limited
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-400 font-mono mt-1">
-                  Registration Certificate: <span className="text-white font-bold">MSCS/CR/1691/2026</span>
+                <p className="text-xs sm:text-sm text-[#052424]/70 font-mono mt-1">
+                  Registration Certificate: <span className="text-[#052424] font-bold">MSCS/CR/1691/2026</span>
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <div className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 font-mono">
+              <div className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-[#052424] font-mono">
                 Multi-State Jurisdiction: Kerala & Regional
               </div>
-              <div className="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
+              <div className="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono font-bold">
                 ✓ Central Audit Compliant
               </div>
             </div>
@@ -102,19 +102,19 @@ export default function SocietyTrustSection() {
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl glass-card border border-white/10 hover:border-orange-500/40 transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-orange-500/40 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-orange-400 flex items-center justify-center mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-orange-600 flex items-center justify-center mb-4 shadow-sm">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
+                  <span className="text-[10px] font-mono text-[#052424]/60 uppercase tracking-wider">
                     {pillar.reg}
                   </span>
-                  <h4 className="text-base font-bold text-white mt-1 mb-2">
+                  <h4 className="text-base font-bold text-[#052424] mt-1 mb-2">
                     {pillar.title}
                   </h4>
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-xs text-[#052424]/75 leading-relaxed font-sans">
                     {pillar.description}
                   </p>
                 </div>

@@ -42,21 +42,25 @@ const products = [
 
 export default function ProductGridSection() {
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative py-28 px-6 sm:px-12 bg-[#06070B] text-white border-b border-white/5 overflow-hidden select-none">
+      
+      {/* Background Subtle Architectural Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Header: Crisp White Background with Dark Technical Typography */}
+        {/* Header: Dark Technical Typography */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#052424]/60 font-semibold mb-3 block">
+            <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
               [ MODULAR WAYSIDE ADOPTION • TERMINAL STANDARDS ]
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
               Fix one highway problem today. <br />
               <span className="text-nex-gradient">Expand on your timetable.</span>
             </h2>
           </div>
-          <p className="max-w-md text-[#052424]/70 text-sm sm:text-base leading-relaxed">
+          <p className="max-w-md text-slate-400 text-sm sm:text-base leading-relaxed">
             Whether you need a reliable 18-minute EV charge, a quiet corporate conference room on the go, or a family-friendly rest hub, Salford adapts to your schedule.
           </p>
         </div>
