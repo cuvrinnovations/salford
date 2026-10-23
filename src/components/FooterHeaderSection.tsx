@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowUp, ArrowUpRight, ShieldCheck, PhoneCall } from 'lucide-react';
+import FooterCircuitAnimation from '@/components/FooterCircuitAnimation';
 
 export default function FooterHeaderSection() {
   const scrollToTop = () => {
@@ -12,8 +13,11 @@ export default function FooterHeaderSection() {
   return (
     <footer className="relative bg-[#040508] border-t border-white/10 text-white overflow-hidden">
       
+      {/* Terminal Industries Highway Circuit & Traveling Laser Spark Animation */}
+      <FooterCircuitAnimation />
+
       {/* Footer Header matching Terminal Industries footer-header */}
-      <div className="py-28 px-6 sm:px-12 max-w-7xl mx-auto border-b border-white/10">
+      <div className="relative z-10 py-28 px-6 sm:px-12 max-w-7xl mx-auto border-b border-white/10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
           <div className="max-w-3xl">
             <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-4 block">
@@ -46,7 +50,7 @@ export default function FooterHeaderSection() {
       </div>
 
       {/* Directory Columns */}
-      <div className="py-20 px-6 sm:px-12 max-w-7xl mx-auto">
+      <div className="relative z-10 py-20 px-6 sm:px-12 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           
           {/* Brand Info (2 cols) */}
