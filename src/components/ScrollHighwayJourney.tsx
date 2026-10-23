@@ -37,8 +37,11 @@ export default function ScrollHighwayJourney() {
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
-          end: 'bottom bottom',
+          end: '+=250%',
+          pin: true,
+          pinSpacing: true,
           scrub: 1,
+          anticipatePin: 1,
           onUpdate: (self) => {
             const p = self.progress;
             setJourneyProgress(Math.round(p * 100));
@@ -126,14 +129,9 @@ export default function ScrollHighwayJourney() {
     <section
       id="journey"
       ref={containerRef}
-      className="relative w-full h-[380vh] bg-[#06070B] text-white"
+      className="relative w-full h-screen overflow-hidden bg-[#06070B] text-white flex flex-col justify-between select-none"
     >
-      {/* Pinned Viewport Container */}
-      <div
-        ref={trackRef}
-        className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between select-none"
-      >
-        {/* Layer 1: Background Aerial Highway Image */}
+      {/* Layer 1: Background Aerial Highway Image */}
         <div
           ref={aerialBgRef}
           className="absolute inset-0 w-full h-[120%] -top-[10%] pointer-events-none will-change-transform z-0"
@@ -440,8 +438,6 @@ export default function ScrollHighwayJourney() {
             </div>
           </div>
         </div>
-
-      </div>
     </section>
   );
 }

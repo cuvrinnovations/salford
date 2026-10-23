@@ -29,7 +29,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark bg-[#06070B] text-slate-100 antialiased selection:bg-[#FF9F1C] selection:text-black">
-      <body className="bg-[#06070B] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden">
+      <body className="bg-[#06070B] text-slate-100 min-h-screen flex flex-col relative">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
