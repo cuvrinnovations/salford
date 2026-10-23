@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Play, Pause, Volume2, VolumeX, ArrowDown, ChevronRight, Navigation, Zap, ShieldCheck } from 'lucide-react';
+import { ArrowDown, ChevronRight, Navigation, Zap, ShieldCheck, MapPin, Gauge } from 'lucide-react';
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
   
   // Title sequence refs
   const seq1Ref = useRef<HTMLDivElement>(null);
@@ -15,9 +16,6 @@ export default function HeroSection() {
   const seq3Ref = useRef<HTMLDivElement>(null);
 
   const [activeStep, setActiveStep] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const [currentTimeCode, setCurrentTimeCode] = useState('00:00');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -60,44 +58,14 @@ export default function HeroSection() {
       tl.to(seq2Ref.current, { opacity: 0, y: -30, scale: 0.96, duration: 0.6, ease: 'power2.inOut' }, 1.7);
       tl.to(seq3Ref.current, { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out' }, 2.0);
 
-      // Video scale and perspective shift on scroll
-      if (videoRef.current) {
-        tl.to(videoRef.current, { scale: 1.08, duration: 3, ease: 'none' }, 0);
+      // Background architectural rendering parallax zoom on scroll
+      if (imageRef.current) {
+        tl.to(imageRef.current, { scale: 1.12, duration: 3, ease: 'none' }, 0);
       }
     }, containerRef);
 
-    // Timecode ticker
-    const timer = setInterval(() => {
-      if (videoRef.current) {
-        const cur = videoRef.current.currentTime;
-        const mins = String(Math.floor(cur / 60)).padStart(2, '0');
-        const secs = String(Math.floor(cur % 60)).padStart(2, '0');
-        setCurrentTimeCode(`${mins}:${secs}`);
-      }
-    }, 500);
-
-    return () => {
-      ctx.revert();
-      clearInterval(timer);
-    };
+    return () => ctx.revert();
   }, []);
-
-  const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      videoRef.current.play();
-      setIsPlaying(true);
-    }
-  };
-
-  const toggleMute = () => {
-    if (!videoRef.current) return;
-    videoRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
 
   return (
     <section
@@ -105,21 +73,23 @@ export default function HeroSection() {
       ref={containerRef}
       className="relative w-full h-screen overflow-hidden bg-[#06070B] text-white flex flex-col justify-between select-none"
     >
-      {/* Layer 1: Background Full-Screen Cinematic Video & Fallback Drone Image */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <video
-          ref={videoRef}
-          src="/assets/presentation_video.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover object-center brightness-[0.48] contrast-[1.15] will-change-transform"
+      {/* Layer 1: Background Full-Screen Cinematic Architectural Campus Visual */}
+      <div
+        ref={imageRef}
+        className="absolute inset-0 w-full h-full pointer-events-none z-0 will-change-transform"
+      >
+        <Image
+          src="/assets/twilight_campus.jpg"
+          alt="Salford Future Highway City 4-Acre Campus Architecture"
+          fill
+          priority
+          className="object-cover object-center brightness-[0.44] contrast-[1.18]"
         />
         
-        {/* Vignettes & Ambient Overlays */}
-        <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#06070B]/50 to-[#06070B]/90" />
+        {/* Cinematic Vignettes & Solar Flare Overlays */}
+        <div className="absolute inset-0 bg-radial-gradient from-transparent via-[#06070B]/60 to-[#06070B]/95" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#06070B] via-transparent to-[#06070B]/80" />
+        <div className="absolute top-1/4 left-1/3 w-[600px] h-[400px] bg-gradient-to-tr from-[#FF9F1C]/15 to-[#E71D36]/10 rounded-full blur-[160px] pointer-events-none" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)]" />
       </div>
 
@@ -225,7 +195,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Technical HUD Bottom Layer: Progress Ticker & Video Controls */}
+      {/* Technical HUD Bottom Layer: Progress Ticker & Infrastructure Telemetry */}
       <div className="relative z-20 pb-8 sm:pb-12 px-6 sm:px-12 max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-6 border-t border-white/10 pt-6">
         
         {/* Sequence Step Indicators (Terminal Industries Style 01 / 02 / 03) */}
@@ -249,37 +219,20 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Video Playback & HUD Controls */}
-        <div className="flex items-center gap-4">
-          {/* Scroll prompter */}
-          <div className="hidden md:flex items-center gap-2 text-xs font-mono text-slate-400">
-            <span>SCROLL TO PROCEED</span>
-            <ArrowDown className="w-3.5 h-3.5 text-orange-400 animate-bounce" />
+        {/* Live Infrastructure Metrics & Scroll Prompter */}
+        <div className="flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-3 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
+            <span className="text-emerald-400 font-bold">● 4.0 ACRES</span>
+            <span className="text-slate-500">|</span>
+            <span className="text-orange-400 font-bold">32 DC FAST BAYS</span>
+            <span className="text-slate-500">|</span>
+            <span className="text-cyan-400 font-bold">100% SOLAR</span>
           </div>
 
-          <div className="h-4 w-px bg-white/15 hidden md:block" />
-
-          {/* Video Controls Pill */}
-          <div className="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-black/60 border border-white/10 backdrop-blur-md text-xs font-mono text-slate-300">
-            <button
-              onClick={togglePlay}
-              className="hover:text-orange-400 transition-colors"
-              aria-label={isPlaying ? 'Pause Video' : 'Play Video'}
-            >
-              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            </button>
-
-            <button
-              onClick={toggleMute}
-              className="hover:text-orange-400 transition-colors"
-              aria-label={isMuted ? 'Unmute Audio' : 'Mute Audio'}
-            >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            </button>
-
-            <span className="text-[11px] text-slate-400 font-mono">
-              {currentTimeCode} • 1080P
-            </span>
+          {/* Scroll prompter */}
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+            <span>SCROLL TO PROCEED</span>
+            <ArrowDown className="w-3.5 h-3.5 text-orange-400 animate-bounce" />
           </div>
         </div>
 
