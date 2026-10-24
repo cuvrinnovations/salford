@@ -91,25 +91,25 @@ export default function CorridorMapSection() {
   const [selectedCity, setSelectedCity] = useState<HighwayCity>(highwayCities[0]);
 
   return (
-    <section id="corridors" className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
+    <section id="corridors" className="relative py-16 sm:py-28 px-4 sm:px-6 md:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
       <div className="max-w-7xl mx-auto">
         
         {/* Title: Crisp White Background with Dark Typography */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-[#052424] font-mono text-xs uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-[#052424] font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 sm:mb-4">
             <Navigation className="w-3.5 h-3.5 text-orange-500" />
             <span>National Highway 66 Kerala Network</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight break-words">
             Connecting Kerala’s <span className="text-nex-gradient">Entire 6-Lane Spine</span>
           </h2>
-          <p className="mt-4 text-[#052424]/70 text-sm sm:text-base leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-[#052424]/70 text-xs sm:text-base leading-relaxed">
             From the northern beaches of Kannur to the capital in Trivandrum, Salford Future Highway Cities are spaced every 80–100 km, ensuring you never run low on battery, food, or comfort.
           </p>
         </div>
 
         {/* 2-Column: Left City Node List on White, Right NotchedCard */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-stretch">
           
           {/* Left Column: Interactive Corridor Node List */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-3">
@@ -129,9 +129,9 @@ export default function CorridorMapSection() {
                       : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#052424] border-slate-200'
                   }`}
                 >
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs transition-colors ${
+                      className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-mono font-bold text-xs shrink-0 transition-colors ${
                         isSelected
                           ? 'bg-black/40 text-white shadow-md border border-white/20'
                           : 'bg-slate-200 text-slate-700'
@@ -140,15 +140,15 @@ export default function CorridorMapSection() {
                       0{idx + 1}
                     </div>
 
-                    <div>
-                      <h4 className="text-sm sm:text-base font-bold flex items-center gap-2">
-                        {city.name}
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-xs sm:text-base font-bold flex items-center gap-1.5 truncate">
+                        <span className="truncate">{city.name}</span>
                         {isSelected && (
-                          <span className="w-2 h-2 rounded-full bg-orange-400 animate-ping" />
+                          <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-orange-400 animate-ping shrink-0" />
                         )}
                       </h4>
                       <p
-                        className={`text-xs font-mono mt-0.5 ${
+                        className={`text-[10px] sm:text-xs font-mono mt-0.5 truncate ${
                           isSelected ? 'text-slate-300' : 'text-slate-500'
                         }`}
                       >
@@ -157,9 +157,9 @@ export default function CorridorMapSection() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-2">
                     <span
-                      className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                         city.status === 'Operational'
                           ? 'bg-emerald-500/20 text-emerald-600 border border-emerald-500/30'
                           : city.status === 'Commissioning'
@@ -170,7 +170,7 @@ export default function CorridorMapSection() {
                       {city.status}
                     </span>
                     <ChevronRight
-                      className={`w-4 h-4 transition-transform ${
+                      className={`w-4 h-4 shrink-0 transition-transform ${
                         isSelected ? 'rotate-90 text-orange-400' : 'text-slate-400'
                       }`}
                     />
@@ -183,11 +183,11 @@ export default function CorridorMapSection() {
           {/* Right Column: Selected City Card with NotchedCard Architecture */}
           <div className="lg:col-span-7">
             <NotchedCard glowColor="amber" showLineAnimation={true} className="h-full">
-              <div className="p-8 sm:p-10 flex flex-col justify-between h-full min-h-[500px]">
+              <div className="p-5 sm:p-10 flex flex-col justify-between h-full min-h-[auto] sm:min-h-[500px]">
                 
                 {/* Photo Thumbnail */}
                 <div>
-                  <div className="relative h-60 w-full rounded-2xl overflow-hidden mb-6 border border-white/10">
+                  <div className="relative h-44 sm:h-60 w-full rounded-2xl overflow-hidden mb-4 sm:mb-6 border border-white/10">
                     <Image
                       src={selectedCity.thumbnail}
                       alt={selectedCity.name}
@@ -196,17 +196,17 @@ export default function CorridorMapSection() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
                     
-                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-xs font-mono text-white">
+                    <div className="absolute top-3 left-3 px-2.5 sm:px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-mono text-white">
                       <MapPin className="w-3.5 h-3.5 text-orange-400 inline mr-1" />
                       {selectedCity.corridorKM}
                     </div>
 
-                    <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-xs font-bold font-mono">
+                    <div className="absolute top-3 right-3 px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-[11px] sm:text-xs font-bold font-mono">
                       ● {selectedCity.status}
                     </div>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white drop-shadow-sm">
+                  <h3 className="text-xl sm:text-3xl font-extrabold text-white drop-shadow-sm">
                     {selectedCity.name}
                   </h3>
                   <p className="text-white/90 text-xs sm:text-sm mt-1 font-medium">
@@ -215,43 +215,43 @@ export default function CorridorMapSection() {
                 </div>
 
                 {/* Hub Metrics */}
-                <div className="my-6 py-4 border-y border-white/20 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <div className="my-4 sm:my-6 py-3 sm:py-4 border-y border-white/20 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                   <div>
-                    <span className="text-white/80 text-xs font-mono uppercase tracking-wider block">
+                    <span className="text-white/80 text-[11px] sm:text-xs font-mono uppercase tracking-wider block">
                       EV Chargers Free
                     </span>
-                    <span className="text-xl sm:text-2xl font-black text-white mt-1 font-mono block drop-shadow-sm">
+                    <span className="text-lg sm:text-2xl font-black text-white mt-0.5 sm:mt-1 font-mono block drop-shadow-sm">
                       {selectedCity.availableBays} <span className="text-xs text-white/80 font-normal">/ {selectedCity.evBays} Free</span>
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-white/80 text-xs font-mono uppercase tracking-wider block">
+                    <span className="text-white/80 text-[11px] sm:text-xs font-mono uppercase tracking-wider block">
                       Dine Capacity
                     </span>
-                    <span className="text-xl sm:text-2xl font-black text-white mt-1 font-mono block drop-shadow-sm">
+                    <span className="text-lg sm:text-2xl font-black text-white mt-0.5 sm:mt-1 font-mono block drop-shadow-sm">
                       {selectedCity.diningCapacity}+ <span className="text-xs text-white/80 font-normal">Seats</span>
                     </span>
                   </div>
 
                   <div className="col-span-2 sm:col-span-1">
-                    <span className="text-white/80 text-xs font-mono uppercase tracking-wider block">
+                    <span className="text-white/80 text-[11px] sm:text-xs font-mono uppercase tracking-wider block">
                       FastTag RFID
                     </span>
-                    <span className="text-sm font-bold text-white mt-2 block flex items-center gap-1 drop-shadow-sm">
+                    <span className="text-xs sm:text-sm font-bold text-white mt-1 sm:mt-2 block flex items-center gap-1 drop-shadow-sm">
                       <CheckCircle2 className="w-4 h-4 text-white" /> Auto Ingress
                     </span>
                   </div>
                 </div>
 
                 {/* Direct Action */}
-                <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                   <div className="text-xs text-white/90 font-medium">
                     Real-time bay reservations synced via NexMile super-app
                   </div>
                   <a
                     href="#journey"
-                    className="py-2.5 px-6 rounded-full bg-black/80 hover:bg-black text-white text-xs font-mono font-bold shadow-md transition-all"
+                    className="py-2.5 px-6 rounded-full bg-black/80 hover:bg-black text-white text-xs font-mono font-bold shadow-md transition-all text-center justify-center"
                   >
                     Reserve Highway Bay
                   </a>

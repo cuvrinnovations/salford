@@ -55,7 +55,7 @@ export default function FeaturesStepsSection() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-[#06070B] text-white border-b border-white/5 overflow-hidden select-none">
+    <section className="relative py-16 sm:py-28 px-4 sm:px-6 md:px-12 bg-[#06070B] text-white border-b border-white/5 overflow-hidden select-none">
       
       {/* Background Subtle Architectural Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
@@ -63,21 +63,21 @@ export default function FeaturesStepsSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Section Header: Dark Technical Typography */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-3xl mb-12 sm:mb-16">
           <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
             [ AUTONOMOUS HIGHWAY ORCHESTRATION ]
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase leading-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase leading-tight break-words">
             Orchestrate Highway Execution <br />
             <span className="text-nex-gradient">From Approach To Departure</span>
           </h2>
-          <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-slate-400 text-xs sm:text-base leading-relaxed">
             Eliminate traditional rest stop congestion. Salford connects vehicle navigation, charging dispensers, dining kitchens, and gate access into one frictionless system.
           </p>
         </div>
 
         {/* 2-Column: Left Step Selector on Dark Glass, Right NotchedCard */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-stretch">
           
           {/* Step Selector List with Terminal Industries Technical Tabs */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
@@ -132,12 +132,12 @@ export default function FeaturesStepsSection() {
               showLineAnimation={true}
               className="h-full"
             >
-              <div className="p-8 sm:p-12 flex flex-col justify-between h-full min-h-[460px]">
+              <div className="p-5 sm:p-10 flex flex-col justify-between h-full min-h-[auto] sm:min-h-[460px]">
                 
                 {/* Header */}
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="px-3.5 py-1.5 rounded-full bg-black/40 border border-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4 sm:mb-6">
+                    <span className="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-black/40 border border-white/20 text-white font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider">
                       Step {steps[activeStep].num} • {steps[activeStep].label}
                     </span>
                     <span className="text-xs font-mono text-white font-bold drop-shadow-sm">
@@ -145,23 +145,23 @@ export default function FeaturesStepsSection() {
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug drop-shadow-sm">
+                  <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug drop-shadow-sm">
                     {steps[activeStep].title}
                   </h3>
 
-                  <p className="mt-4 text-white/90 text-sm sm:text-base leading-relaxed max-w-xl font-sans font-medium">
+                  <p className="mt-3 sm:mt-4 text-white/90 text-xs sm:text-base leading-relaxed max-w-xl font-sans font-medium">
                     {steps[activeStep].description}
                   </p>
                 </div>
 
                 {/* Step Stats and Metrics Grid */}
-                <div className="mt-8 pt-6 border-t border-white/20 flex flex-wrap gap-3">
+                <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-white/20 flex flex-wrap gap-2 sm:gap-3">
                   {steps[activeStep].stats.map((stat, i) => (
                     <span
                       key={i}
-                      className="px-3.5 py-1.5 rounded-xl bg-black/30 border border-white/20 text-xs font-mono text-white flex items-center gap-2"
+                      className="px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-xl bg-black/30 border border-white/20 text-[11px] sm:text-xs font-mono text-white flex items-center gap-1.5 sm:gap-2"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />
                       <span>{stat}</span>
                     </span>
                   ))}

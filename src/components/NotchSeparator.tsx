@@ -198,9 +198,9 @@ export default function NotchSeparator({
           </div>
 
           {/* Center Monospace Technical Telemetry inside the Notch */}
-          <div className="absolute left-1/2 bottom-1.5 sm:bottom-2.5 -translate-x-1/2 flex items-center gap-2 pointer-events-none z-20">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping" />
-            <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-slate-300 bg-black/80 px-2.5 py-0.5 rounded-full border border-white/15 backdrop-blur-md shadow-sm">
+          <div className="absolute left-1/2 bottom-1.5 sm:bottom-2.5 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2 pointer-events-none z-20 max-w-[90vw]">
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping shrink-0" />
+            <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-slate-300 bg-black/80 px-2.5 py-0.5 rounded-full border border-white/15 backdrop-blur-md shadow-sm truncate max-w-[82vw]">
               {accentText}
             </span>
           </div>

@@ -61,7 +61,7 @@ const partners = [
 
 export default function LogoWallSection() {
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
+    <section className="relative py-16 sm:py-28 px-4 sm:px-6 md:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
       
       {/* Background Subtle Architectural Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#05242405_1px,transparent_1px),linear-gradient(to_bottom,#05242405_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
@@ -69,30 +69,30 @@ export default function LogoWallSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Intro Section Header: Prestigious & High-Impact */}
-        <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-xs font-mono font-bold text-[#052424] mb-4">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>[ STATUTORY COOPERATIVE NETWORK • GOVT. OF INDIA ]</span>
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-300 text-[11px] sm:text-xs font-mono font-bold text-[#052424] mb-4 max-w-full">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <span className="truncate">[ STATUTORY COOPERATIVE NETWORK • GOVT. OF INDIA ]</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[#052424] tracking-tight uppercase leading-[1.08] mb-6">
+          <h2 className="text-2xl sm:text-4xl lg:text-6xl font-black text-[#052424] tracking-tight uppercase leading-[1.1] sm:leading-[1.08] mb-4 sm:mb-6 break-words">
             Powering the highway corridors <br />
             <span className="text-nex-gradient">behind the brands you know.</span>
           </h2>
 
-          <p className="text-sm sm:text-base text-[#052424]/75 leading-relaxed font-normal">
-            Salford Future Highway City standardizes 4-acre world-class wayside mobility infrastructure across Kerala’s 6-lane National Highway 66 — operating under statutory recognition by the <strong className="text-[#052424]">Ministry of Cooperation, Government of India</strong> (Reg: <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">MSCS/CR/1691/2026</code>) in coordination with national transport, clean energy, and digital tolling authorities.
+          <p className="text-xs sm:text-base text-[#052424]/75 leading-relaxed font-normal">
+            Salford Future Highway City standardizes 4-acre world-class wayside mobility infrastructure across Kerala’s 6-lane National Highway 66 — operating under statutory recognition by the <strong className="text-[#052424]">Ministry of Cooperation, Government of India</strong> (Reg: <code className="font-mono text-[11px] sm:text-xs bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">MSCS/CR/1691/2026</code>) in coordination with national transport, clean energy, and digital tolling authorities.
           </p>
         </div>
 
         {/* Technical Partner Grid with Terminal Industries Crosshairs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {partners.map((partner, idx) => {
             const Icon = partner.icon;
             return (
               <div
                 key={idx}
-                className="group relative p-7 rounded-3xl bg-[#F8FAFC] border border-slate-200 hover:bg-nex-gradient hover:text-white hover:border-transparent transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1 overflow-hidden"
+                className="group relative p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-[#F8FAFC] border border-slate-200 hover:bg-nex-gradient hover:text-white hover:border-transparent transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1 overflow-hidden"
               >
                 {/* Terminal Industries Corner Crosshairs (+) */}
                 <span className="absolute top-2.5 left-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-white/80 transition-colors select-none">
@@ -152,7 +152,7 @@ export default function LogoWallSection() {
         </div>
 
         {/* Live Corridor Metric Ribbon below the partner grid */}
-        <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-nex-gradient text-white border border-white/20 shadow-2xl shadow-orange-500/25 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-nex-gradient text-white border border-white/20 shadow-2xl shadow-orange-500/25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div className="flex flex-col">
             <span className="text-[10px] font-mono uppercase tracking-wider text-white/80">
               NH 66 Corridor Alignment

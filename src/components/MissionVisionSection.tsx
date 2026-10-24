@@ -85,7 +85,7 @@ export default function MissionVisionSection() {
               </p>
 
               {/* Title matching screenshot */}
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#052424] tracking-tight leading-[1.1] mb-10">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#052424] tracking-tight leading-[1.1] mb-8 sm:mb-10 break-words">
                 Our Guiding Vision for National Highway 66:
               </h2>
 
@@ -191,7 +191,7 @@ export default function MissionVisionSection() {
           {/* ============================================================== */}
           <div className="lg:col-span-6 relative">
             <div
-              className="relative w-full min-h-[580px] p-8 sm:p-10 text-white flex flex-col justify-between shadow-2xl transition-all"
+              className="relative w-full min-h-[auto] sm:min-h-[580px] p-5 sm:p-8 lg:p-10 text-white flex flex-col justify-between shadow-2xl transition-all"
               style={{
                 '--d27fb6da': `url(#${clipId})`,
                 clipPath: 'var(--d27fb6da)',
@@ -202,17 +202,17 @@ export default function MissionVisionSection() {
               
               {/* Mission Header matching screenshot */}
               <div>
-                <div className="text-xl sm:text-2xl font-normal tracking-tight text-white/90 mb-1">
+                <div className="text-lg sm:text-2xl font-normal tracking-tight text-white/90 mb-1">
                   <span className="font-bold text-white">With Salford</span>{' '}
                   <span className="text-white/70">our mission delivers</span>
                 </div>
 
-                <div className="my-3">
-                  <p className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-mono drop-shadow-sm">
+                <div className="my-2 sm:my-3">
+                  <p className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-mono drop-shadow-sm">
                     10,000,000+
                   </p>
-                  <div className="flex items-center gap-2 mt-1 text-xs sm:text-sm text-white/90 font-mono font-semibold">
-                    <span>Target Clean & Dignified Highway Miles</span>
+                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm text-white/90 font-mono font-semibold">
+                    <span>Target Clean Highway Miles</span>
                     <span>•</span>
                     <span className="text-white font-bold">100% Zero Emission</span>
                   </div>
@@ -249,38 +249,38 @@ export default function MissionVisionSection() {
                   </p>
 
                   <div className="space-y-2.5 text-xs sm:text-sm">
-                    <div className="flex items-center justify-between py-1 border-b border-white/20">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-1.5 border-b border-white/20">
                       <span className="text-white/90">
                         <strong className="text-white">EV Supercharging</strong> (350kW DC Dispensers, 18 Min Top-up):
                       </span>
-                      <span className="font-mono font-bold text-white shrink-0 ml-3">
+                      <span className="font-mono font-bold text-white shrink-0">
                         32 Bays / Hub
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1 border-b border-white/20">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-1.5 border-b border-white/20">
                       <span className="text-white/90">
                         <strong className="text-white">Commercial Driver Welfare</strong> (Free Snooze Pods, Showers):
                       </span>
-                      <span className="font-mono font-bold text-white shrink-0 ml-3">
+                      <span className="font-mono font-bold text-white shrink-0">
                         Zero Cost Care
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1 border-b border-white/20">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-1.5 border-b border-white/20">
                       <span className="text-white/90">
                         <strong className="text-white">Regional Farm Sourcing</strong> (Malabar Heritage Food Court):
                       </span>
-                      <span className="font-mono font-bold text-white shrink-0 ml-3">
+                      <span className="font-mono font-bold text-white shrink-0">
                         100% Authentic
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-1.5">
                       <span className="text-white/90">
                         <strong className="text-white">Emergency Trauma Care</strong> (24/7 Medical Stabilization):
                       </span>
-                      <span className="font-mono font-bold text-white shrink-0 ml-3">
+                      <span className="font-mono font-bold text-white shrink-0">
                         &lt; 5 Min Response
                       </span>
                     </div>

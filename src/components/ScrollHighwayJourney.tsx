@@ -58,7 +58,7 @@ export default function ScrollHighwayJourney() {
   return (
     <section
       id="journey"
-      className="relative w-full py-24 sm:py-32 bg-[#06070B] text-white flex flex-col justify-between select-none overflow-hidden"
+      className="relative w-full py-16 sm:py-32 bg-[#06070B] text-white flex flex-col justify-between select-none overflow-hidden"
     >
       {/* Background Aerial Highway Image with Deep Vignette */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
@@ -73,26 +73,26 @@ export default function ScrollHighwayJourney() {
         <div className="absolute inset-0 bg-radial-[at_center] from-transparent via-[#06070B]/70 to-[#06070B]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 w-full">
         {/* Top Section Header & HUD */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 pb-8 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-12 sm:mb-16 pb-6 sm:pb-8 border-b border-white/10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono text-xs uppercase tracking-widest mb-4">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono text-[11px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-4">
               <Navigation2 className="w-3.5 h-3.5" />
               <span>HIGHWAY JOURNEY ORCHESTRATION</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white max-w-2xl">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white max-w-2xl break-words">
               From High-Speed Transit to{' '}
               <span className="text-nex-gradient">Effortless Sanctuary</span>
             </h2>
-            <p className="mt-4 text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+            <p className="mt-3 sm:mt-4 text-slate-300 text-xs sm:text-base max-w-xl leading-relaxed font-normal">
               Experience the future of interstate travel along National Highway 66—seamlessly transitioning
               from multi-lane cruising to ultra-fast charging, gourmet dining, and executive relaxation.
             </p>
           </div>
 
           {/* Real-Time Telemetry Badge */}
-          <div className="p-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-slate-300">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs text-slate-300">
             <div className="flex items-center gap-2">
               <span className="flex h-2 w-2 relative">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -127,7 +127,7 @@ export default function ScrollHighwayJourney() {
         </div>
 
         {/* 4 Journey Milestones Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {milestones.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -169,30 +169,30 @@ export default function ScrollHighwayJourney() {
         </div>
 
         {/* Bottom CTA Row */}
-        <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-orange-500/10 via-red-500/10 to-transparent border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-nex-gradient flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/30">
-              <BatteryCharging className="w-6 h-6 text-white" />
+        <div className="mt-10 sm:mt-12 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-orange-500/10 via-red-500/10 to-transparent border border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-nex-gradient flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/30">
+              <BatteryCharging className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-white">Experience Salford Future Highway City</h4>
+              <h4 className="text-sm sm:text-base font-bold text-white">Experience Salford Future Highway City</h4>
               <p className="text-xs sm:text-sm text-slate-300">
                 Kerala’s first 4-acre integrated transit city on the NH 66 greenfield corridor.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
             <a
               href="#amenities"
-              className="px-6 py-3 rounded-full bg-nex-gradient text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-orange-500/30 flex items-center gap-2"
+              className="px-5 sm:px-6 py-3 rounded-full bg-nex-gradient text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2 text-center"
             >
               <span>Explore Campus Amenities</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-4 h-4 shrink-0" />
             </a>
             <a
               href="#corridors"
-              className="px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all"
+              className="px-5 sm:px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider border border-white/15 transition-all text-center justify-center"
             >
               View Network Map
             </a>

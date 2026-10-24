@@ -17,22 +17,22 @@ export default function FooterHeaderSection() {
       <FooterCircuitAnimation />
 
       {/* Footer Header matching Terminal Industries footer-header */}
-      <div className="relative z-10 py-28 px-6 sm:px-12 max-w-7xl mx-auto border-b border-white/10">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+      <div className="relative z-10 py-16 sm:py-28 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 sm:gap-10">
           <div className="max-w-3xl">
             <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-4 block">
               [ NATIONAL HIGHWAY 66 KERALA ]
             </span>
-            <h2 className="text-4xl sm:text-6xl md:text-7xl font-black text-white uppercase tracking-tight leading-[1.05]">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight leading-[1.05] break-words">
               The highway of the future <br />
               <span className="text-nex-gradient">starts today.</span>
             </h2>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full lg:w-auto">
             <a
               href="#journey"
-              className="button-tilt-primary py-4 px-8 text-sm font-extrabold flex items-center gap-2 group"
+              className="button-tilt-primary py-3.5 sm:py-4 px-6 sm:px-8 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 group text-center"
             >
               <span>Take Charge of Your Highway</span>
               <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -40,7 +40,7 @@ export default function FooterHeaderSection() {
             
             <a
               href="tel:18004257253"
-              className="button-tilt py-4 px-6 text-xs text-slate-300 flex items-center gap-2"
+              className="button-tilt py-3.5 sm:py-4 px-5 sm:px-6 text-xs text-slate-300 flex items-center justify-center gap-2 text-center"
             >
               <PhoneCall className="w-3.5 h-3.5 text-orange-400" />
               <span>1800-425-SALFORD</span>
@@ -50,11 +50,11 @@ export default function FooterHeaderSection() {
       </div>
 
       {/* Directory Columns */}
-      <div className="relative z-10 py-20 px-6 sm:px-12 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="relative z-10 py-12 sm:py-20 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
           
           {/* Brand Info (2 cols) */}
-          <div className="lg:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-nex-gradient flex items-center justify-center font-black text-white text-xl shadow-lg shadow-orange-500/25">
                 S
@@ -185,7 +185,7 @@ export default function FooterHeaderSection() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+        <div className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400 text-center sm:text-left">
           <p>
             © {new Date().getFullYear()} Salford Multi-State Housing and Construction Cooperative Society Limited.
           </p>

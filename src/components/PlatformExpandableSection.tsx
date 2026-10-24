@@ -60,7 +60,7 @@ export default function PlatformExpandableSection() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <section className="relative py-28 px-6 sm:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
+    <section className="relative py-16 sm:py-28 px-4 sm:px-6 md:px-12 bg-white text-[#052424] border-b border-slate-200 overflow-hidden select-none">
       
       {/* Background Subtle Architectural Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#05242405_1px,transparent_1px),linear-gradient(to_bottom,#05242405_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
@@ -68,23 +68,23 @@ export default function PlatformExpandableSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Header: Crisp White Background with Dark Technical Typography */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-12 sm:mb-16">
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-[#052424]/60 font-semibold mb-3 block">
               [ 4-ACRE INTEGRATED ECOSYSTEM ]
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight break-words">
               One Unified Network. <br />
               <span className="text-nex-gradient">Infinite Possibilities.</span>
             </h2>
           </div>
-          <p className="max-w-md text-[#052424]/70 text-sm sm:text-base leading-relaxed">
+          <p className="max-w-md text-[#052424]/70 text-xs sm:text-base leading-relaxed">
             Every Salford wayside campus connects high-speed mobility with executive business and authentic Kerala hospitality. Explore each integrated pillar.
           </p>
         </div>
 
         {/* 2-Column: Left Accordion, Right Active NotchedCard */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           
           {/* Left Column: Capability Accordion List */}
           <div className="lg:col-span-5 flex flex-col gap-3">
@@ -141,7 +141,7 @@ export default function PlatformExpandableSection() {
               showLineAnimation={true}
               className="h-full"
             >
-              <div className="relative min-h-[460px] h-full flex flex-col justify-end p-8 sm:p-12 overflow-hidden">
+              <div className="relative min-h-[340px] sm:min-h-[460px] h-full flex flex-col justify-end p-5 sm:p-12 overflow-hidden">
                 <Image
                   src={capabilities[activeTab].image}
                   alt={capabilities[activeTab].title}
@@ -151,18 +151,18 @@ export default function PlatformExpandableSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
 
                 <div className="relative z-10">
-                  <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-xs font-bold uppercase tracking-wider mb-3 inline-block">
+                  <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-2 sm:mb-3 inline-block">
                     {capabilities[activeTab].category}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-md">
+                  <h3 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight drop-shadow-md">
                     {capabilities[activeTab].title}
                   </h3>
 
-                  <div className="mt-6 pt-5 border-t border-white/20 flex flex-wrap gap-3">
+                  <div className="mt-4 sm:mt-6 pt-3 sm:pt-5 border-t border-white/20 flex flex-wrap gap-2 sm:gap-3">
                     {capabilities[activeTab].metrics.map((m, i) => (
                       <span
                         key={i}
-                        className="px-3.5 py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-xs font-mono text-white shadow-sm"
+                        className="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-mono text-white shadow-sm"
                       >
                         ⚡ {m}
                       </span>

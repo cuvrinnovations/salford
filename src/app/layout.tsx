@@ -4,6 +4,9 @@ import './globals.css';
 
 export const viewport: Viewport = {
   themeColor: '#06070B',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export const metadata: Metadata = {
@@ -28,8 +31,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark bg-[#06070B] text-slate-100 antialiased selection:bg-[#FF9F1C] selection:text-black">
-      <body className="bg-[#06070B] text-slate-100 min-h-screen flex flex-col relative">
+    <html lang="en" className="dark bg-[#06070B] text-slate-100 antialiased selection:bg-[#FF9F1C] selection:text-black overflow-x-hidden max-w-[100vw]">
+      <body className="bg-[#06070B] text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden max-w-[100vw] w-full">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

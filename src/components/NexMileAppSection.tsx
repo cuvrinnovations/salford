@@ -58,29 +58,29 @@ export default function NexMileAppSection() {
   };
 
   return (
-    <section id="app" className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#06070B] overflow-hidden">
+    <section id="app" className="relative py-16 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#06070B] overflow-hidden">
       
       {/* Background Solar Flares */}
-      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-r from-orange-500/15 to-red-600/10 rounded-full blur-[180px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[350px] sm:w-[700px] h-[350px] sm:h-[700px] bg-gradient-to-r from-orange-500/15 to-red-600/10 rounded-full blur-[100px] sm:blur-[180px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-xs uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 sm:mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Digital Highway Ecosystem</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight break-words">
             Meet <span className="text-nex-gradient">NexMile</span>: The Highway Super-App
           </h2>
-          <p className="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-slate-400 text-xs sm:text-base leading-relaxed">
             Your personal copilot for National Highway 66. Effortlessly orchestrate EV charging, dining pre-orders, conference pod unlocks, and highway roadside assistance from a single, unified interface.
           </p>
         </div>
 
         {/* 2-Column: Video Player on Left, Feature Breakdown on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           
           {/* Left Column: Device Mockup with Video */}
           <div className="lg:col-span-7 flex flex-col items-center">
@@ -99,26 +99,26 @@ export default function NexMileAppSection() {
                 />
 
                 {/* Video Controls Overlay */}
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between p-2.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 opacity-90 transition-opacity">
-                  <div className="flex items-center gap-3">
+                <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between p-2 sm:p-2.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 opacity-90 transition-opacity">
+                  <div className="flex items-center gap-2 sm:gap-3 overflow-hidden">
                     <button
                       onClick={togglePlay}
-                      className="w-8 h-8 rounded-lg bg-orange-500 text-black flex items-center justify-center hover:scale-105 transition-transform"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-orange-500 text-black flex items-center justify-center hover:scale-105 transition-transform shrink-0"
                       aria-label={isPlaying ? 'Pause Video' : 'Play Video'}
                     >
-                      {isPlaying ? <Pause className="w-4 h-4 fill-black" /> : <Play className="w-4 h-4 fill-black ml-0.5" />}
+                      {isPlaying ? <Pause className="w-3.5 h-3.5 fill-black" /> : <Play className="w-3.5 h-3.5 fill-black ml-0.5" />}
                     </button>
-                    <span className="text-xs font-mono text-slate-200">
-                      NexMile UI Prototype Walkthrough • 1080p
+                    <span className="text-[10px] sm:text-xs font-mono text-slate-200 truncate">
+                      NexMile UI Walkthrough • 1080p
                     </span>
                   </div>
 
                   <button
                     onClick={toggleMute}
-                    className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 ml-2"
                     aria-label={isMuted ? 'Unmute Audio' : 'Mute Audio'}
                   >
-                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                    {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                   </button>
                 </div>
               </div>
@@ -126,17 +126,17 @@ export default function NexMileAppSection() {
             </div>
 
             {/* App Store Buttons */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <button className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
-                <Smartphone className="w-5 h-5 text-orange-400" />
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
+              <button className="flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
+                <Smartphone className="w-5 h-5 text-orange-400 shrink-0" />
                 <div className="text-left">
                   <p className="text-[10px] text-slate-400 uppercase font-mono">Download on</p>
                   <p className="text-sm font-bold leading-none">Apple App Store</p>
                 </div>
               </button>
 
-              <button className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
-                <Download className="w-5 h-5 text-orange-400" />
+              <button className="flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
+                <Download className="w-5 h-5 text-orange-400 shrink-0" />
                 <div className="text-left">
                   <p className="text-[10px] text-slate-400 uppercase font-mono">Get it on</p>
                   <p className="text-sm font-bold leading-none">Google Play</p>
