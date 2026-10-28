@@ -2,12 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-interface WaveAnimationProps {
-  className?: string;
-  opacity?: number;
-}
-
-export default function WaveAnimation({ className = '', opacity = 1 }: WaveAnimationProps) {
+export default function WaveAnimation() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -16,119 +11,144 @@ export default function WaveAnimation({ className = '', opacity = 1 }: WaveAnima
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animationFrameId: number;
-    let width = (canvas.width = canvas.parentElement?.clientWidth || window.innerWidth);
-    let height = (canvas.height = canvas.parentElement?.clientHeight || window.innerHeight);
+    let animId: number;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
-    // Mouse influence
-    let mouseX = width / 2;
-    let mouseY = height / 2;
-    let targetMouseY = height / 2;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouseX = e.clientX - rect.left;
-      targetMouseY = e.clientY - rect.top;
+    const opt = {
+      count: 15,
+      range: { x: 20, y: 70 },
+      duration: { min: 25, max: 45 },
+      thickness: 6,
+      strokeColor: '#000000',
+      level: 0.15, // bottom 15% of viewport
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    const random = (min: number, max: number) => {
+      return Math.floor(Math.random() * (max - min + 1) + min);
+    };
+
+    // Quadratic easing in/out from Blackex wave.js
+    const ease = (t: number, b: number, c: number, d: number) => {
+      let time = t / (d / 2);
+      if (time < 1) return (c / 2) * time * time + b;
+      time--;
+      return (-c / 2) * (time * (time - 2) - 1) + b;
+    };
+
+    class Point {
+      anchorX: number;
+      anchorY: number;
+      x: number;
+      y: number;
+      initialX = 0;
+      initialY = 0;
+      targetX = 0;
+      targetY = 0;
+      tick = 0;
+      duration = 0;
+
+      constructor(pos: { x: number; y: number }) {
+        this.anchorX = pos.x;
+        this.anchorY = pos.y;
+        this.x = pos.x;
+        this.y = pos.y;
+        this.setTarget();
+      }
+
+      setTarget() {
+        this.initialX = this.x;
+        this.initialY = this.y;
+        this.targetX = this.anchorX + random(0, 2 * opt.range.x) - opt.range.x;
+        this.targetY = this.anchorY + random(0, 2 * opt.range.y) - opt.range.y;
+        this.tick = 0;
+        this.duration = random(opt.duration.min, opt.duration.max);
+      }
+
+      update() {
+        const dx = this.targetX - this.x;
+        const dy = this.targetY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (Math.abs(dist) <= 0.5 || this.tick >= this.duration) {
+          this.setTarget();
+        } else {
+          this.y = ease(this.tick, this.initialY, this.targetY - this.initialY, this.duration);
+          this.x = ease(this.tick, this.initialX, this.targetX - this.initialX, this.duration);
+          this.tick++;
+        }
+      }
+    }
+
+    let points: Point[] = [];
+
+    const initPoints = () => {
+      points = [];
+      const totalPoints = opt.count + 2;
+      const step = (width + 2 * opt.range.x) / (opt.count - 1);
+
+      for (let g = totalPoints; g > 0; g--) {
+        points.push(
+          new Point({
+            x: step * (g - 1) - opt.range.x,
+            y: height - height * opt.level,
+          })
+        );
+      }
+      // Reverse so points go left to right
+      points.reverse();
+    };
+
+    initPoints();
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = canvas.parentElement?.clientWidth || window.innerWidth;
-      height = canvas.height = canvas.parentElement?.clientHeight || window.innerHeight;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initPoints();
     };
 
     window.addEventListener('resize', handleResize);
 
-    // Multi-harmonic wave configurations matching Blackex / sine-waves.js style
-    const waves = [
-      {
-        timeModifier: 0.015,
-        lineWidth: 1.8,
-        amplitude: 55,
-        wavelength: 0.004,
-        color: 'rgba(255, 255, 255, 0.75)',
-        phase: 0,
-      },
-      {
-        timeModifier: 0.022,
-        lineWidth: 1.2,
-        amplitude: 85,
-        wavelength: 0.003,
-        color: 'rgba(255, 255, 255, 0.45)',
-        phase: 1.5,
-      },
-      {
-        timeModifier: 0.012,
-        lineWidth: 1.0,
-        amplitude: 110,
-        wavelength: 0.002,
-        color: 'rgba(255, 255, 255, 0.3)',
-        phase: 3.0,
-      },
-      {
-        timeModifier: 0.028,
-        lineWidth: 1.5,
-        amplitude: 40,
-        wavelength: 0.006,
-        color: 'rgba(255, 255, 255, 0.55)',
-        phase: 4.5,
-      },
-      {
-        timeModifier: 0.008,
-        lineWidth: 0.8,
-        amplitude: 130,
-        wavelength: 0.0018,
-        color: 'rgba(255, 255, 255, 0.2)',
-        phase: 2.2,
-      },
-    ];
-
-    let step = 0;
-
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Smooth mouse follow
-      mouseY += (targetMouseY - mouseY) * 0.05;
-      const centerY = height * 0.55 + (mouseY - height * 0.55) * 0.15;
+      // Update points
+      for (let i = 0; i < points.length; i++) {
+        points[i].update();
+      }
 
-      step += 1;
+      // Draw quadratic curve wave filled with black downwards
+      ctx.beginPath();
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = opt.thickness;
+      ctx.strokeStyle = opt.strokeColor;
 
-      // Draw each intertwined wave
-      waves.forEach((wave) => {
-        ctx.beginPath();
-        ctx.lineWidth = wave.lineWidth;
-        ctx.strokeStyle = wave.color;
+      if (points.length > 0) {
+        ctx.moveTo(points[0].x, points[0].y);
 
-        const currentPhase = wave.phase + step * wave.timeModifier;
-
-        for (let x = 0; x <= width; x += 3) {
-          // Multi-harmonic compound sine wave for natural organic flow
-          const y =
-            centerY +
-            Math.sin(x * wave.wavelength + currentPhase) * wave.amplitude +
-            Math.sin(x * wave.wavelength * 0.5 + currentPhase * 0.7) * (wave.amplitude * 0.35);
-
-          if (x === 0) {
-            ctx.moveTo(x, y);
-          } else {
-            ctx.lineTo(x, y);
-          }
+        for (let i = 0; i < points.length - 1; i++) {
+          const midX = (points[i].x + points[i + 1].x) / 2;
+          const midY = (points[i].y + points[i + 1].y) / 2;
+          ctx.quadraticCurveTo(points[i].x, points[i].y, midX, midY);
         }
 
+        // Close path down to bottom corners and fill black
+        ctx.lineTo(width + opt.range.x + opt.thickness, height + opt.thickness);
+        ctx.lineTo(-opt.range.x - opt.thickness, height + opt.thickness);
+        ctx.closePath();
+        ctx.fillStyle = '#000000';
+        ctx.fill();
         ctx.stroke();
-      });
+      }
 
-      animationFrameId = requestAnimationFrame(render);
+      animId = requestAnimationFrame(render);
     };
 
     render();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('mousemove', handleMouseMove);
+      cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
     };
   }, []);
@@ -136,8 +156,9 @@ export default function WaveAnimation({ className = '', opacity = 1 }: WaveAnima
   return (
     <canvas
       ref={canvasRef}
-      className={`absolute inset-0 pointer-events-none z-10 w-full h-full ${className}`}
-      style={{ opacity }}
+      id="wave"
+      className="absolute bottom-0 left-0 w-full h-full pointer-events-none z-10"
+      style={{ display: 'block' }}
     />
   );
 }

@@ -1,42 +1,38 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
-import MetricsStrip from '@/components/MetricsStrip';
-import AmenitiesBentoSection from '@/components/AmenitiesBentoSection';
-import CorridorMapSection from '@/components/CorridorMapSection';
-import ModularHomesSection from '@/components/ModularHomesSection';
-import WomenImpactSection from '@/components/WomenImpactSection';
-import NexMileAppSection from '@/components/NexMileAppSection';
-import FooterSection from '@/components/FooterSection';
+import AboutSection from '@/components/AboutSection';
+import FactsSection from '@/components/FactsSection';
+import ServicesSection from '@/components/ServicesSection';
+import WorksSection from '@/components/WorksSection';
+import ImpactSection from '@/components/ImpactSection';
+import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-black text-white flex flex-col relative selection:bg-white selection:text-black">
-      {/* 1. Minimalist Parent Navigation */}
+      {/* 1. Blackex Fixed Top Navigation */}
       <Navbar />
 
-      {/* 2. Dual-Project Editorial Hero with Interactive Sketch Animations */}
+      {/* 2. Blackex Fullscreen Hero with Exact Signature Wave Canvas */}
       <HeroSection />
 
-      {/* 3. Parent Cooperative Statutory Authority Strip */}
-      <MetricsStrip />
+      {/* 3. Section 01: About (Manifesto & Dual Flagship Projects) */}
+      <AboutSection />
 
-      {/* 4. PROJECT 01: Salford Highway City (4-Acre Wayside Bento Grid) */}
-      <AmenitiesBentoSection />
+      {/* 4. Facts Counter Parallax (350kW, 4.0 Acres, 30-60 Days, 80% Women) */}
+      <FactsSection />
 
-      {/* 5. PROJECT 01: NH-66 Corridor 5 Regional Hubs Network */}
-      <CorridorMapSection />
+      {/* 5. Section 02: Divisions & Services (Split Alternating Layout) */}
+      <ServicesSection />
 
-      {/* 6. PROJECT 02: Salford Smart Modular Homes (Capsule Pods, 30-60 Day Build) */}
-      <ModularHomesSection />
+      {/* 6. Section 03: Works (Filterable Portfolio Grid & Lightbox) */}
+      <WorksSection />
 
-      {/* 7. Social Impact: 80% Women Workforce & 5,000 Jobs Mission */}
-      <WomenImpactSection />
+      {/* 7. Section 04: Social Impact (Women Workforce & Green Jobs) */}
+      <ImpactSection />
 
-      {/* 8. NexMile Highway Smart Transit App Walkthrough */}
-      <NexMileAppSection />
-
-      {/* 9. Architectural Parent Company Footer */}
-      <FooterSection />
+      {/* 8. Section 05: Contact & Statutory Registry */}
+      <ContactSection />
     </main>
   );
 }
