@@ -27,20 +27,14 @@ export default function NotchedCard({
   const clipId = `clip-nc-${rawId}`;
   const laserId = `laser-nc-${rawId}`;
 
-  // Glow gradients based on Salford brand colors
+  // Clean Monochrome ambient glows
   const glowStyles = {
-    amber: 'radial-gradient(circle at 85% 15%, rgba(255, 159, 28, 0.20) 0%, rgba(231, 29, 54, 0.10) 35%, transparent 70%)',
-    emerald: 'radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.20) 0%, rgba(0, 229, 255, 0.10) 35%, transparent 70%)',
-    cyan: 'radial-gradient(circle at 85% 15%, rgba(0, 229, 255, 0.20) 0%, rgba(255, 159, 28, 0.10) 35%, transparent 70%)',
+    amber: 'radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.12) 0%, rgba(200, 200, 200, 0.05) 35%, transparent 70%)',
+    emerald: 'radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.12) 0%, rgba(180, 180, 180, 0.05) 35%, transparent 70%)',
+    cyan: 'radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.12) 0%, rgba(220, 220, 220, 0.05) 35%, transparent 70%)',
   }[glowColor];
 
-  const strokeColor = variant === 'gradient'
-    ? '#FFFFFF'
-    : {
-        amber: '#FF9F1C',
-        emerald: '#10B981',
-        cyan: '#00E5FF',
-      }[glowColor];
+  const strokeColor = '#FFFFFF';
 
   const Comp = asButton ? 'button' : 'div';
 

@@ -79,7 +79,7 @@ export default function CampusBentoGrid() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-xs uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-white font-mono text-xs uppercase tracking-wider mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>4-Acre World-Class Ecosystem</span>
             </div>
@@ -100,7 +100,7 @@ export default function CampusBentoGrid() {
             return (
               <div
                 key={item.id}
-                className={`group relative rounded-3xl overflow-hidden glass-card border border-white/10 hover:border-orange-500/40 transition-all duration-500 flex flex-col justify-between ${item.colSpan}`}
+                className={`group relative rounded-3xl overflow-hidden glass-card border border-white/10 hover:border-white/25 transition-all duration-500 flex flex-col justify-between ${item.colSpan}`}
               >
                 {/* Background Image Container */}
                 <div className="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden">
@@ -115,11 +115,11 @@ export default function CampusBentoGrid() {
                   
                   {/* Top Badge */}
                   <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-xs font-semibold text-slate-200">
-                    <Icon className="w-3.5 h-3.5 text-orange-400" />
+                    <Icon className="w-3.5 h-3.5 text-white" />
                     <span>{item.category}</span>
                   </div>
 
-                  <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-300 group-hover:text-white group-hover:bg-orange-500 group-hover:border-orange-400 transition-all">
+                  <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-300 group-hover:text-white group-hover:bg-white text-black group-hover:border-white/30 transition-all">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>
@@ -127,7 +127,7 @@ export default function CampusBentoGrid() {
                 {/* Content Section */}
                 <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between bg-[#0D101A]/90">
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-orange-400 transition-colors">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-white transition-colors">
                       {item.title}
                     </h3>
                     <p className="mt-3 text-slate-400 text-xs sm:text-sm leading-relaxed font-normal">
@@ -167,7 +167,7 @@ export default function CampusBentoGrid() {
           </div>
 
           <div className="relative z-10 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-semibold mb-4">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Full-Spectrum Infrastructure</span>
             </div>

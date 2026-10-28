@@ -100,12 +100,12 @@ export default function NotchSeparator({
             />
           </mask>
 
-          {/* Salford Signature Solar Amber to Speed Crimson Gradient */}
+          {/* Salford Pure White Chrome Laser Pulse Gradient */}
           <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FF9F1C" />
-            <stop offset="50%" stopColor="#FF9F1C" />
-            <stop offset="85%" stopColor="#E71D36" />
-            <stop offset="100%" stopColor="#00E5FF" />
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="40%" stopColor="#E4E4E7" />
+            <stop offset="70%" stopColor="#A1A1AA" />
+            <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
 
           {/* Ambient Glow Filter */}
@@ -199,7 +199,7 @@ export default function NotchSeparator({
 
           {/* Center Monospace Technical Telemetry inside the Notch */}
           <div className="absolute left-1/2 bottom-1.5 sm:bottom-2.5 -translate-x-1/2 flex items-center gap-1.5 sm:gap-2 pointer-events-none z-20 max-w-[90vw]">
-            <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping shrink-0" />
             <span className="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-slate-300 bg-black/80 px-2.5 py-0.5 rounded-full border border-white/15 backdrop-blur-md shadow-sm truncate max-w-[82vw]">
               {accentText}
             </span>

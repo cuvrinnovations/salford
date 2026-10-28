@@ -96,7 +96,7 @@ export default function PlatformExpandableSection() {
                   onClick={() => setActiveTab(idx)}
                   className={`cursor-pointer rounded-2xl border transition-all duration-300 p-6 ${
                     isOpen
-                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-orange-500/25 scale-[1.01]'
+                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-white/10 scale-[1.01]'
                       : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#052424] border-slate-200'
                   }`}
                 >

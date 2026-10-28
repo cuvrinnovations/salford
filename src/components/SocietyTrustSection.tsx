@@ -65,13 +65,13 @@ export default function SocietyTrustSection() {
               {/* Gold Emblem Representation */}
               <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-amber-500 via-orange-500 to-amber-300 p-1 shrink-0 shadow-xl shadow-amber-500/10 flex items-center justify-center">
                 <div className="w-full h-full rounded-full bg-white flex flex-col items-center justify-center text-center p-2 border border-amber-400/40">
-                  <Award className="w-6 h-6 sm:w-8 sm:h-8 text-amber-600" />
-                  <span className="text-[7px] sm:text-[8px] font-mono font-bold text-amber-700 mt-0.5">MSCS INDIA</span>
+                  <Award className="w-6 h-6 sm:w-8 sm:h-8 text-zinc-300" />
+                  <span className="text-[7px] sm:text-[8px] font-mono font-bold text-zinc-400 mt-0.5">MSCS INDIA</span>
                 </div>
               </div>
 
               <div>
-                <p className="text-[11px] sm:text-xs font-mono text-amber-700 font-semibold tracking-wider uppercase">
+                <p className="text-[11px] sm:text-xs font-mono text-zinc-400 font-semibold tracking-wider uppercase">
                   Government of India Statutory Recognition
                 </p>
                 <h3 className="text-lg sm:text-2xl font-bold text-[#052424] mt-1 break-words">
@@ -102,10 +102,10 @@ export default function SocietyTrustSection() {
             return (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-orange-500/40 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] hover:bg-white border border-slate-200 hover:border-white/25 transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-orange-600 flex items-center justify-center mb-4 shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-zinc-200 flex items-center justify-center mb-4 shadow-sm">
                     <Icon className="w-5 h-5" />
                   </div>
                   <span className="text-[10px] font-mono text-[#052424]/60 uppercase tracking-wider">

@@ -92,7 +92,7 @@ export default function LogoWallSection() {
             return (
               <div
                 key={idx}
-                className="group relative p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-[#F8FAFC] border border-slate-200 hover:bg-nex-gradient hover:text-white hover:border-transparent transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1 overflow-hidden"
+                className="group relative p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-[#F8FAFC] border border-slate-200 hover:bg-nex-gradient hover:text-white hover:border-transparent transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:shadow-white/10 hover:-translate-y-1 overflow-hidden"
               >
                 {/* Terminal Industries Corner Crosshairs (+) */}
                 <span className="absolute top-2.5 left-3 text-[11px] font-mono font-light text-slate-300 group-hover:text-white/80 transition-colors select-none">
@@ -152,7 +152,7 @@ export default function LogoWallSection() {
         </div>
 
         {/* Live Corridor Metric Ribbon below the partner grid */}
-        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-nex-gradient text-white border border-white/20 shadow-2xl shadow-orange-500/25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="mt-10 sm:mt-14 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-nex-gradient text-white border border-white/20 shadow-2xl shadow-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div className="flex flex-col">
             <span className="text-[10px] font-mono uppercase tracking-wider text-white/80">
               NH 66 Corridor Alignment

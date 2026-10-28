@@ -67,7 +67,7 @@ export default function NexMileAppSection() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 sm:mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-white font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 sm:mb-4">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Digital Highway Ecosystem</span>
           </div>
@@ -103,7 +103,7 @@ export default function NexMileAppSection() {
                   <div className="flex items-center gap-2 sm:gap-3 overflow-hidden">
                     <button
                       onClick={togglePlay}
-                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-orange-500 text-black flex items-center justify-center hover:scale-105 transition-transform shrink-0"
+                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white text-black text-black flex items-center justify-center hover:scale-105 transition-transform shrink-0"
                       aria-label={isPlaying ? 'Pause Video' : 'Play Video'}
                     >
                       {isPlaying ? <Pause className="w-3.5 h-3.5 fill-black" /> : <Play className="w-3.5 h-3.5 fill-black ml-0.5" />}
@@ -128,7 +128,7 @@ export default function NexMileAppSection() {
             {/* App Store Buttons */}
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
               <button className="flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
-                <Smartphone className="w-5 h-5 text-orange-400 shrink-0" />
+                <Smartphone className="w-5 h-5 text-white shrink-0" />
                 <div className="text-left">
                   <p className="text-[10px] text-slate-400 uppercase font-mono">Download on</p>
                   <p className="text-sm font-bold leading-none">Apple App Store</p>
@@ -136,7 +136,7 @@ export default function NexMileAppSection() {
               </button>
 
               <button className="flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
-                <Download className="w-5 h-5 text-orange-400 shrink-0" />
+                <Download className="w-5 h-5 text-white shrink-0" />
                 <div className="text-left">
                   <p className="text-[10px] text-slate-400 uppercase font-mono">Get it on</p>
                   <p className="text-sm font-bold leading-none">Google Play</p>
@@ -152,15 +152,15 @@ export default function NexMileAppSection() {
               return (
                 <div
                   key={feat.id}
-                  className="p-5 rounded-2xl glass-card border border-white/10 hover:border-orange-500/40 transition-all duration-300 group"
+                  className="p-5 rounded-2xl glass-card border border-white/10 hover:border-white/25 transition-all duration-300 group"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/40 text-orange-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <h4 className="text-base font-bold text-white group-hover:text-orange-400 transition-colors">
+                        <h4 className="text-base font-bold text-white group-hover:text-white transition-colors">
                           {feat.title}
                         </h4>
                         <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
@@ -177,8 +177,8 @@ export default function NexMileAppSection() {
             })}
 
             {/* Quick Stat Pill */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-orange-500/15 via-red-500/10 to-transparent border border-orange-500/30 flex items-center gap-3 text-xs text-slate-300">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-orange-500/15 via-red-500/10 to-transparent border border-white/20 flex items-center gap-3 text-xs text-slate-300">
+              <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
               <span>
                 Integrated with <strong>FastTag RFID</strong> for zero-stop automatic barrier access and consolidated travel billing.
               </span>

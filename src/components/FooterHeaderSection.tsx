@@ -20,7 +20,7 @@ export default function FooterHeaderSection() {
       <div className="relative z-10 py-16 sm:py-28 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto border-b border-white/10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 sm:gap-10">
           <div className="max-w-3xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-4 block">
+            <span className="font-mono text-xs uppercase tracking-widest text-white font-semibold mb-4 block">
               [ NATIONAL HIGHWAY 66 KERALA ]
             </span>
             <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight leading-[1.05] break-words">
@@ -42,7 +42,7 @@ export default function FooterHeaderSection() {
               href="tel:18004257253"
               className="button-tilt py-3.5 sm:py-4 px-5 sm:px-6 text-xs text-slate-300 flex items-center justify-center gap-2 text-center"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-orange-400" />
+              <PhoneCall className="w-3.5 h-3.5 text-white" />
               <span>1800-425-SALFORD</span>
             </a>
           </div>
@@ -56,14 +56,14 @@ export default function FooterHeaderSection() {
           {/* Brand Info (2 cols) */}
           <div className="sm:col-span-2 lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-nex-gradient flex items-center justify-center font-black text-white text-xl shadow-lg shadow-orange-500/25">
+              <div className="w-10 h-10 rounded-xl bg-nex-gradient flex items-center justify-center font-black text-white text-xl shadow-lg shadow-white/10">
                 S
               </div>
               <div>
                 <span className="text-lg font-black tracking-wider text-white block">
                   SALFORD
                 </span>
-                <span className="text-[10px] tracking-widest text-orange-400 uppercase font-mono block">
+                <span className="text-[10px] tracking-widest text-white uppercase font-mono block">
                   FUTURE HIGHWAY CITY
                 </span>
               </div>
@@ -75,7 +75,7 @@ export default function FooterHeaderSection() {
             </p>
 
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-300">
-              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <ShieldCheck className="w-4 h-4 text-white" />
               <span>Reg: MSCS/CR/1691/2026 (Govt. of India)</span>
             </div>
           </div>
@@ -87,27 +87,27 @@ export default function FooterHeaderSection() {
             </h5>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
               <li>
-                <a href="#amenities" className="hover:text-orange-400 transition-colors">
+                <a href="#amenities" className="hover:text-white transition-colors">
                   350kW DC EV Charging
                 </a>
               </li>
               <li>
-                <a href="#amenities" className="hover:text-orange-400 transition-colors">
+                <a href="#amenities" className="hover:text-white transition-colors">
                   Malabar Heritage Diner
                 </a>
               </li>
               <li>
-                <a href="#amenities" className="hover:text-orange-400 transition-colors">
+                <a href="#amenities" className="hover:text-white transition-colors">
                   Executive Boardrooms
                 </a>
               </li>
               <li>
-                <a href="#amenities" className="hover:text-orange-400 transition-colors">
+                <a href="#amenities" className="hover:text-white transition-colors">
                   Luxury Snooze Suites
                 </a>
               </li>
               <li>
-                <a href="#amenities" className="hover:text-orange-400 transition-colors">
+                <a href="#amenities" className="hover:text-white transition-colors">
                   Commercial Driver Care
                 </a>
               </li>
@@ -121,27 +121,27 @@ export default function FooterHeaderSection() {
             </h5>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
               <li>
-                <a href="#corridors" className="hover:text-orange-400 transition-colors">
+                <a href="#corridors" className="hover:text-white transition-colors">
                   Kochi Gateway (KM 430)
                 </a>
               </li>
               <li>
-                <a href="#corridors" className="hover:text-orange-400 transition-colors">
+                <a href="#corridors" className="hover:text-white transition-colors">
                   Thrissur Central (KM 362)
                 </a>
               </li>
               <li>
-                <a href="#corridors" className="hover:text-orange-400 transition-colors">
+                <a href="#corridors" className="hover:text-white transition-colors">
                   Kozhikode Malabar (KM 240)
                 </a>
               </li>
               <li>
-                <a href="#corridors" className="hover:text-orange-400 transition-colors">
+                <a href="#corridors" className="hover:text-white transition-colors">
                   Kannur Coastal (KM 145)
                 </a>
               </li>
               <li>
-                <a href="#corridors" className="hover:text-orange-400 transition-colors">
+                <a href="#corridors" className="hover:text-white transition-colors">
                   Trivandrum Capital (KM 592)
                 </a>
               </li>
@@ -155,27 +155,27 @@ export default function FooterHeaderSection() {
             </h5>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-400">
               <li>
-                <a href="#governance" className="hover:text-orange-400 transition-colors">
+                <a href="#governance" className="hover:text-white transition-colors">
                   Multi-State Society Act
                 </a>
               </li>
               <li>
-                <a href="#governance" className="hover:text-orange-400 transition-colors">
+                <a href="#governance" className="hover:text-white transition-colors">
                   Statutory Audit Compliance
                 </a>
               </li>
               <li>
-                <a href="#governance" className="hover:text-orange-400 transition-colors">
+                <a href="#governance" className="hover:text-white transition-colors">
                   Green Solar Net Metering
                 </a>
               </li>
               <li>
-                <a href="#app" className="hover:text-orange-400 transition-colors">
+                <a href="#app" className="hover:text-white transition-colors">
                   NexMile Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="#app" className="hover:text-orange-400 transition-colors">
+                <a href="#app" className="hover:text-white transition-colors">
                   FastTag Terms of Access
                 </a>
               </li>
@@ -195,7 +195,7 @@ export default function FooterHeaderSection() {
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition-colors"
           >
             <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5 text-orange-400" />
+            <ArrowUp className="w-3.5 h-3.5 text-white" />
           </button>
         </div>
       </div>

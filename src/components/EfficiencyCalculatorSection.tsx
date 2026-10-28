@@ -16,13 +16,13 @@ export default function EfficiencyCalculatorSection() {
     <section className="relative py-28 px-6 sm:px-12 bg-[#080A12] border-b border-white/5 overflow-hidden">
       
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/10 rounded-full blur-[180px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-white/5 rounded-full blur-[180px] pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto">
         
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-xs uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-white font-mono text-xs uppercase tracking-wider mb-4">
             <Calculator className="w-3.5 h-3.5" />
             <span>Highway Travel & Energy Efficiency Calculator</span>
           </div>
@@ -56,7 +56,7 @@ export default function EfficiencyCalculatorSection() {
                     onClick={() => setVehicleType(type.id as any)}
                     className={`p-3 rounded-2xl text-xs font-bold transition-all text-center border ${
                       vehicleType === type.id
-                        ? 'bg-orange-500/20 text-orange-400 border-orange-500/60 shadow-lg shadow-orange-500/10'
+                        ? 'bg-white/10 text-white border-white/40 shadow-lg shadow-white/5'
                         : 'bg-white/5 text-slate-400 border-white/10 hover:bg-white/10'
                     }`}
                   >
@@ -72,7 +72,7 @@ export default function EfficiencyCalculatorSection() {
                     Monthly Highway Kilometers
                   </span>
                   <span className="text-xl font-extrabold text-white font-mono">
-                    {monthlyKm.toLocaleString()} <span className="text-xs text-orange-400">km/mo</span>
+                    {monthlyKm.toLocaleString()} <span className="text-xs text-white">km/mo</span>
                   </span>
                 </div>
                 <input
@@ -98,45 +98,45 @@ export default function EfficiencyCalculatorSection() {
           </div>
 
           {/* Real-time Calculated ROI Output Column */}
-          <div className="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#121728] via-[#0E121E] to-[#0A0D16] border border-orange-500/30 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+          <div className="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#121728] via-[#0E121E] to-[#0A0D16] border border-white/20 flex flex-col justify-between shadow-2xl relative overflow-hidden">
             
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
               {/* Metric 1: Hours Saved */}
               <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col">
-                <div className="w-8 h-8 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center mb-3">
                   <Clock className="w-4 h-4" />
                 </div>
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
                   Transit Time Saved
                 </span>
                 <span className="text-3xl font-black text-white mt-1 font-mono">
-                  {hoursSaved} <span className="text-xs text-orange-400 font-sans">hrs/mo</span>
+                  {hoursSaved} <span className="text-xs text-white font-sans">hrs/mo</span>
                 </span>
               </div>
 
               {/* Metric 2: Fuel/Energy Savings */}
               <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col">
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded-xl bg-white/10 text-white flex items-center justify-center mb-3">
                   <TrendingUp className="w-4 h-4" />
                 </div>
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
                   Est. Cost Saved
                 </span>
-                <span className="text-3xl font-black text-emerald-400 mt-1 font-mono">
+                <span className="text-3xl font-black text-white mt-1 font-mono">
                   ₹{fuelSavings.toLocaleString()}
                 </span>
               </div>
 
               {/* Metric 3: Carbon Offset */}
               <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-col">
-                <div className="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mb-3">
+                <div className="w-8 h-8 rounded-xl bg-white/10 text-zinc-300 flex items-center justify-center mb-3">
                   <Leaf className="w-4 h-4" />
                 </div>
                 <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider">
                   Clean Solar Offset
                 </span>
                 <span className="text-3xl font-black text-cyan-300 mt-1 font-mono">
-                  {co2Offset} <span className="text-xs text-cyan-400 font-sans">kg CO₂</span>
+                  {co2Offset} <span className="text-xs text-zinc-300 font-sans">kg CO₂</span>
                 </span>
               </div>
             </div>

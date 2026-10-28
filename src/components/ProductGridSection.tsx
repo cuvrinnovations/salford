@@ -52,7 +52,7 @@ export default function ProductGridSection() {
         {/* Header: Dark Technical Typography */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-12 sm:mb-16">
           <div className="max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
+            <span className="font-mono text-xs uppercase tracking-widest text-white font-semibold mb-3 block">
               [ MODULAR WAYSIDE ADOPTION • TERMINAL STANDARDS ]
             </span>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase leading-tight break-words">
@@ -86,7 +86,7 @@ export default function ProductGridSection() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     
-                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono font-bold text-orange-400">
+                    <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-mono font-bold text-white">
                       {item.step}
                     </div>
 
@@ -111,7 +111,7 @@ export default function ProductGridSection() {
                     className="w-full py-3.5 px-6 rounded-full bg-black/80 hover:bg-black text-white flex items-center justify-between text-xs font-mono font-bold transition-all shadow-md"
                   >
                     <span>{item.action}</span>
-                    <ArrowUpRight className="w-4 h-4 text-orange-400" />
+                    <ArrowUpRight className="w-4 h-4 text-white" />
                   </a>
                 </div>
               </div>

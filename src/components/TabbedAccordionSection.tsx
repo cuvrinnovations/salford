@@ -75,7 +75,7 @@ export default function TabbedAccordionSection() {
         
         {/* Header: Dark Technical Typography */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 font-mono text-xs uppercase tracking-wider mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-white font-mono text-xs uppercase tracking-wider mb-4">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>Frequently Asked Questions</span>
           </div>
@@ -96,7 +96,7 @@ export default function TabbedAccordionSection() {
               }}
               className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider transition-all border ${
                 activeCategory === cat
-                  ? 'bg-orange-500 text-black border-orange-400 shadow-lg shadow-orange-500/20 scale-105'
+                  ? 'bg-white text-black text-black border-white/30 shadow-lg shadow-white/10 scale-105'
                   : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white'
               }`}
             >

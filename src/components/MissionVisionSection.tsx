@@ -169,7 +169,7 @@ export default function MissionVisionSection() {
                     />
                     <div className="flex justify-between items-center text-[10px] sm:text-xs font-mono font-bold text-[#052424]/60 mt-2">
                       <span>1 - LOW</span>
-                      <span className="text-orange-600 bg-orange-50 font-bold px-2 py-0.5 rounded border border-orange-200">
+                      <span className="text-zinc-200 bg-orange-50 font-bold px-2 py-0.5 rounded border border-zinc-300">
                         {safetyPriority} - {safetyPriority > 7 ? 'ABSOLUTE MANDATE' : 'MEDIUM'}
                       </span>
                       <span>10 - HIGH</span>
@@ -298,8 +298,8 @@ export default function MissionVisionSection() {
                 </p>
 
                 {submitted ? (
-                  <div className="p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center gap-2">
-                    <Check className="w-4 h-4 text-emerald-400" />
+                  <div className="p-3 rounded-xl bg-white/10 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center gap-2">
+                    <Check className="w-4 h-4 text-white" />
                     <span>Charter requested! We will reach out shortly.</span>
                   </div>
                 ) : (
@@ -314,13 +314,13 @@ export default function MissionVisionSection() {
                         placeholder="name@email.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-transparent border-b border-white/30 focus:border-orange-400 text-sm text-white placeholder-white/30 pb-1.5 outline-none font-mono transition-colors"
+                        className="w-full bg-transparent border-b border-white/30 focus:border-white/30 text-sm text-white placeholder-white/30 pb-1.5 outline-none font-mono transition-colors"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-400 hover:to-red-400 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-orange-500/20 active:scale-95"
+                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-400 hover:to-red-400 text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-lg shadow-white/10 active:scale-95"
                     >
                       SUBMIT
                     </button>

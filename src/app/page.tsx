@@ -15,7 +15,7 @@ import FooterHeaderSection from '@/components/FooterHeaderSection';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#06070B] text-slate-100 flex flex-col relative selection:bg-[#FF9F1C] selection:text-black">
+    <main className="min-h-screen bg-[#06070B] text-zinc-100 flex flex-col relative selection:bg-white selection:text-black">
       {/* 1. Minimalist Technical Navigation */}
       <Navbar />
 

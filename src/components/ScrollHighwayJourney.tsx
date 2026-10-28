@@ -14,8 +14,8 @@ export default function ScrollHighwayJourney() {
         'Cruising down Kerala’s freshly upgraded 6-lane National Highway 66. Smooth black asphalt, tropical palm-lined vistas, and high-speed transit connecting Kochi, Kannur, and Kozhikode.',
       badge: '6-Lane Greenfield Standard',
       icon: Navigation2,
-      accentColor: 'text-orange-400',
-      badgeBorder: 'border-orange-500/30 bg-orange-500/10 text-orange-400',
+      accentColor: 'text-white',
+      badgeBorder: 'border-white/20 bg-white/5 text-white',
     },
     {
       step: '02',
@@ -26,8 +26,8 @@ export default function ScrollHighwayJourney() {
         'Vehicle telemetry automatically synchronizes with the Salford network: ultra-fast charging bay #04 is reserved, and authentic dining orders are pre-dispatched to the kitchen.',
       badge: '350kW DC Bay Queued',
       icon: Zap,
-      accentColor: 'text-cyan-400',
-      badgeBorder: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300',
+      accentColor: 'text-zinc-300',
+      badgeBorder: 'border-white/20 bg-white/5 text-cyan-300',
     },
     {
       step: '03',
@@ -38,8 +38,8 @@ export default function ScrollHighwayJourney() {
         'Decelerating off the expressway onto the dedicated Salford slip road. The illuminated architectural pylon welcomes travelers to a fully integrated 4-acre world-class wayside city.',
       badge: 'Automated FastTag RFID Entry',
       icon: Compass,
-      accentColor: 'text-amber-400',
-      badgeBorder: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+      accentColor: 'text-zinc-300',
+      badgeBorder: 'border-white/20 bg-white/5 text-amber-300',
     },
     {
       step: '04',
@@ -50,8 +50,8 @@ export default function ScrollHighwayJourney() {
         'Arrive at Salford Future Highway City. Step into luxury rest suites, savor traditional Malabar delicacies, or host executive conferences while your vehicle charges in 18 minutes.',
       badge: '100% Solar-Powered Campus',
       icon: BatteryCharging,
-      accentColor: 'text-emerald-400',
-      badgeBorder: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+      accentColor: 'text-white',
+      badgeBorder: 'border-white/20 bg-white/5 text-emerald-300',
     },
   ];
 
@@ -77,7 +77,7 @@ export default function ScrollHighwayJourney() {
         {/* Top Section Header & HUD */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-12 sm:mb-16 pb-6 sm:pb-8 border-b border-white/10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 font-mono text-[11px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-4">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/5 border border-white/20 text-white font-mono text-[11px] sm:text-xs uppercase tracking-widest mb-3 sm:mb-4">
               <Navigation2 className="w-3.5 h-3.5" />
               <span>HIGHWAY JOURNEY ORCHESTRATION</span>
             </div>
@@ -107,7 +107,7 @@ export default function ScrollHighwayJourney() {
             <div className="h-6 w-px bg-white/10 hidden sm:block" />
 
             <div className="flex items-center gap-2">
-              <Gauge className="w-4 h-4 text-orange-400" />
+              <Gauge className="w-4 h-4 text-white" />
               <div>
                 <span className="text-slate-400 text-[10px] block">CRUISE SPEED</span>
                 <span className="text-white font-bold">110 KM/H</span>
@@ -117,7 +117,7 @@ export default function ScrollHighwayJourney() {
             <div className="h-6 w-px bg-white/10 hidden sm:block" />
 
             <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-cyan-400" />
+              <Zap className="w-4 h-4 text-zinc-300" />
               <div>
                 <span className="text-slate-400 text-[10px] block">FAST CHARGING</span>
                 <span className="text-cyan-300 font-bold">32 BAYS READY</span>
@@ -133,12 +133,12 @@ export default function ScrollHighwayJourney() {
             return (
               <div
                 key={idx}
-                className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-orange-500/40 hover:bg-white/[0.06] transition-all duration-300 shadow-2xl"
+                className="group relative flex flex-col justify-between p-6 sm:p-7 rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/10 hover:border-white/25 hover:bg-white/[0.06] transition-all duration-300 shadow-2xl"
               >
                 {/* Card Top: Step Indicator & Icon */}
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl font-black font-mono text-white/30 group-hover:text-orange-400/80 transition-colors">
+                    <span className="text-2xl font-black font-mono text-white/30 group-hover:text-white/80 transition-colors">
                       {item.step}
                     </span>
                     <div className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -149,7 +149,7 @@ export default function ScrollHighwayJourney() {
                   <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">
                     {item.tag}
                   </div>
-                  <h3 className="text-lg font-bold text-white group-hover:text-orange-300 transition-colors tracking-tight mb-3">
+                  <h3 className="text-lg font-bold text-white group-hover:text-zinc-300 transition-colors tracking-tight mb-3">
                     {item.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
@@ -171,7 +171,7 @@ export default function ScrollHighwayJourney() {
         {/* Bottom CTA Row */}
         <div className="mt-10 sm:mt-12 p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-orange-500/10 via-red-500/10 to-transparent border border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-center gap-3 sm:gap-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-nex-gradient flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/30">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-nex-gradient flex items-center justify-center shrink-0 shadow-lg shadow-white/15">
               <BatteryCharging className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
@@ -185,7 +185,7 @@ export default function ScrollHighwayJourney() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0">
             <a
               href="#amenities"
-              className="px-5 sm:px-6 py-3 rounded-full bg-nex-gradient text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2 text-center"
+              className="px-5 sm:px-6 py-3 rounded-full bg-nex-gradient text-white text-xs font-bold uppercase tracking-wider hover:brightness-110 transition-all shadow-lg shadow-white/15 flex items-center justify-center gap-2 text-center"
             >
               <span>Explore Campus Amenities</span>
               <ChevronRight className="w-4 h-4 shrink-0" />

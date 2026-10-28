@@ -64,7 +64,7 @@ export default function FeaturesStepsSection() {
         
         {/* Section Header: Dark Technical Typography */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <span className="font-mono text-xs uppercase tracking-widest text-orange-400 font-semibold mb-3 block">
+          <span className="font-mono text-xs uppercase tracking-widest text-white font-semibold mb-3 block">
             [ AUTONOMOUS HIGHWAY ORCHESTRATION ]
           </span>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight uppercase leading-tight break-words">
@@ -89,7 +89,7 @@ export default function FeaturesStepsSection() {
                   onClick={() => setActiveStep(idx)}
                   className={`w-full text-left p-5 rounded-2xl transition-all duration-300 border flex items-center justify-between ${
                     isActive
-                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-orange-500/25 scale-[1.02]'
+                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-white/10 scale-[1.02]'
                       : 'bg-white/[0.03] hover:bg-white/[0.06] text-slate-300 border-white/10 hover:border-white/20'
                   }`}
                 >

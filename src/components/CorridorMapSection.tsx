@@ -97,7 +97,7 @@ export default function CorridorMapSection() {
         {/* Title: Crisp White Background with Dark Typography */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-[#052424] font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 sm:mb-4">
-            <Navigation className="w-3.5 h-3.5 text-orange-500" />
+            <Navigation className="w-3.5 h-3.5 text-white" />
             <span>National Highway 66 Kerala Network</span>
           </div>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-[#052424] tracking-tight uppercase leading-tight break-words">
@@ -125,7 +125,7 @@ export default function CorridorMapSection() {
                   onClick={() => setSelectedCity(city)}
                   className={`w-full text-left p-4 rounded-2xl transition-all duration-300 flex items-center justify-between border ${
                     isSelected
-                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-orange-500/25 scale-[1.02]'
+                      ? 'bg-nex-gradient text-white border-transparent shadow-xl shadow-white/10 scale-[1.02]'
                       : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#052424] border-slate-200'
                   }`}
                 >
@@ -161,9 +161,9 @@ export default function CorridorMapSection() {
                     <span
                       className={`text-[10px] sm:text-[11px] font-semibold px-2 py-0.5 rounded-full ${
                         city.status === 'Operational'
-                          ? 'bg-emerald-500/20 text-emerald-600 border border-emerald-500/30'
+                          ? 'bg-white/10 text-emerald-600 border border-white/20'
                           : city.status === 'Commissioning'
-                          ? 'bg-amber-500/20 text-amber-600 border border-amber-500/30'
+                          ? 'bg-white/10 text-zinc-300 border border-white/20'
                           : 'bg-slate-200 text-slate-600 border border-slate-300'
                       }`}
                     >
@@ -171,7 +171,7 @@ export default function CorridorMapSection() {
                     </span>
                     <ChevronRight
                       className={`w-4 h-4 shrink-0 transition-transform ${
-                        isSelected ? 'rotate-90 text-orange-400' : 'text-slate-400'
+                        isSelected ? 'rotate-90 text-white' : 'text-slate-400'
                       }`}
                     />
                   </div>
@@ -197,7 +197,7 @@ export default function CorridorMapSection() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/40" />
                     
                     <div className="absolute top-3 left-3 px-2.5 sm:px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-mono text-white">
-                      <MapPin className="w-3.5 h-3.5 text-orange-400 inline mr-1" />
+                      <MapPin className="w-3.5 h-3.5 text-white inline mr-1" />
                       {selectedCity.corridorKM}
                     </div>
 
