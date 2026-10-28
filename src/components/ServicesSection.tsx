@@ -45,7 +45,7 @@ export default function ServicesSection() {
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="section-heading">
-            <span>02.</span> Divisions
+            <span>03.</span> Divisions
           </h2>
           <h3 className="section-subtitle">
             Infrastructure &bull; Modular Living &bull; Digital Mobility

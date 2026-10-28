@@ -18,7 +18,7 @@ export default function Navbar() {
       }
 
       // Check current section for active link
-      const sections = ['home', 'about', 'services', 'works', 'impact', 'contact'];
+      const sections = ['home', 'about', 'vision', 'services', 'works', 'impact', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -38,12 +38,12 @@ export default function Navbar() {
   const navLinksLeft = [
     { name: 'Home', href: '#home', id: 'home' },
     { name: 'About', href: '#about', id: 'about' },
-    { name: 'Divisions', href: '#services', id: 'services' },
+    { name: 'Vision', href: '#vision', id: 'vision' },
   ];
 
   const navLinksRight = [
+    { name: 'Divisions', href: '#services', id: 'services' },
     { name: 'Works', href: '#works', id: 'works' },
-    { name: 'Impact', href: '#impact', id: 'impact' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 

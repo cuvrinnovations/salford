@@ -160,7 +160,7 @@ export default function WorksSection() {
       <div className="max-w-6xl mx-auto px-6 md:px-12 mb-16 text-center">
         {/* Section Heading */}
         <h2 className="section-heading">
-          <span>03.</span> Works
+          <span>04.</span> Works
         </h2>
         <h3 className="section-subtitle">
           Highway Cities &bull; Smart Modular Homes

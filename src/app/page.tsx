@@ -1,6 +1,7 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
+import MissionVisionSection from '@/components/MissionVisionSection';
 import FactsSection from '@/components/FactsSection';
 import ServicesSection from '@/components/ServicesSection';
 import WorksSection from '@/components/WorksSection';
@@ -9,7 +10,7 @@ import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white flex flex-col relative selection:bg-white selection:text-black">
+    <main className="min-h-screen bg-black text-white flex flex-col relative selection:bg-[#ff264a] selection:text-white">
       {/* 1. Blackex Fixed Top Navigation */}
       <Navbar />
 
@@ -19,19 +20,22 @@ export default function Home() {
       {/* 3. Section 01: About (Manifesto & Dual Flagship Projects) */}
       <AboutSection />
 
-      {/* 4. Facts Counter Parallax (350kW, 4.0 Acres, 30-60 Days, 80% Women) */}
+      {/* 4. Section 02: Mission & Vision (Sovereign Purpose & Horizon 2035) */}
+      <MissionVisionSection />
+
+      {/* 5. Facts Counter Parallax (350kW, 4.0 Acres, 30-60 Days, 80% Women) */}
       <FactsSection />
 
-      {/* 5. Section 02: Divisions & Services (Split Alternating Layout) */}
+      {/* 6. Section 03: Divisions & Services (Split Alternating Layout) */}
       <ServicesSection />
 
-      {/* 6. Section 03: Works (Filterable Portfolio Grid & Lightbox) */}
+      {/* 7. Section 04: Works (Editorial Cards & Lightbox) */}
       <WorksSection />
 
-      {/* 7. Section 04: Social Impact (Women Workforce & Green Jobs) */}
+      {/* 8. Section 05: Social Impact (Women Workforce & Green Jobs) */}
       <ImpactSection />
 
-      {/* 8. Section 05: Contact & Statutory Registry */}
+      {/* 9. Section 06: Contact & Statutory Registry */}
       <ContactSection />
     </main>
   );

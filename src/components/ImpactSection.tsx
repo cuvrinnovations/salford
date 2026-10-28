@@ -36,7 +36,7 @@ export default function ImpactSection() {
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="section-heading">
-            <span>04.</span> Impact
+            <span>05.</span> Impact
           </h2>
           <h3 className="section-subtitle">
             Women-Led Precision &bull; Green Industrialization
