@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { Zap, Briefcase, Bed, UtensilsCrossed, ShieldCheck, Plane } from 'lucide-react';
+import HeroSketchAnimation from '@/components/HeroSketchAnimation';
 
 export default function AmenitiesBentoSection() {
   return (
@@ -22,6 +23,24 @@ export default function AmenitiesBentoSection() {
           <p className="mt-4 text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
             Every 4-acre Salford campus integrates 350kW ultra-fast charging, executive business suites, and private rest pods under one architectural canopy.
           </p>
+        </div>
+
+        {/* Interactive CAD Architectural Blueprint Showcase */}
+        <div className="mb-12 rounded-3xl bg-[#080808] border border-[#222222] p-4 sm:p-6 overflow-hidden">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest block">
+                INTERACTIVE 3D CAD BLUEPRINT
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold uppercase tracking-tight text-white">
+                Standardized 4.0-Acre Campus Architecture
+              </h3>
+            </div>
+            <span className="text-xs font-mono text-neutral-500 hidden sm:inline">
+              LIVE 3D PERSPECTIVE // MOVE CURSOR TO ROTATE
+            </span>
+          </div>
+          <HeroSketchAnimation />
         </div>
 
         {/* Modern Bento Grid: High Contrast, 1px Hairline Borders, Zero Gradients */}

@@ -1,20 +1,34 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, ArrowUpRight, Zap, Home } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="fixed top-4 sm:top-6 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 pointer-events-none">
-      {/* Floating Minimalist Capsule Container */}
-      <div className="w-full max-w-5xl bg-[#0A0A0A]/95 backdrop-blur-xl border border-[#222222] shadow-[0_12px_40px_rgba(0,0,0,0.8)] rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between pointer-events-auto transition-all duration-200">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-black/90 backdrop-blur-xl border-b border-[#1A1A1A] py-3 sm:py-4 shadow-2xl'
+          : 'bg-transparent py-5 sm:py-7'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-12 flex items-center justify-between">
         
-        {/* Brand Logo: Clean Monochromatic Geometric Icon + Bold Wordmark */}
-        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center group-hover:bg-neutral-200 transition-colors">
+        {/* Brand Logo: Minimalist Blackex Typography */}
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center group-hover:scale-105 transition-transform">
             <svg
               className="w-4 h-4 text-black"
               viewBox="0 0 24 24"
@@ -30,91 +44,103 @@ export default function Navbar() {
             </svg>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-base font-bold tracking-tight text-white font-sans uppercase">
+          <div className="flex flex-col">
+            <span className="text-base sm:text-lg font-black tracking-[0.2em] text-white uppercase leading-tight font-sans">
               SALFORD
             </span>
-            <span className="hidden sm:inline-block text-[9px] font-mono text-neutral-400 px-2 py-0.5 rounded-full bg-[#181818] border border-[#2A2A2A] uppercase tracking-wider">
-              MSCS COOPERATIVE
+            <span className="text-[8px] font-mono tracking-[0.25em] text-neutral-400 uppercase">
+              COOPERATIVE SOCIETY
             </span>
           </div>
         </Link>
 
-        {/* Center: Clean Minimal Navigation Links for Both Projects */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
-          <a href="#highway" className="hover:text-white transition-colors flex items-center gap-1.5">
-            <span className="text-[10px] text-neutral-600 font-mono">01</span>
+        {/* Center: Clean Spaced Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-8 text-[11px] font-bold tracking-[0.2em] text-neutral-300 uppercase">
+          <a
+            href="#highway"
+            className="hover:text-white transition-colors flex items-center gap-1.5 py-1"
+          >
+            <span className="text-[9px] text-neutral-500 font-mono">01</span>
             <span>Highway City</span>
           </a>
-          <a href="#modular" className="hover:text-white transition-colors flex items-center gap-1.5">
-            <span className="text-[10px] text-neutral-600 font-mono">02</span>
+          <a
+            href="#modular"
+            className="hover:text-white transition-colors flex items-center gap-1.5 py-1"
+          >
+            <span className="text-[9px] text-neutral-500 font-mono">02</span>
             <span>Modular Homes</span>
           </a>
-          <a href="#impact" className="hover:text-white transition-colors">
-            Women Workforce
+          <a
+            href="#impact"
+            className="hover:text-white transition-colors py-1"
+          >
+            <span>Women Workforce</span>
           </a>
-          <a href="#charter" className="hover:text-white transition-colors">
-            Charter
+          <a
+            href="#charter"
+            className="hover:text-white transition-colors py-1"
+          >
+            <span>Charter</span>
           </a>
         </nav>
 
-        {/* Right Action: High-Contrast Solid White Button */}
+        {/* Right CTA Button & Mobile Trigger */}
         <div className="flex items-center gap-3">
           <a
             href="#modular"
-            className="bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-xs uppercase tracking-wider px-4 sm:px-5 py-2 rounded-full transition-all duration-150 flex items-center gap-1.5 shrink-0"
+            className="hidden sm:flex px-5 py-2 rounded-full bg-white hover:bg-neutral-200 text-black text-[10px] font-bold uppercase tracking-[0.2em] transition-all duration-150 items-center gap-1.5 shadow-lg hover:scale-105 active:scale-95"
           >
             <span>Explore Projects</span>
             <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
           </a>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-full bg-[#181818] hover:bg-[#222222] text-white transition-colors"
-            aria-label="Toggle Menu"
+            className="lg:hidden p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+            aria-label="Toggle Navigation"
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile Flyout Drawer */}
-        {mobileMenuOpen && (
-          <div className="absolute top-full left-0 right-0 mt-3 rounded-2xl bg-[#0D0D0D] border border-[#222222] p-5 shadow-2xl md:hidden flex flex-col gap-4 text-xs font-semibold uppercase tracking-wider">
-            <a
-              href="#highway"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818] flex items-center justify-between"
-            >
-              <span>01 // Highway City</span>
-              <Zap className="w-4 h-4 text-neutral-400" />
-            </a>
-            <a
-              href="#modular"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818] flex items-center justify-between"
-            >
-              <span>02 // Smart Modular Homes</span>
-              <Home className="w-4 h-4 text-neutral-400" />
-            </a>
-            <a
-              href="#impact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818]"
-            >
-              Women Workforce
-            </a>
-            <a
-              href="#charter"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818]"
-            >
-              Cooperative Charter
-            </a>
-          </div>
-        )}
-
       </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="absolute top-full left-0 right-0 bg-[#0B0B0B] border-b border-[#222222] p-6 shadow-2xl lg:hidden flex flex-col gap-4 text-xs font-bold tracking-[0.2em] uppercase">
+          <a
+            href="#highway"
+            onClick={() => setMobileMenuOpen(false)}
+            className="p-3 rounded-xl hover:bg-white/5 text-neutral-200 hover:text-white flex items-center justify-between"
+          >
+            <span>01 // Highway City</span>
+            <Zap className="w-4 h-4 text-neutral-400" />
+          </a>
+          <a
+            href="#modular"
+            onClick={() => setMobileMenuOpen(false)}
+            className="p-3 rounded-xl hover:bg-white/5 text-neutral-200 hover:text-white flex items-center justify-between"
+          >
+            <span>02 // Modular Homes</span>
+            <Home className="w-4 h-4 text-neutral-400" />
+          </a>
+          <a
+            href="#impact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="p-3 rounded-xl hover:bg-white/5 text-neutral-200 hover:text-white"
+          >
+            Women Workforce
+          </a>
+          <a
+            href="#charter"
+            onClick={() => setMobileMenuOpen(false)}
+            className="p-3 rounded-xl hover:bg-white/5 text-neutral-200 hover:text-white"
+          >
+            Statutory Charter
+          </a>
+        </div>
+      )}
     </header>
   );
 }
