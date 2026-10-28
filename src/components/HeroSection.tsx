@@ -1,18 +1,33 @@
 'use client';
 
+import { useState } from 'react';
 import WaveAnimation from './WaveAnimation';
 
 export default function HeroSection() {
+  const [bgMode, setBgMode] = useState<'original' | 'architectural'>('original');
+
+  const bgImage =
+    bgMode === 'original'
+      ? '/assets/blackex_original_bg.jpg'
+      : '/assets/twilight_campus.jpg';
+
   return (
-    <div className="upper-page relative w-full h-screen min-h-[680px] overflow-hidden flex items-center justify-center bg-black" id="home">
-      {/* Background Image with Dark Vignette */}
+    <div
+      className="upper-page relative w-full h-screen min-h-[680px] overflow-hidden flex items-center justify-center bg-black"
+      id="home"
+    >
+      {/* Exact Blackex Black & White Hero Background */}
       <div
-        className="hero-bg absolute inset-0 z-0 bg-cover bg-center"
+        className="hero-bg absolute inset-0 z-0 bg-cover bg-center transition-all duration-700"
         style={{
-          backgroundImage: "url('/assets/twilight_campus.jpg')",
-          filter: 'grayscale(30%) brightness(0.65)',
+          backgroundImage: `url('${bgImage}')`,
+          filter:
+            bgMode === 'original'
+              ? 'grayscale(100%) contrast(1.1) brightness(0.85)'
+              : 'grayscale(100%) contrast(1.2) brightness(0.7)',
         }}
       />
+      {/* Exact Blackex Overlay Linear Gradient */}
       <div className="overlay-top-bottom-dark-85 absolute inset-0 z-0" />
 
       {/* Center Introduction Content */}
@@ -32,6 +47,32 @@ export default function HeroSection() {
             HIGHWAY CITY &bull; SMART MODULAR HOMES
           </h2>
         </div>
+      </div>
+
+      {/* Minimalist Visual Switcher Pill */}
+      <div className="absolute top-24 right-6 z-30 hidden sm:flex items-center space-x-2 bg-black/70 border border-white/20 px-3 py-1.5 text-[9px] font-montserrat uppercase tracking-widest text-neutral-400">
+        <span className="text-neutral-300">B&amp;W Visual:</span>
+        <button
+          onClick={() => setBgMode('original')}
+          className={`px-2 py-0.5 transition-colors ${
+            bgMode === 'original'
+              ? 'text-[#ff264a] font-bold border-b border-[#ff264a]'
+              : 'hover:text-white'
+          }`}
+        >
+          Original Blackex
+        </button>
+        <span>|</span>
+        <button
+          onClick={() => setBgMode('architectural')}
+          className={`px-2 py-0.5 transition-colors ${
+            bgMode === 'architectural'
+              ? 'text-[#ff264a] font-bold border-b border-[#ff264a]'
+              : 'hover:text-white'
+          }`}
+        >
+          Salford Arch
+        </button>
       </div>
 
       {/* Signature Fluid Wave Canvas at Bottom */}
