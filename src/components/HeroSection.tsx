@@ -1,42 +1,58 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import WaveAnimation from './WaveAnimation';
 
 export default function HeroSection() {
-  const [bgMode, setBgMode] = useState<'flagship' | 'modular' | 'highway'>('flagship');
+  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const getBgImage = () => {
-    switch (bgMode) {
-      case 'flagship':
-        return '/assets/salford_cooperative_hero_bw.jpg';
-      case 'modular':
-        return '/assets/salford_hero_bw_modular.jpg';
-      case 'highway':
-        return '/assets/salford_hero_bw_highway.jpg';
-      default:
-        return '/assets/salford_cooperative_hero_bw.jpg';
-    }
-  };
+  const heroImages = [
+    {
+      src: '/assets/salford_cooperative_hero_bw.jpg',
+      alt: 'Salford Flagship Modular Pod and Highway Infrastructure',
+    },
+    {
+      src: '/assets/salford_hero_bw_modular.jpg',
+      alt: 'Salford Smart Modular Capsule Home Pod',
+    },
+    {
+      src: '/assets/salford_hero_bw_highway.jpg',
+      alt: 'Salford Highway City 4-Acre Plaza Campus',
+    },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+    }, 5500);
+
+    return () => clearInterval(timer);
+  }, [heroImages.length]);
 
   return (
     <div
       className="upper-page relative w-full h-screen min-h-[680px] overflow-hidden flex items-center justify-center bg-black"
       id="home"
     >
-      {/* Relevant Salford Pure Black & White Architectural Hero Background */}
-      <div
-        className="hero-bg absolute inset-0 z-0 bg-cover bg-center transition-all duration-700"
-        style={{
-          backgroundImage: `url('${getBgImage()}')`,
-          filter:
-            bgMode === 'flagship'
-              ? 'contrast(1.15) brightness(0.8)'
-              : 'contrast(1.18) brightness(0.78)',
-        }}
-      />
+      {/* Auto-Crossfading High-Contrast Black & White Hero Backgrounds */}
+      {heroImages.map((image, index) => (
+        <div
+          key={image.src}
+          className={`hero-bg absolute inset-0 z-0 bg-cover bg-center transition-all duration-1000 ease-in-out ${
+            index === currentIndex
+              ? 'opacity-100 scale-100'
+              : 'opacity-0 scale-105 pointer-events-none'
+          }`}
+          style={{
+            backgroundImage: `url('${image.src}')`,
+            filter: 'contrast(1.15) brightness(0.8)',
+          }}
+          aria-hidden={index !== currentIndex}
+        />
+      ))}
+
       {/* Exact Blackex Overlay Linear Gradient */}
-      <div className="overlay-top-bottom-dark-85 absolute inset-0 z-0" />
+      <div className="overlay-top-bottom-dark-85 absolute inset-0 z-0 pointer-events-none" />
 
       {/* Center Introduction Content */}
       <div className="relative z-20 introduction text-center max-w-4xl px-6">
@@ -55,43 +71,6 @@ export default function HeroSection() {
             HIGHWAY CITY &bull; SMART MODULAR HOMES
           </h2>
         </div>
-      </div>
-
-      {/* Minimalist Relevant Visual Mode Switcher */}
-      <div className="absolute top-24 right-6 z-30 hidden sm:flex items-center space-x-2 bg-black/80 border border-white/20 px-3 py-1.5 text-[9px] font-montserrat uppercase tracking-widest text-neutral-400">
-        <span className="text-neutral-400">Project View:</span>
-        <button
-          onClick={() => setBgMode('flagship')}
-          className={`px-2 py-0.5 transition-colors ${
-            bgMode === 'flagship'
-              ? 'text-[#ff264a] font-bold border-b border-[#ff264a]'
-              : 'hover:text-white'
-          }`}
-        >
-          Flagship Combined
-        </button>
-        <span>|</span>
-        <button
-          onClick={() => setBgMode('modular')}
-          className={`px-2 py-0.5 transition-colors ${
-            bgMode === 'modular'
-              ? 'text-[#ff264a] font-bold border-b border-[#ff264a]'
-              : 'hover:text-white'
-          }`}
-        >
-          Modular Capsule
-        </button>
-        <span>|</span>
-        <button
-          onClick={() => setBgMode('highway')}
-          className={`px-2 py-0.5 transition-colors ${
-            bgMode === 'highway'
-              ? 'text-[#ff264a] font-bold border-b border-[#ff264a]'
-              : 'hover:text-white'
-          }`}
-        >
-          Highway Plaza
-        </button>
       </div>
 
       {/* Signature Fluid Wave Canvas at Bottom */}
