@@ -2,36 +2,79 @@
 
 export default function FactsSection() {
   const facts = [
-    { number: '350 kW', label: 'EV Supergrids' },
-    { number: '4.0 Acres', label: 'Highway Plazas' },
-    { number: '30–60 Days', label: 'Factory Delivery' },
-    { number: '80%', label: 'Women Workforce' },
+    {
+      number: '350 kW',
+      title: 'EV Supergrids',
+      isPrimary: true,
+    },
+    {
+      number: '4.0 Acres',
+      title: 'Highway Plazas',
+      isPrimary: true,
+    },
+    {
+      number: '30–60 Days',
+      title: 'Factory Delivery',
+      isPrimary: false,
+    },
+    {
+      number: '80%',
+      title: 'Women Workforce',
+      isPrimary: false,
+    },
   ];
 
   return (
-    <section id="facts" className="relative w-full overflow-hidden py-24 md:py-32 bg-black">
-      {/* Background with Dark Overlay */}
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-fixed"
-        style={{
-          backgroundImage: "url('/assets/nh66_aerial.jpg')",
-          filter: 'grayscale(100%) brightness(0.25)',
-        }}
-      />
-      <div className="absolute inset-0 bg-black/85 z-0" />
+    <>
+      {/* Upper Large Divider matching Blackex */}
+      <div className="inner-divider-large" />
 
-      {/* Facts Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 text-center">
-          {facts.map((fact, index) => (
-            <div key={index} className="flex flex-col items-center">
-              <div className="facts-counter-number text-white">{fact.number}</div>
-              <div className="the-line the-line-facts" />
-              <span className="facts-counter-title text-[#ff264a]">{fact.label}</span>
+      {/* Facts Parallax Section */}
+      <section className="section-parallax relative w-full overflow-hidden" id="facts">
+        <div className="container-fluid sections relative z-10 w-full px-4 md:px-8">
+          <div className="row">
+            {/* Parallax background wrapper */}
+            <div
+              className="parallax parallax-facts relative w-full bg-cover bg-center bg-fixed"
+              style={{
+                backgroundImage: "url('/assets/nh66_aerial.jpg')",
+              }}
+            >
+              {/* Parallax Dark Overlay 85% */}
+              <div className="parallax-overlay" />
+
+              {/* Parallax Content */}
+              <div className="parallax-content relative z-10 max-w-6xl mx-auto px-4">
+                <div className="facts-counter-wrapper grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
+                  {facts.map((fact, index) => (
+                    <div key={index} className="text-center">
+                      {/* Counter Number */}
+                      <div className="facts-counter-number">
+                        {fact.number}
+                      </div>
+
+                      {/* Description with inner-dividers and the vertical line */}
+                      <div
+                        className={`facts-counter-description ${
+                          fact.isPrimary ? 'facts-counter-description-primary' : ''
+                        }`}
+                      >
+                        <div className="inner-divider" />
+                        <div className="the-line the-line-facts" />
+                        <div className="inner-divider" />
+                        <span className="facts-counter-title">{fact.title}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Lower Large Divider matching Blackex */}
+      <div className="inner-divider-large" />
+    </>
   );
 }
