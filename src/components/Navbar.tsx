@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Zap, Home } from 'lucide-react';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -35,34 +35,36 @@ export default function Navbar() {
               SALFORD
             </span>
             <span className="hidden sm:inline-block text-[9px] font-mono text-neutral-400 px-2 py-0.5 rounded-full bg-[#181818] border border-[#2A2A2A] uppercase tracking-wider">
-              NH-66
+              MSCS COOPERATIVE
             </span>
           </div>
         </Link>
 
-        {/* Center: Clean Minimal Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7 lg:gap-9 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
-          <a href="#infrastructure" className="hover:text-white transition-colors">
-            Infrastructure
+        {/* Center: Clean Minimal Navigation Links for Both Projects */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-semibold tracking-wider text-neutral-400 uppercase">
+          <a href="#highway" className="hover:text-white transition-colors flex items-center gap-1.5">
+            <span className="text-[10px] text-neutral-600 font-mono">01</span>
+            <span>Highway City</span>
           </a>
-          <a href="#amenities" className="hover:text-white transition-colors">
-            Amenities
+          <a href="#modular" className="hover:text-white transition-colors flex items-center gap-1.5">
+            <span className="text-[10px] text-neutral-600 font-mono">02</span>
+            <span>Modular Homes</span>
           </a>
-          <a href="#network" className="hover:text-white transition-colors">
-            Network
+          <a href="#impact" className="hover:text-white transition-colors">
+            Women Workforce
           </a>
-          <a href="#app" className="hover:text-white transition-colors">
-            NexMile App
+          <a href="#charter" className="hover:text-white transition-colors">
+            Charter
           </a>
         </nav>
 
         {/* Right Action: High-Contrast Solid White Button */}
         <div className="flex items-center gap-3">
           <a
-            href="#app"
+            href="#modular"
             className="bg-white hover:bg-neutral-200 active:scale-95 text-black font-bold text-xs uppercase tracking-wider px-4 sm:px-5 py-2 rounded-full transition-all duration-150 flex items-center gap-1.5 shrink-0"
           >
-            <span>Launch App</span>
+            <span>Explore Projects</span>
             <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
           </a>
 
@@ -80,32 +82,34 @@ export default function Navbar() {
         {mobileMenuOpen && (
           <div className="absolute top-full left-0 right-0 mt-3 rounded-2xl bg-[#0D0D0D] border border-[#222222] p-5 shadow-2xl md:hidden flex flex-col gap-4 text-xs font-semibold uppercase tracking-wider">
             <a
-              href="#infrastructure"
+              href="#highway"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818]"
+              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818] flex items-center justify-between"
             >
-              Infrastructure
+              <span>01 // Highway City</span>
+              <Zap className="w-4 h-4 text-neutral-400" />
             </a>
             <a
-              href="#amenities"
+              href="#modular"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818]"
+              className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818] flex items-center justify-between"
             >
-              Amenities
+              <span>02 // Smart Modular Homes</span>
+              <Home className="w-4 h-4 text-neutral-400" />
             </a>
             <a
-              href="#network"
+              href="#impact"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818]"
             >
-              Network
+              Women Workforce
             </a>
             <a
-              href="#app"
+              href="#charter"
               onClick={() => setMobileMenuOpen(false)}
               className="p-2.5 rounded-lg text-neutral-300 hover:text-white hover:bg-[#181818]"
             >
-              NexMile App
+              Cooperative Charter
             </a>
           </div>
         )}

@@ -13,61 +13,71 @@ export default function FooterSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         
         {/* Giant Monochromatic Architectural Wordmark */}
-        <div className="pb-12 sm:pb-16 border-b border-[#1F1F1F]">
-          <span className="text-5xl sm:text-7xl md:text-9xl font-black tracking-tighter text-neutral-800 uppercase block select-none">
-            SALFORD
-          </span>
+        <div className="pb-12 sm:pb-16 border-b border-[#1F1F1F] flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span className="text-5xl sm:text-7xl md:text-9xl font-black tracking-tighter text-neutral-800 uppercase block select-none leading-none">
+              SALFORD
+            </span>
+            <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest mt-2 block">
+              MULTI-STATE HOUSING AND CONSTRUCTION COOPERATIVE SOCIETY LIMITED
+            </span>
+          </div>
+
+          <div className="font-mono text-xs text-neutral-500">
+            <span className="text-white font-bold block mb-1">REGD: MSCS/CR/1691/2026</span>
+            <span>MINISTRY OF COOPERATION • GOVT. OF INDIA</span>
+          </div>
         </div>
 
-        {/* 4-Column Directory Grid */}
+        {/* 4-Column Directory Grid for Both Projects */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-12 border-b border-[#1F1F1F] text-xs font-mono">
           
           <div>
             <span className="text-neutral-500 uppercase tracking-widest block mb-4">
-              [ INFRASTRUCTURE ]
+              [ 01 // HIGHWAY CITY ]
             </span>
             <ul className="space-y-2.5 text-neutral-400">
-              <li><a href="#amenities" className="hover:text-white transition-colors">350kW EV Supergrid</a></li>
-              <li><a href="#amenities" className="hover:text-white transition-colors">Executive Boardrooms</a></li>
-              <li><a href="#amenities" className="hover:text-white transition-colors">Luxury Snooze Pods</a></li>
-              <li><a href="#amenities" className="hover:text-white transition-colors">Malabar Food Court</a></li>
-              <li><a href="#amenities" className="hover:text-white transition-colors">Rooftop Vertiport</a></li>
+              <li><a href="#highway" className="hover:text-white transition-colors">350kW EV Supergrid</a></li>
+              <li><a href="#highway" className="hover:text-white transition-colors">4-Acre Standardized Plazas</a></li>
+              <li><a href="#network" className="hover:text-white transition-colors">NH-66 Greenfield Corridor</a></li>
+              <li><a href="#app" className="hover:text-white transition-colors">NexMile App &amp; RFID Ingress</a></li>
+              <li><a href="#highway" className="hover:text-white transition-colors">Rooftop Vertiport</a></li>
             </ul>
           </div>
 
           <div>
             <span className="text-neutral-500 uppercase tracking-widest block mb-4">
-              [ CORRIDOR NETWORK ]
+              [ 02 // MODULAR HOMES ]
             </span>
             <ul className="space-y-2.5 text-neutral-400">
-              <li><a href="#network" className="hover:text-white transition-colors">Kochi Gateway (KM 430)</a></li>
-              <li><a href="#network" className="hover:text-white transition-colors">Thrissur Hub (KM 362)</a></li>
-              <li><a href="#network" className="hover:text-white transition-colors">Kozhikode Malabar (KM 240)</a></li>
-              <li><a href="#network" className="hover:text-white transition-colors">Kannur Coastal (KM 145)</a></li>
-              <li><a href="#network" className="hover:text-white transition-colors">Trivandrum Terminal (KM 592)</a></li>
+              <li><a href="#modular" className="hover:text-white transition-colors">Capsule Pod Villas</a></li>
+              <li><a href="#modular" className="hover:text-white transition-colors">1BHK, 2BHK, 3BHK Models</a></li>
+              <li><a href="#modular" className="hover:text-white transition-colors">30–60 Day Move-In</a></li>
+              <li><a href="#modular" className="hover:text-white transition-colors">Zero-Waste Indoor Factory</a></li>
+              <li><a href="#modular" className="hover:text-white transition-colors">Cooperative Loan Assistance</a></li>
             </ul>
           </div>
 
           <div>
             <span className="text-neutral-500 uppercase tracking-widest block mb-4">
-              [ NEXMILE ECOSYSTEM ]
+              [ WOMEN WORKFORCE ]
             </span>
             <ul className="space-y-2.5 text-neutral-400">
-              <li><a href="#app" className="hover:text-white transition-colors">Bay Pre-Booking</a></li>
-              <li><a href="#app" className="hover:text-white transition-colors">RFID FastTag Ingress</a></li>
-              <li><a href="#app" className="hover:text-white transition-colors">Highway Meal Orders</a></li>
-              <li><a href="#app" className="hover:text-white transition-colors">24/7 Roadside SOS</a></li>
+              <li><a href="#impact" className="hover:text-white transition-colors">80% Women Production Line</a></li>
+              <li><a href="#impact" className="hover:text-white transition-colors">Certified Technical Skilling</a></li>
+              <li><a href="#impact" className="hover:text-white transition-colors">Dignified Indoor Workplace</a></li>
+              <li><a href="#impact" className="hover:text-white transition-colors">5,000 Jobs by 2035 Target</a></li>
             </ul>
           </div>
 
           <div>
             <span className="text-neutral-500 uppercase tracking-widest block mb-4">
-              [ STATUTORY AUTHORITY ]
+              [ COOPERATIVE CHARTER ]
             </span>
             <p className="text-neutral-400 leading-relaxed font-sans text-xs">
-              Salford Future Highway City Multi-State Cooperative Society Ltd. operates under statutory authority of the Ministry of Cooperation, Government of India.
+              Salford builds trust through cooperative ownership, transparent multi-state governance, and advanced sustainable construction technology.
             </p>
-            <span className="inline-block mt-3 text-[10px] font-mono text-neutral-300 bg-[#141414] border border-[#262626] px-2 py-1 rounded">
+            <span className="inline-block mt-3 text-[10px] font-mono text-white bg-[#141414] border border-[#262626] px-2.5 py-1 rounded">
               MSCS/CR/1691/2026
             </span>
           </div>
@@ -77,7 +87,7 @@ export default function FooterSection() {
         {/* Bottom Copyright & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-neutral-500">
           <div>
-            © 2026 SALFORD FUTURE HIGHWAY CITY. ALL RIGHTS RESERVED.
+            © 2026 SALFORD MULTI-STATE HOUSING &amp; CONSTRUCTION COOPERATIVE SOCIETY LIMITED.
           </div>
 
           <button

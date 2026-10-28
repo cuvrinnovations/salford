@@ -5,20 +5,22 @@ import { Zap, Briefcase, Bed, UtensilsCrossed, ShieldCheck, Plane } from 'lucide
 
 export default function AmenitiesBentoSection() {
   return (
-    <section id="amenities" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-black text-white select-none">
+    <section id="highway" className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-black text-white select-none">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header: Minimal & Crisp */}
         <div className="max-w-3xl mb-12 sm:mb-16">
-          <span className="font-mono text-xs text-neutral-400 uppercase tracking-widest block mb-3">
-            [ STANDARDIZED CAMPUS AMENITIES ]
-          </span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111111] border border-[#222222] text-[10px] sm:text-xs font-mono text-neutral-400 mb-3">
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span>PROJECT 01 // SALFORD HIGHWAY CITY</span>
+          </div>
+
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-tight">
             Designed for highway transit. <br />
             Engineered for comfort.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
-            Every 4-acre Salford campus integrates ultra-fast charging, executive business suites, and private rest pods under one architectural canopy.
+            Every 4-acre Salford campus integrates 350kW ultra-fast charging, executive business suites, and private rest pods under one architectural canopy.
           </p>
         </div>
 
