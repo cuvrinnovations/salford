@@ -1,9 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Zap } from 'lucide-react';
+import { ArrowUpRight, Zap, Layers } from 'lucide-react';
+import HeroSketchAnimation from '@/components/HeroSketchAnimation';
 
 export default function HeroSection() {
+  const [viewMode, setViewMode] = useState<'sketch' | 'render'>('sketch');
+
   return (
     <section
       id="infrastructure"
@@ -71,47 +75,72 @@ export default function HeroSection() {
               </a>
             </div>
 
+            {/* Mode Switcher Pill */}
+            <div className="mt-8 flex items-center gap-2 text-[11px] font-mono text-neutral-400">
+              <span className="text-neutral-500 uppercase tracking-wider">CENTERPIECE:</span>
+              <div className="inline-flex p-1 rounded-full bg-[#111111] border border-[#242424]">
+                <button
+                  onClick={() => setViewMode('sketch')}
+                  className={`px-3 py-0.5 rounded-full text-[10px] font-bold uppercase transition-colors ${
+                    viewMode === 'sketch' ? 'bg-white text-black' : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  LIVE CAD SKETCH
+                </button>
+                <button
+                  onClick={() => setViewMode('render')}
+                  className={`px-3 py-0.5 rounded-full text-[10px] font-bold uppercase transition-colors ${
+                    viewMode === 'render' ? 'bg-white text-black' : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  3D BLUEPRINT
+                </button>
+              </div>
+            </div>
+
           </div>
 
-          {/* Right Column: Isometric 3D Wireframe Hub + Minimalist Telemetry */}
+          {/* Right Column: Dynamic Architectural CAD Sketch or 3D Blueprint */}
           <div className="lg:col-span-6 relative flex items-center justify-center">
-            <div className="relative w-full max-w-xl aspect-[4/3] rounded-3xl bg-[#0A0A0A] border border-[#222222] p-2 sm:p-3 overflow-hidden shadow-2xl">
-              
-              <div className="relative w-full h-full rounded-2xl overflow-hidden bg-black">
-                <Image
-                  src="/assets/salford_hero_isometric_wireframe.jpg"
-                  alt="Salford 3D Architectural Wireframe Hub"
-                  fill
-                  priority
-                  className="object-cover object-center brightness-105 contrast-110"
-                />
+            {viewMode === 'sketch' ? (
+              <HeroSketchAnimation />
+            ) : (
+              <div className="relative w-full aspect-[16/11] sm:aspect-[4/3] rounded-3xl bg-[#0A0A0A] border border-[#222222] p-2 sm:p-3 overflow-hidden shadow-2xl">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden bg-black">
+                  <Image
+                    src="/assets/salford_hero_isometric_wireframe.jpg"
+                    alt="Salford 3D Architectural Wireframe Hub"
+                    fill
+                    priority
+                    className="object-cover object-center brightness-105 contrast-110"
+                  />
 
-                {/* Live Minimalist HUD Badges */}
-                <div className="absolute top-4 left-4 bg-[#111111]/95 border border-[#2A2A2A] rounded-xl px-3.5 py-2">
-                  <div className="text-[9px] font-mono text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Zap className="w-3 h-3 text-white" />
-                    <span>GRID LOAD</span>
+                  {/* Live Minimalist HUD Badges */}
+                  <div className="absolute top-4 left-4 bg-[#111111]/95 border border-[#2A2A2A] rounded-xl px-3.5 py-2">
+                    <div className="text-[9px] font-mono text-neutral-400 uppercase tracking-wider flex items-center gap-1.5">
+                      <Zap className="w-3 h-3 text-white" />
+                      <span>GRID LOAD</span>
+                    </div>
+                    <div className="text-sm sm:text-base font-bold text-white mt-0.5 font-mono">
+                      350 kW DC
+                    </div>
                   </div>
-                  <div className="text-sm sm:text-base font-bold text-white mt-0.5 font-mono">
-                    350 kW DC
+
+                  <div className="absolute bottom-4 left-4 space-y-1.5">
+                    <div className="bg-[#111111]/95 border border-[#2A2A2A] rounded-xl px-3.5 py-1.5">
+                      <span className="text-[9px] font-mono text-neutral-400 uppercase block tracking-wider">UPTIME</span>
+                      <span className="text-xs sm:text-sm font-bold text-white font-mono">99.98%</span>
+                    </div>
+
+                    <div className="bg-[#111111]/95 border border-[#2A2A2A] rounded-xl px-3 py-1 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                      <span className="text-[10px] font-mono text-white uppercase tracking-wider font-bold">NH-66 ACTIVE</span>
+                    </div>
                   </div>
+
                 </div>
-
-                <div className="absolute bottom-4 left-4 space-y-1.5">
-                  <div className="bg-[#111111]/95 border border-[#2A2A2A] rounded-xl px-3.5 py-1.5">
-                    <span className="text-[9px] font-mono text-neutral-400 uppercase block tracking-wider">UPTIME</span>
-                    <span className="text-xs sm:text-sm font-bold text-white font-mono">99.98%</span>
-                  </div>
-
-                  <div className="bg-[#111111]/95 border border-[#2A2A2A] rounded-xl px-3 py-1 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
-                    <span className="text-[10px] font-mono text-white uppercase tracking-wider font-bold">NH-66 ACTIVE</span>
-                  </div>
-                </div>
-
               </div>
-
-            </div>
+            )}
           </div>
 
         </div>
