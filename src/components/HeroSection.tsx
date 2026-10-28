@@ -4,27 +4,24 @@ import { useState } from 'react';
 import WaveAnimation from './WaveAnimation';
 
 export default function HeroSection() {
-  const [bgMode, setBgMode] = useState<'original' | 'architectural'>('original');
+  const [bgMode, setBgMode] = useState<'modular' | 'highway'>('modular');
 
   const bgImage =
-    bgMode === 'original'
-      ? '/assets/blackex_original_bg.jpg'
-      : '/assets/twilight_campus.jpg';
+    bgMode === 'modular'
+      ? '/assets/salford_hero_bw_modular.jpg'
+      : '/assets/salford_hero_bw_highway.jpg';
 
   return (
     <div
       className="upper-page relative w-full h-screen min-h-[680px] overflow-hidden flex items-center justify-center bg-black"
       id="home"
     >
-      {/* Exact Blackex Black & White Hero Background */}
+      {/* Relevant Salford Black & White Hero Background */}
       <div
         className="hero-bg absolute inset-0 z-0 bg-cover bg-center transition-all duration-700"
         style={{
           backgroundImage: `url('${bgImage}')`,
-          filter:
-            bgMode === 'original'
-              ? 'grayscale(100%) contrast(1.1) brightness(0.85)'
-              : 'grayscale(100%) contrast(1.2) brightness(0.7)',
+          filter: 'contrast(1.18) brightness(0.78)',
         }}
       />
       {/* Exact Blackex Overlay Linear Gradient */}
@@ -49,29 +46,29 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Minimalist Visual Switcher Pill */}
-      <div className="absolute top-24 right-6 z-30 hidden sm:flex items-center space-x-2 bg-black/70 border border-white/20 px-3 py-1.5 text-[9px] font-montserrat uppercase tracking-widest text-neutral-400">
-        <span className="text-neutral-300">B&amp;W Visual:</span>
+      {/* Minimalist Relevant Visual Mode Switcher */}
+      <div className="absolute top-24 right-6 z-30 hidden sm:flex items-center space-x-2 bg-black/80 border border-white/20 px-3 py-1.5 text-[9px] font-montserrat uppercase tracking-widest text-neutral-400">
+        <span className="text-neutral-400">Project View:</span>
         <button
-          onClick={() => setBgMode('original')}
+          onClick={() => setBgMode('modular')}
           className={`px-2 py-0.5 transition-colors ${
-            bgMode === 'original'
+            bgMode === 'modular'
               ? 'text-[#ff264a] font-bold border-b border-[#ff264a]'
               : 'hover:text-white'
           }`}
         >
-          Original Blackex
+          Modular Capsule Pod
         </button>
         <span>|</span>
         <button
-          onClick={() => setBgMode('architectural')}
+          onClick={() => setBgMode('highway')}
           className={`px-2 py-0.5 transition-colors ${
-            bgMode === 'architectural'
+            bgMode === 'highway'
               ? 'text-[#ff264a] font-bold border-b border-[#ff264a]'
               : 'hover:text-white'
           }`}
         >
-          Salford Arch
+          Highway City Hub
         </button>
       </div>
 
