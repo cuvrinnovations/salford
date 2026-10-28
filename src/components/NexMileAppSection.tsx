@@ -1,37 +1,36 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import Image from 'next/image';
-import { Play, Pause, Volume2, VolumeX, Smartphone, Zap, Utensils, Shield, Sparkles, Download, CheckCircle2 } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, Smartphone, Zap, Utensils, Shield, Download, CheckCircle2 } from 'lucide-react';
 
 const appFeatures = [
   {
     id: 'charger-booking',
     title: 'EV Bay Reservation',
-    description: 'Reserve high-speed 150kW–350kW DC bays up to 45 minutes ahead. Zero wait time on arrival.',
+    description: 'Reserve high-speed 350kW DC bays up to 45 minutes ahead. Zero waiting on arrival.',
     icon: Zap,
-    tag: 'Instant Slot Guarantee',
+    tag: 'Guaranteed Slot',
   },
   {
     id: 'food-preorder',
     title: 'Pre-Order Highway Meals',
-    description: 'Select traditional Malabar delicacies or QSR combos while on the road. Steaming hot upon arrival.',
+    description: 'Select Malabar heritage dishes or quick combos on the road. Hot and ready when you park.',
     icon: Utensils,
-    tag: 'Zero Dine-In Delay',
+    tag: 'Zero Wait Dine-In',
   },
   {
     id: 'work-rest',
     title: 'Boardrooms & Snooze Pods',
-    description: 'Book soundproof conference pods and private luxury rest suites by the hour via contactless unlock.',
+    description: 'Unlock soundproof conference rooms and luxury rest suites by the hour via contactless RFID.',
     icon: Smartphone,
-    tag: 'One-Tap RFID Access',
+    tag: 'One-Tap Access',
   },
   {
     id: 'sos-support',
-    title: '24/7 Corridor SOS Assist',
-    description: 'Emergency highway tow assistance, flat-bed EV recovery, and immediate medical trauma dispatch.',
+    title: '24/7 Corridor Emergency Assist',
+    description: 'Immediate highway tow support, EV battery recovery, and trauma medical dispatch.',
     icon: Shield,
-    tag: '5-Minute Rapid Response',
+    tag: 'Rapid Response',
   },
 ];
 
@@ -58,36 +57,30 @@ export default function NexMileAppSection() {
   };
 
   return (
-    <section id="app" className="relative py-16 sm:py-28 px-4 sm:px-6 lg:px-8 bg-[#06070B] overflow-hidden">
-      
-      {/* Background Solar Flares */}
-      <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[350px] sm:w-[700px] h-[350px] sm:h-[700px] bg-gradient-to-r from-orange-500/15 to-red-600/10 rounded-full blur-[100px] sm:blur-[180px] pointer-events-none -z-10" />
-
+    <section id="app" className="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-black text-white border-t border-[#1F1F1F] select-none">
       <div className="max-w-7xl mx-auto">
         
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-white font-mono text-[11px] sm:text-xs uppercase tracking-wider mb-3 sm:mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Digital Highway Ecosystem</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight break-words">
-            Meet <span className="text-nex-gradient">NexMile</span>: The Highway Super-App
+        {/* Section Header */}
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <span className="font-mono text-xs text-neutral-400 uppercase tracking-widest block mb-3">
+            [ UNIFIED HIGHWAY APP ]
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight">
+            NexMile: Your Highway Copilot.
           </h2>
-          <p className="mt-3 sm:mt-4 text-slate-400 text-xs sm:text-base leading-relaxed">
-            Your personal copilot for National Highway 66. Effortlessly orchestrate EV charging, dining pre-orders, conference pod unlocks, and highway roadside assistance from a single, unified interface.
+          <p className="mt-4 text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+            Reserve chargers, order meals, unlock executive pods, and clear FastTag barrier gates from a single mobile interface.
           </p>
         </div>
 
-        {/* 2-Column: Video Player on Left, Feature Breakdown on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
+        {/* 2-Column: Video Player on Left, Feature Cards on Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
           
-          {/* Left Column: Device Mockup with Video */}
+          {/* Left Column: Device Mockup */}
           <div className="lg:col-span-7 flex flex-col items-center">
-            <div className="relative w-full max-w-2xl rounded-3xl p-3 bg-gradient-to-b from-white/15 via-white/5 to-white/0 border border-white/20 shadow-2xl backdrop-blur-2xl">
+            <div className="relative w-full max-w-2xl rounded-3xl p-2.5 sm:p-3 bg-[#0A0A0A] border border-[#222222] shadow-2xl">
               
-              {/* Screen Bezel */}
-              <div className="relative rounded-2xl overflow-hidden bg-black aspect-[16/9] shadow-inner border border-white/10 group">
+              <div className="relative rounded-2xl overflow-hidden bg-black aspect-[16/9] border border-[#1F1F1F]">
                 <video
                   ref={videoRef}
                   src="/assets/presentation_video.mp4"
@@ -98,25 +91,25 @@ export default function NexMileAppSection() {
                   className="w-full h-full object-cover"
                 />
 
-                {/* Video Controls Overlay */}
-                <div className="absolute bottom-3 sm:bottom-4 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between p-2 sm:p-2.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 opacity-90 transition-opacity">
-                  <div className="flex items-center gap-2 sm:gap-3 overflow-hidden">
+                {/* Video Controls Bar */}
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between p-2 rounded-xl bg-black/80 backdrop-blur-md border border-[#2A2A2A]">
+                  <div className="flex items-center gap-2.5">
                     <button
                       onClick={togglePlay}
-                      className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white text-black text-black flex items-center justify-center hover:scale-105 transition-transform shrink-0"
-                      aria-label={isPlaying ? 'Pause Video' : 'Play Video'}
+                      className="w-7 h-7 rounded-lg bg-white text-black flex items-center justify-center hover:bg-neutral-200 transition-colors"
+                      aria-label={isPlaying ? 'Pause' : 'Play'}
                     >
                       {isPlaying ? <Pause className="w-3.5 h-3.5 fill-black" /> : <Play className="w-3.5 h-3.5 fill-black ml-0.5" />}
                     </button>
-                    <span className="text-[10px] sm:text-xs font-mono text-slate-200 truncate">
+                    <span className="text-[10px] font-mono text-neutral-300">
                       NexMile UI Walkthrough • 1080p
                     </span>
                   </div>
 
                   <button
                     onClick={toggleMute}
-                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors shrink-0 ml-2"
-                    aria-label={isMuted ? 'Unmute Audio' : 'Mute Audio'}
+                    className="w-7 h-7 rounded-lg bg-[#181818] hover:bg-[#252525] text-white flex items-center justify-center transition-colors"
+                    aria-label={isMuted ? 'Unmute' : 'Mute'}
                   >
                     {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                   </button>
@@ -125,64 +118,56 @@ export default function NexMileAppSection() {
 
             </div>
 
-            {/* App Store Buttons */}
-            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
-              <button className="flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
-                <Smartphone className="w-5 h-5 text-white shrink-0" />
-                <div className="text-left">
-                  <p className="text-[10px] text-slate-400 uppercase font-mono">Download on</p>
-                  <p className="text-sm font-bold leading-none">Apple App Store</p>
+            {/* App Store CTA Buttons */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
+              <button className="flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#1A1A1A] border border-[#2A2A2A] text-white transition-colors">
+                <Smartphone className="w-4 h-4 text-white shrink-0" />
+                <div className="text-left font-mono">
+                  <p className="text-[9px] text-neutral-400 uppercase">Download on</p>
+                  <p className="text-xs font-bold leading-none">Apple App Store</p>
                 </div>
               </button>
 
-              <button className="flex items-center justify-center gap-3 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white transition-all shadow-lg">
-                <Download className="w-5 h-5 text-white shrink-0" />
-                <div className="text-left">
-                  <p className="text-[10px] text-slate-400 uppercase font-mono">Get it on</p>
-                  <p className="text-sm font-bold leading-none">Google Play</p>
+              <button className="flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#111111] hover:bg-[#1A1A1A] border border-[#2A2A2A] text-white transition-colors">
+                <Download className="w-4 h-4 text-white shrink-0" />
+                <div className="text-left font-mono">
+                  <p className="text-[9px] text-neutral-400 uppercase">Get it on</p>
+                  <p className="text-xs font-bold leading-none">Google Play</p>
                 </div>
               </button>
             </div>
           </div>
 
-          {/* Right Column: Key Feature Highlights */}
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          {/* Right Column: Key Features */}
+          <div className="lg:col-span-5 flex flex-col gap-3">
             {appFeatures.map((feat) => {
               const Icon = feat.icon;
               return (
                 <div
                   key={feat.id}
-                  className="p-5 rounded-2xl glass-card border border-white/10 hover:border-white/25 transition-all duration-300 group"
+                  className="p-5 rounded-2xl bg-[#0A0A0A] border border-[#222222] hover:border-[#333333] transition-colors"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <h4 className="text-base font-bold text-white group-hover:text-white transition-colors">
-                          {feat.title}
-                        </h4>
-                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">
-                          {feat.tag}
-                        </span>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-lg bg-[#161616] border border-[#262626] flex items-center justify-center">
+                        <Icon className="w-4 h-4 text-white" />
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-normal">
-                        {feat.description}
-                      </p>
+                      <h3 className="text-base font-bold text-white uppercase tracking-tight">
+                        {feat.title}
+                      </h3>
                     </div>
+
+                    <span className="text-[10px] font-mono text-neutral-400 px-2 py-0.5 rounded-full bg-[#141414] border border-[#222222] uppercase">
+                      {feat.tag}
+                    </span>
                   </div>
+
+                  <p className="text-xs text-neutral-400 leading-relaxed pl-10">
+                    {feat.description}
+                  </p>
                 </div>
               );
             })}
-
-            {/* Quick Stat Pill */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-orange-500/15 via-red-500/10 to-transparent border border-white/20 flex items-center gap-3 text-xs text-slate-300">
-              <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
-              <span>
-                Integrated with <strong>FastTag RFID</strong> for zero-stop automatic barrier access and consolidated travel billing.
-              </span>
-            </div>
           </div>
 
         </div>

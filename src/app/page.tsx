@@ -1,69 +1,34 @@
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
-import NotchSeparator from '@/components/NotchSeparator';
-import LogoWallSection from '@/components/LogoWallSection';
-import ProductGridSection from '@/components/ProductGridSection';
-import MissionVisionSection from '@/components/MissionVisionSection';
-import FeaturesStepsSection from '@/components/FeaturesStepsSection';
-import PlatformExpandableSection from '@/components/PlatformExpandableSection';
-import ScrollHighwayJourney from '@/components/ScrollHighwayJourney';
+import MetricsStrip from '@/components/MetricsStrip';
+import AmenitiesBentoSection from '@/components/AmenitiesBentoSection';
 import CorridorMapSection from '@/components/CorridorMapSection';
 import NexMileAppSection from '@/components/NexMileAppSection';
-import SocietyTrustSection from '@/components/SocietyTrustSection';
-import TabbedAccordionSection from '@/components/TabbedAccordionSection';
-import FooterHeaderSection from '@/components/FooterHeaderSection';
+import FooterSection from '@/components/FooterSection';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#06070B] text-zinc-100 flex flex-col relative selection:bg-white selection:text-black">
-      {/* 1. Minimalist Technical Navigation */}
+    <main className="min-h-screen bg-black text-white flex flex-col relative selection:bg-white selection:text-black">
+      {/* 1. Minimalist Navigation */}
       <Navbar />
 
-      {/* 2. Hero Section (Terminal Industries Pinned Sequence: Reinvented -> Connected -> Automated) */}
+      {/* 2. Hero Section */}
       <HeroSection />
 
-      {/* Signature Terminal Industries Notch Separator with clip-path: var(--d27fb6da) & Travelling Line Animation */}
-      <NotchSeparator accentText="SALFORD OS • NH 66 SPARK" />
+      {/* 3. Key Authority & Metrics Strip */}
+      <MetricsStrip />
 
-      {/* 3. Logo Grid / Institutional Authority Strip (Terminal Industries logo-grid-wrapper) */}
-      <LogoWallSection />
+      {/* 4. Amenities Bento Grid */}
+      <AmenitiesBentoSection />
 
-      {/* 4. Product Problem Grid (Terminal Industries product-grid: Fix one problem today) */}
-      <ProductGridSection />
-
-      {/* 5. Split White & Dark Mission & Vision Section (Terminal Industries Dual-Tone Section with Notch & Line Animation) */}
-      <MissionVisionSection />
-
-      {/* 6. Step-by-Step Highway Orchestration (Terminal Industries features-steps 01-04) */}
-      <FeaturesStepsSection />
-
-      {/* Signature Notch Separator with Line Animation */}
-      <NotchSeparator accentText="350KW ULTRA-FAST CHARGING GRID" />
-
-      {/* 7. Platform Capabilities Accordion (Terminal Industries features-carousel-expandable) */}
-      <PlatformExpandableSection />
-
-      {/* 8. Highway Journey Parallax (NH 66 Car Cruise to Salford Oasis) */}
-      <ScrollHighwayJourney />
-
-      {/* 9. Interactive NH 66 Kerala Corridor Cities Network */}
+      {/* 5. Corridor Network Interactive Hubs */}
       <CorridorMapSection />
 
-      {/* 10. NexMile Mobile App Walkthrough Video & Features */}
+      {/* 6. NexMile Mobile App Walkthrough */}
       <NexMileAppSection />
 
-      {/* 11. Institutional Multi-State Society Trust (MSCS/CR/1691/2026) */}
-      <SocietyTrustSection />
-
-      {/* 12. Tabbed Category FAQs (Terminal Industries tabbed-accordion) */}
-      <TabbedAccordionSection />
-
-      {/* Signature Notch Separator */}
-      <NotchSeparator accentText="THE HIGHWAY OF THE FUTURE" />
-
-      {/* 13. High-Impact Footer Header & Directory (Terminal Industries footer-header) */}
-      <FooterHeaderSection />
+      {/* 7. Modern Minimalist Footer */}
+      <FooterSection />
     </main>
   );
 }
-
