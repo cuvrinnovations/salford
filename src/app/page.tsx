@@ -7,6 +7,7 @@ import ServicesSection from '@/components/ServicesSection';
 import WorksSection from '@/components/WorksSection';
 import ImpactSection from '@/components/ImpactSection';
 import ContactSection from '@/components/ContactSection';
+import FooterSection from '@/components/FooterSection';
 
 export default function Home() {
   return (
@@ -29,14 +30,17 @@ export default function Home() {
       {/* 6. Section 03: Divisions & Services (Split Alternating Layout) */}
       <ServicesSection />
 
-      {/* 7. Section 04: Works (Editorial Cards & Lightbox) */}
+      {/* 7. Section 04: Works (Editorial News Style Cards & Lightbox) */}
       <WorksSection />
 
       {/* 8. Section 05: Social Impact (Women Workforce & Green Jobs) */}
       <ImpactSection />
 
-      {/* 9. Section 06: Contact & Statutory Registry */}
+      {/* 9. Section 06: Contact & Statutory Desk */}
       <ContactSection />
+
+      {/* 10. Monumental Architectural Footer Section (Directory, Big SALFORD, SEO/GEO/AEO) */}
+      <FooterSection />
     </main>
   );
 }

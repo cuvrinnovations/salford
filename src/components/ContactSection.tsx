@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUp, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function ContactSection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -10,10 +10,6 @@ export default function ContactSection() {
     e.preventDefault();
     setFormSubmitted(true);
     setTimeout(() => setFormSubmitted(false), 5000);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -110,23 +106,7 @@ export default function ContactSection() {
             </form>
           )}
         </div>
-
-        <div className="the-line my-16" />
-
-        {/* Copyright */}
-        <div className="copyright font-montserrat text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-          <span className="text-[#ff264a] font-bold">SALFORD COOPERATIVE</span> &copy; 2026 All Rights Reserved &bull; MSCS ACT 2002
-        </div>
       </div>
-
-      {/* To Top Arrow */}
-      <button
-        onClick={scrollToTop}
-        className="to-top-arrow"
-        aria-label="Scroll back to top"
-      >
-        <ArrowUp size={18} />
-      </button>
     </section>
   );
 }
