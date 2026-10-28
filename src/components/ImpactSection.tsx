@@ -53,7 +53,7 @@ export default function ImpactSection() {
           {impacts.map((item) => (
             <div
               key={item.id}
-              className="group border border-white/10 bg-neutral-950 flex flex-col hover:border-white/30 transition-all duration-400"
+              className="group border border-white/10 bg-neutral-950 flex flex-col hover:border-[#ff264a]/50 transition-all duration-400"
             >
               <div className="relative w-full h-52 overflow-hidden bg-neutral-900">
                 <Image
@@ -66,7 +66,7 @@ export default function ImpactSection() {
               </div>
 
               <div className="p-8 flex flex-col flex-grow">
-                <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-neutral-400 font-semibold mb-3">
+                <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-3">
                   {item.badge}
                 </div>
                 <h4 className="font-montserrat text-lg font-black text-white uppercase tracking-tight mb-4">
@@ -79,7 +79,7 @@ export default function ImpactSection() {
                 <div className="pt-4 border-t border-white/10">
                   <a
                     href="#contact"
-                    className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-white hover:text-neutral-400 transition-colors inline-block"
+                    className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] hover:text-white transition-colors inline-block"
                   >
                     Partner With Salford &rarr;
                   </a>

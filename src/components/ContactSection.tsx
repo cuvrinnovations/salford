@@ -32,7 +32,7 @@ export default function ContactSection() {
           <p className="font-semibold text-white uppercase tracking-wider mb-1">
             Salford Multi-State Housing &amp; Construction Cooperative Society Limited
           </p>
-          <p className="text-xs uppercase tracking-widest text-neutral-400 mb-2">
+          <p className="text-xs uppercase tracking-widest text-[#ff264a] font-bold mb-2">
             Reg. No: MSCS/CR/1691/2026 &bull; Ministry of Cooperation, Govt. of India
           </p>
           <p className="text-neutral-400 text-xs">
@@ -40,11 +40,11 @@ export default function ContactSection() {
           </p>
         </div>
 
-        {/* Post Email Title */}
+        {/* Post Email Title in Signature #ff264a */}
         <div className="my-6">
           <a
             href="mailto:contact@salford.org"
-            className="font-montserrat text-sm md:text-base tracking-[0.15em] uppercase text-white hover:text-neutral-400 border-b border-white pb-1 transition-colors"
+            className="font-montserrat text-sm md:text-base font-bold tracking-[0.15em] uppercase text-[#ff264a] hover:text-white border-b border-[#ff264a] hover:border-white pb-1 transition-colors"
           >
             corporate@salford.org
           </a>
@@ -55,8 +55,8 @@ export default function ContactSection() {
         {/* Contact Form */}
         <div id="contact-form" className="w-full max-w-2xl mx-auto mt-10">
           {formSubmitted ? (
-            <div className="p-8 border border-white/20 bg-neutral-950 flex flex-col items-center justify-center space-y-3">
-              <CheckCircle2 size={32} className="text-white" />
+            <div className="p-8 border border-[#ff264a]/50 bg-neutral-950 flex flex-col items-center justify-center space-y-3">
+              <CheckCircle2 size={32} className="text-[#ff264a]" />
               <div className="font-montserrat text-sm uppercase tracking-widest text-white font-bold">
                 Transmission Received
               </div>
@@ -115,7 +115,7 @@ export default function ContactSection() {
 
         {/* Copyright */}
         <div className="copyright font-montserrat text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-          <span>SALFORD COOPERATIVE</span> &copy; 2026 All Rights Reserved &bull; MSCS ACT 2002
+          <span className="text-[#ff264a] font-bold">SALFORD COOPERATIVE</span> &copy; 2026 All Rights Reserved &bull; MSCS ACT 2002
         </div>
       </div>
 

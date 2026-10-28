@@ -11,7 +11,7 @@ export default function ServicesSection() {
       description:
         'Standardized 4-acre smart wayside cities along the National Highway 66 spine. Delivering 350kW DC ultra-fast electric vehicle supergrids, executive suites, snooze pods, family transit diners, and emergency aerial vertiports.',
       image: '/assets/ev_charging_hub.jpg',
-      linkText: 'View Highway Infrastructure',
+      linkText: 'View Infrastructure',
       linkHref: '#works',
       reverse: false,
     },
@@ -29,7 +29,7 @@ export default function ServicesSection() {
     {
       id: '03',
       title: 'NexMile Transit Platform',
-      subtitle: 'Digital Super-App & Transit Ecosystem',
+      subtitle: 'Digital Mobility Super-App Ecosystem',
       description:
         'Integrated digital mobility application powering real-time EV charger queuing, snooze pod access, meeting room booking, food pre-ordering, and transparent cooperative member equity verification across all highway nodes.',
       image: '/assets/meeting_room.jpg',
@@ -60,7 +60,7 @@ export default function ServicesSection() {
 
       {/* Alternating Service Blocks */}
       <div className="w-full">
-        {divisions.map((item, index) => (
+        {divisions.map((item) => (
           <div
             key={item.id}
             className={`flex flex-col ${
@@ -81,9 +81,10 @@ export default function ServicesSection() {
             {/* Content Column */}
             <div className="w-full md:w-1/2 flex items-center justify-center p-8 md:p-16 lg:p-20 bg-black">
               <div className="max-w-md text-center md:text-left">
-                <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-neutral-400 block mb-2">
-                  {item.subtitle}
-                </span>
+                <span
+                  className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-2"
+                  dangerouslySetInnerHTML={{ __html: item.subtitle }}
+                />
                 <h4 className="font-montserrat text-2xl lg:text-3xl font-extrabold text-white uppercase tracking-tight mb-6">
                   {item.title}
                 </h4>

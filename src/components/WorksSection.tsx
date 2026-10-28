@@ -112,30 +112,30 @@ export default function WorksSection() {
         <div className="flex justify-center items-center space-x-6 mt-10">
           <button
             onClick={() => setActiveFilter('all')}
-            className={`font-montserrat text-xs uppercase tracking-[0.2em] transition-all pb-1 border-b ${
+            className={`font-montserrat text-xs uppercase tracking-[0.2em] font-bold transition-all pb-1 border-b ${
               activeFilter === 'all'
-                ? 'text-white border-white'
-                : 'text-neutral-500 border-transparent hover:text-neutral-300'
+                ? 'text-[#ff264a] border-[#ff264a]'
+                : 'text-neutral-500 border-transparent hover:text-white'
             }`}
           >
             All Works
           </button>
           <button
             onClick={() => setActiveFilter('highway')}
-            className={`font-montserrat text-xs uppercase tracking-[0.2em] transition-all pb-1 border-b ${
+            className={`font-montserrat text-xs uppercase tracking-[0.2em] font-bold transition-all pb-1 border-b ${
               activeFilter === 'highway'
-                ? 'text-white border-white'
-                : 'text-neutral-500 border-transparent hover:text-neutral-300'
+                ? 'text-[#ff264a] border-[#ff264a]'
+                : 'text-neutral-500 border-transparent hover:text-white'
             }`}
           >
             Highway City
           </button>
           <button
             onClick={() => setActiveFilter('modular')}
-            className={`font-montserrat text-xs uppercase tracking-[0.2em] transition-all pb-1 border-b ${
+            className={`font-montserrat text-xs uppercase tracking-[0.2em] font-bold transition-all pb-1 border-b ${
               activeFilter === 'modular'
-                ? 'text-white border-white'
-                : 'text-neutral-500 border-transparent hover:text-neutral-300'
+                ? 'text-[#ff264a] border-[#ff264a]'
+                : 'text-neutral-500 border-transparent hover:text-white'
             }`}
           >
             Modular Homes
@@ -163,18 +163,18 @@ export default function WorksSection() {
               {/* Hover Dark Overlay & Center Crosshair */}
               <div className="link-wrap">
                 <div className="relative w-8 h-8 flex items-center justify-center">
-                  <div className="absolute w-8 h-[1px] bg-white/60" />
-                  <div className="absolute h-8 w-[1px] bg-white/60" />
+                  <div className="absolute w-8 h-[1px] bg-[#ff264a]" />
+                  <div className="absolute h-8 w-[1px] bg-[#ff264a]" />
                 </div>
               </div>
 
               {/* Hover Text Slide-Up */}
               <div className="description">
-                <h3 className="font-montserrat text-sm md:text-base font-extrabold text-white uppercase tracking-tight">
+                <h3 className="font-montserrat text-sm md:text-base font-extrabold text-[#ff264a] uppercase tracking-tight">
                   {work.title}
                 </h3>
                 <div
-                  className="description-second font-raleway text-[11px] text-neutral-400 uppercase tracking-widest mt-1"
+                  className="description-second font-raleway text-[11px] text-white uppercase tracking-widest mt-1"
                   dangerouslySetInnerHTML={{ __html: work.categoryLabel }}
                 />
               </div>
@@ -195,7 +195,7 @@ export default function WorksSection() {
           >
             <button
               onClick={() => setSelectedWork(null)}
-              className="absolute top-4 right-4 text-white hover:text-neutral-400 p-2"
+              className="absolute top-4 right-4 text-white hover:text-[#ff264a] p-2 transition-colors"
               aria-label="Close modal"
             >
               <X size={24} />
@@ -212,7 +212,7 @@ export default function WorksSection() {
 
             <div className="text-center">
               <span
-                className="font-montserrat text-xs uppercase tracking-[0.2em] text-neutral-400 block mb-2"
+                className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-2"
                 dangerouslySetInnerHTML={{ __html: selectedWork.categoryLabel }}
               />
               <h3 className="font-montserrat text-2xl font-black uppercase text-white tracking-tight mb-3">

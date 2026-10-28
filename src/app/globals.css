@@ -5,6 +5,7 @@
   :root {
     --background: #000000;
     --foreground: #ffffff;
+    --accent-red: #ff264a;
   }
 
   html {
@@ -44,17 +45,17 @@
     border-radius: 0px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #666666;
+    background: #ff264a;
   }
 
   ::selection {
-    background: #ffffff;
-    color: #000000;
+    background: #ff264a;
+    color: #ffffff;
   }
 }
 
 /* ==========================================================================
-   BLACKEX SIGNATURE DESIGN SYSTEM
+   BLACKEX SIGNATURE DESIGN SYSTEM (WITH #ff264a CRIMSON ACCENT)
    ========================================================================== */
 
 /* 1. Header & Navigation */
@@ -89,10 +90,19 @@
   transition: all 0.4s ease-in-out 0s;
 }
 
-.link-underline-menu:hover::before,
+.link-underline-menu:hover::before {
+  visibility: visible;
+  transform: scaleX(1);
+}
+
+.link-underline-menu.active {
+  color: #ff264a !important;
+}
+
 .link-underline-menu.active::before {
   visibility: visible;
   transform: scaleX(1);
+  background: #ff264a;
 }
 
 /* 2. Hero Upper Page */
@@ -125,7 +135,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.88) 100%);
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.88) 100%);
   pointer-events: none;
 }
 
@@ -133,7 +143,7 @@
 .introduction {
   position: relative;
   width: 100%;
-  max-width: 600px;
+  max-width: 650px;
   margin: 0 auto;
   text-align: center;
   overflow: hidden;
@@ -155,8 +165,7 @@
 }
 
 .introduction h1.home-page-title span {
-  color: #888888;
-  font-weight: 300;
+  color: #ff264a;
 }
 
 .introduction h2.home-page-subtitle {
@@ -240,7 +249,7 @@
   }
 }
 
-/* 5. Section Headings */
+/* 5. Section Headings (Blackex Signature Red #ff264a) */
 h2.section-heading {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(32px, 5vw, 46px);
@@ -248,7 +257,7 @@ h2.section-heading {
   text-transform: uppercase;
   text-align: center;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: #ff264a;
   position: relative;
   margin: 0 auto;
   padding: 0;
@@ -261,7 +270,7 @@ h2.section-heading span {
   padding-right: 80px;
   margin-right: 25px;
   line-height: 1;
-  color: #888888;
+  color: #ffffff;
 }
 
 h2.section-heading span::before {
@@ -273,7 +282,7 @@ h2.section-heading span::before {
   width: 55px;
   height: 0;
   margin-top: -1px;
-  border-top: 1px solid #ffffff;
+  border-top: 1px solid #ff264a;
 }
 
 h2.section-subtitle {
@@ -283,7 +292,7 @@ h2.section-subtitle {
   text-transform: uppercase;
   text-align: center;
   letter-spacing: 0.2em;
-  color: #888888;
+  color: #ff264a;
   margin: 14px auto 0 auto;
 }
 
@@ -301,7 +310,7 @@ h2.section-subtitle {
   background: rgba(255, 255, 255, 0.4);
 }
 
-/* 6. Facts Section Counter */
+/* 6. Facts Section Counter (Montserrat Numbers + #ff264a Titles) */
 .facts-counter-number {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(36px, 4.5vw, 52px);
@@ -315,7 +324,7 @@ h2.section-subtitle {
 .facts-counter-title {
   font-family: 'Montserrat', sans-serif;
   font-size: 11px;
-  color: #888888;
+  color: #ff264a;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
@@ -324,10 +333,10 @@ h2.section-subtitle {
   margin: 0 auto;
 }
 
-/* 7. Signature Corner Brackets Button (.the-button) */
+/* 7. Signature Corner Brackets Button (.the-button in #ff264a) */
 .the-button-wrapper {
   position: relative;
-  width: 185px;
+  width: 195px;
   margin: 0 auto;
   text-align: center;
   cursor: pointer;
@@ -342,7 +351,7 @@ h2.section-subtitle {
   text-transform: uppercase;
   text-decoration: none;
   letter-spacing: 0.15em;
-  color: #ffffff;
+  color: #ff264a;
   background: transparent;
   padding: 12px 36px;
   border: none;
@@ -357,9 +366,9 @@ h2.section-subtitle {
   height: 100%;
   top: 0;
   left: 0;
-  border-top: 1px solid #ffffff;
-  border-bottom: 1px solid #ffffff;
-  border-left: 1px solid #ffffff;
+  border-top: 1px solid #ff264a;
+  border-bottom: 1px solid #ff264a;
+  border-left: 1px solid #ff264a;
   border-right: none;
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -371,9 +380,9 @@ h2.section-subtitle {
   height: 100%;
   top: 0;
   right: 0;
-  border-top: 1px solid #ffffff;
-  border-bottom: 1px solid #ffffff;
-  border-right: 1px solid #ffffff;
+  border-top: 1px solid #ff264a;
+  border-bottom: 1px solid #ff264a;
+  border-right: 1px solid #ff264a;
   border-left: none;
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -384,11 +393,11 @@ h2.section-subtitle {
 }
 
 .the-button:hover {
-  color: #000000;
-  background-color: #ffffff;
+  color: #ffffff;
+  background-color: #ff264a;
 }
 
-/* 8. Works Gallery Items */
+/* 8. Works Gallery Items (Title in #ff264a on hover) */
 .image-grid {
   display: flex;
   flex-wrap: wrap;
@@ -478,7 +487,7 @@ h2.section-subtitle {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #ffffff;
+  color: #ff264a;
   margin: 0 0 6px 0;
 }
 
@@ -488,10 +497,10 @@ h2.section-subtitle {
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #888888;
+  color: #ffffff;
 }
 
-/* 9. Minimalist Form Underlines */
+/* 9. Minimalist Form Underlines with Red Focus/Hover */
 .blackex-form input,
 .blackex-form textarea {
   width: 100%;
@@ -510,9 +519,14 @@ h2.section-subtitle {
   outline: none;
 }
 
+.blackex-form input:hover,
+.blackex-form textarea:hover {
+  border-bottom-color: rgba(255, 38, 74, 0.6);
+}
+
 .blackex-form input:focus,
 .blackex-form textarea:focus {
-  border-bottom-color: #ffffff;
+  border-bottom-color: #ff264a;
 }
 
 .blackex-form input::placeholder,
@@ -523,7 +537,7 @@ h2.section-subtitle {
   letter-spacing: 0.15em;
 }
 
-/* 10. To Top Arrow */
+/* 10. To Top Arrow with Red Hover */
 .to-top-arrow {
   position: fixed;
   right: 25px;
@@ -542,6 +556,7 @@ h2.section-subtitle {
 }
 
 .to-top-arrow:hover {
-  background: #ffffff;
-  color: #000000;
+  background: #ff264a;
+  color: #ffffff;
+  border-color: #ff264a;
 }

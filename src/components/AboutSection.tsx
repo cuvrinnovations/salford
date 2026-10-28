@@ -19,15 +19,15 @@ export default function AboutSection() {
         {/* Large Testimonial / Manifesto Block */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="flex justify-center mb-6">
-            <Quote size={36} className="text-white/40" />
+            <Quote size={40} className="text-[#ff264a]" />
           </div>
 
           <p className="font-montserrat text-lg md:text-2xl font-light leading-relaxed text-neutral-200 tracking-wide mb-8">
             Salford Multi-State Housing and Construction Cooperative Society Limited engineers India&apos;s next-generation infrastructure—pioneering ultra-fast highway supergrids and precision factory-built modular architecture.
           </p>
 
-          <div className="font-montserrat text-xs uppercase tracking-[0.2em] text-neutral-400 font-semibold">
-            Salford Central Command &bull; Ministry of Cooperation, Govt. of India
+          <div className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
+            &mdash; Salford Central Command &bull; Ministry of Cooperation, Govt. of India
           </div>
         </div>
 
@@ -45,7 +45,7 @@ export default function AboutSection() {
             </p>
             <a
               href="#services"
-              className="font-montserrat text-xs uppercase tracking-widest text-white border-b border-white hover:text-neutral-400 transition-colors inline-block"
+              className="font-montserrat text-xs uppercase tracking-widest text-[#ff264a] border-b border-[#ff264a] hover:text-white hover:border-white transition-colors inline-block"
             >
               Explore Highway Plazas &rarr;
             </a>
@@ -60,7 +60,7 @@ export default function AboutSection() {
             </p>
             <a
               href="#services"
-              className="font-montserrat text-xs uppercase tracking-widest text-white border-b border-white hover:text-neutral-400 transition-colors inline-block"
+              className="font-montserrat text-xs uppercase tracking-widest text-[#ff264a] border-b border-[#ff264a] hover:text-white hover:border-white transition-colors inline-block"
             >
               Explore Modular Architecture &rarr;
             </a>

@@ -18,8 +18,8 @@ export default function HeroSection() {
       {/* Center Introduction Content */}
       <div className="relative z-20 introduction text-center max-w-4xl px-6">
         <div className="mb-4 inline-block">
-          <span className="text-[10px] uppercase tracking-[0.3em] font-semibold text-neutral-400 border border-white/20 px-3 py-1">
-            MSCS / CR / 1691 / 2026 • GOVT OF INDIA
+          <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-[#ff264a] border border-[#ff264a]/50 px-3 py-1 bg-black/60">
+            MSCS / CR / 1691 / 2026 &bull; GOVT OF INDIA
           </span>
         </div>
 

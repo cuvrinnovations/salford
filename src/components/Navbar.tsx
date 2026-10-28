@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,6 +16,19 @@ export default function Navbar() {
       } else {
         setScrolled(false);
       }
+
+      // Check current section for active link
+      const sections = ['home', 'about', 'services', 'works', 'impact', 'contact'];
+      for (const section of sections) {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 150 && rect.bottom >= 150) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -22,15 +36,15 @@ export default function Navbar() {
   }, []);
 
   const navLinksLeft = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Divisions', href: '#services' },
+    { name: 'Home', href: '#home', id: 'home' },
+    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Divisions', href: '#services', id: 'services' },
   ];
 
   const navLinksRight = [
-    { name: 'Works', href: '#works' },
-    { name: 'Impact', href: '#impact' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Works', href: '#works', id: 'works' },
+    { name: 'Impact', href: '#impact', id: 'impact' },
+    { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
   return (
@@ -54,7 +68,7 @@ export default function Navbar() {
         {/* Mobile Toggle Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-white p-2 focus:outline-none"
+          className="md:hidden text-white p-2 focus:outline-none hover:text-[#ff264a] transition-colors"
           aria-label="Toggle navigation menu"
         >
           {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -68,7 +82,9 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className="link-underline-menu text-white hover:text-white"
+                className={`link-underline-menu ${
+                  activeSection === link.id ? 'active' : ''
+                }`}
               >
                 {link.name}
               </a>
@@ -79,7 +95,7 @@ export default function Navbar() {
           <div className="w-1/5 text-center">
             <Link
               href="#home"
-              className="font-montserrat text-xl lg:text-2xl font-black tracking-[0.25em] text-white uppercase transition-opacity hover:opacity-80"
+              className="font-montserrat text-xl lg:text-2xl font-black tracking-[0.25em] text-white uppercase transition-opacity hover:opacity-85"
             >
               SALFORD
             </Link>
@@ -91,7 +107,9 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className="link-underline-menu text-white hover:text-white"
+                className={`link-underline-menu ${
+                  activeSection === link.id ? 'active' : ''
+                }`}
               >
                 {link.name}
               </a>
@@ -109,7 +127,11 @@ export default function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-montserrat text-sm font-bold tracking-widest text-white uppercase block py-2 hover:text-neutral-400 transition-colors"
+                  className={`font-montserrat text-sm font-bold tracking-widest uppercase block py-2 transition-colors ${
+                    activeSection === link.id
+                      ? 'text-[#ff264a]'
+                      : 'text-white hover:text-[#ff264a]'
+                  }`}
                 >
                   {link.name}
                 </a>

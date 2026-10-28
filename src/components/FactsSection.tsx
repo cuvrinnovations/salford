@@ -18,7 +18,7 @@ export default function FactsSection() {
           filter: 'grayscale(100%) brightness(0.25)',
         }}
       />
-      <div className="absolute inset-0 bg-black/80 z-0" />
+      <div className="absolute inset-0 bg-black/85 z-0" />
 
       {/* Facts Content */}
       <div className="relative z-10 max-w-6xl mx-auto px-6">
@@ -27,7 +27,7 @@ export default function FactsSection() {
             <div key={index} className="flex flex-col items-center">
               <div className="facts-counter-number text-white">{fact.number}</div>
               <div className="the-line the-line-facts" />
-              <span className="facts-counter-title">{fact.label}</span>
+              <span className="facts-counter-title text-[#ff264a]">{fact.label}</span>
             </div>
           ))}
         </div>
