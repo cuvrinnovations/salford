@@ -33,7 +33,6 @@ export default function TeamSection() {
         'Pioneer of Zero-Waste Robotic Modular Housing & Women Skilling Ecosystem',
       ],
     },
-    /* Hidden per user request:
     {
       id: '02',
       name: 'Er. Thomas Varghese',
@@ -76,7 +75,6 @@ export default function TeamSection() {
         'Pioneer of Gender-Equal Manufacturing Compensation Standards',
       ],
     },
-    */
   ];
 
   return (
@@ -87,10 +85,10 @@ export default function TeamSection() {
           <span>06.</span> Know Our Team
         </h2>
         <h3 className="section-subtitle">
-          Founder &bull; Executive Leadership
+          Board of Directors &bull; Executive Leadership
         </h3>
         <p className="font-raleway text-neutral-400 text-sm md:text-base max-w-2xl mx-auto mt-6 text-center leading-relaxed">
-          Salford Multi-State Housing and Construction Cooperative Society Limited is founded on sovereign cooperative trust, high-speed highway infrastructure, and precision off-site prefabrication.
+          Salford Multi-State Housing and Construction Cooperative Society Limited unites sovereign cooperative governance, heavy civil infrastructure, and robotic architectural prefabrication.
         </p>
 
         <div className="the-line my-12" />
