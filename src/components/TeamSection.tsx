@@ -114,7 +114,7 @@ export default function TeamSection() {
                   src={member.image}
                   alt={member.name}
                   fill
-                  className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                 />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
               </div>
@@ -183,7 +183,7 @@ export default function TeamSection() {
                   src={selectedMember.image}
                   alt={selectedMember.name}
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
 
