@@ -148,13 +148,13 @@ export default function Navbar() {
               ))}
             </div>
           </div>
-
-          {/* Desktop Theme Switcher: Balanced at the far right edge */}
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center">
-            <ThemeToggle />
-          </div>
         </div>
       </nav>
+
+      {/* Desktop Theme Switcher: Positioned at Extreme Right of Header */}
+      <div className="hidden md:flex absolute right-6 lg:right-8 xl:right-12 top-1/2 -translate-y-1/2 z-20 items-center">
+        <ThemeToggle />
+      </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
