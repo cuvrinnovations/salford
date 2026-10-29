@@ -21,16 +21,16 @@ export default function TeamSection() {
   const team: TeamMember[] = [
     {
       id: '01',
-      name: 'Adv. Rajesh Menon',
-      role: 'Managing Director & CEO',
-      badge: 'Statutory Governance',
-      department: 'Central Cooperative Secretariat',
-      image: '/assets/team_md_bw.jpg',
-      bio: 'Leads Salford’s statutory multi-state operations and capital governance under the MSCS Act 2002. Spearheads national alignment with the Ministry of Cooperation and public-private corridor partnerships across Kerala and southern India.',
+      name: 'Sushanthlal Krishnan',
+      role: 'Founder & Chairman',
+      badge: 'Founder & CEO',
+      department: 'Apex Board & Central Cooperative Secretariat',
+      image: '/assets/team_founder_bw.jpg',
+      bio: 'Founder and Chairman of Salford Multi-State Housing and Construction Cooperative Society Limited. Directs Salford’s sovereign multi-state roadmap under the MSCS Act 2002, championing the 4-acre Highway City plazas along Kerala’s NH-66 spine and automated robotic modular housing.',
       credentials: [
-        'Multi-State Cooperative Societies Act (MSCS 2002) Specialist',
-        'National Infrastructure Capital Allocation & Institutional Trust',
-        'Senior Counsel for Public Infrastructure & Inter-State Alliances',
+        'Founder & Chairman, Salford Multi-State Cooperative Society Limited',
+        'Chief Architect of NH-66 Greenfield Corridor & 350kW Supergrid Vision',
+        'Pioneer of Zero-Waste Robotic Modular Housing & Women Skilling Ecosystem',
       ],
     },
     {
