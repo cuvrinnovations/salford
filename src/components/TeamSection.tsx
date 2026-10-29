@@ -33,6 +33,7 @@ export default function TeamSection() {
         'Pioneer of Zero-Waste Robotic Modular Housing & Women Skilling Ecosystem',
       ],
     },
+    /* Hidden per user request:
     {
       id: '02',
       name: 'Er. Thomas Varghese',
@@ -75,6 +76,7 @@ export default function TeamSection() {
         'Pioneer of Gender-Equal Manufacturing Compensation Standards',
       ],
     },
+    */
   ];
 
   return (
@@ -85,10 +87,10 @@ export default function TeamSection() {
           <span>06.</span> Know Our Team
         </h2>
         <h3 className="section-subtitle">
-          Board of Directors &bull; Executive Leadership
+          Founder &bull; Executive Leadership
         </h3>
         <p className="font-raleway text-neutral-400 text-sm md:text-base max-w-2xl mx-auto mt-6 text-center leading-relaxed">
-          Salford unites sovereign multi-state cooperative governance, heavy civil engineering, robotic architectural prefabrication, and inclusive workforce transformation.
+          Salford Multi-State Housing and Construction Cooperative Society Limited is founded on sovereign cooperative trust, high-speed highway infrastructure, and precision off-site prefabrication.
         </p>
 
         <div className="the-line my-12" />
@@ -96,14 +98,18 @@ export default function TeamSection() {
 
       {/* Team Cards Grid (Matching Blackex News / Editorial Card Style) */}
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className={`grid gap-8 ${
+          team.length === 1 
+            ? 'max-w-md mx-auto grid-cols-1' 
+            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+        }`}>
           {team.map((member) => (
             <div
               key={member.id}
               className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
             >
               {/* Portrait Image Container */}
-              <div className="relative w-full h-64 sm:h-72 overflow-hidden bg-neutral-900">
+              <div className="relative w-full h-80 sm:h-96 overflow-hidden bg-neutral-900">
                 <Image
                   src={member.image}
                   alt={member.name}
