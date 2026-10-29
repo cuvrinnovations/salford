@@ -39,7 +39,7 @@ export default function TeamSection() {
       role: 'Chief Infrastructure Officer',
       badge: 'Highway Supergrids',
       department: 'Salford Highway City Division',
-      image: '/assets/team_infra_bw.jpg',
+      image: '/assets/team_thomas_varghese.jpg',
       bio: 'Directs the engineering and turnkey delivery of standardized 4-acre highway wayside plazas along Kerala’s 592 km National Highway 66 spine. Oversees heavy 350kW DC fast-charging grids and DGCA-compliant emergency vertiports.',
       credentials: [
         'Former NHAI Senior Highway Corridor Engineer',
