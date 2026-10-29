@@ -66,12 +66,12 @@ export default function Navbar() {
           href="#home"
           className="md:hidden flex items-center transition-opacity hover:opacity-85"
         >
-          <div className="relative h-8 w-36">
+          <div className="relative h-8 w-44">
             <Image
               src="/assets/salford_logo_nav.png"
               alt="Salford"
               fill
-              className="object-contain"
+              className="object-contain drop-shadow-[0_2px_8px_rgba(255,255,255,0.12)]"
               priority
             />
           </div>
@@ -112,12 +112,12 @@ export default function Navbar() {
               href="#home"
               className="flex items-center justify-center transition-opacity hover:opacity-85 group"
             >
-              <div className="relative h-10 w-44 group-hover:scale-105 transition-transform duration-300">
+              <div className="relative h-10 w-56 group-hover:scale-105 transition-transform duration-300">
                 <Image
                   src="/assets/salford_logo_nav.png"
                   alt="Salford"
                   fill
-                  className="object-contain drop-shadow-[0_0_12px_rgba(255,215,0,0.25)]"
+                  className="object-contain drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
                   priority
                 />
               </div>
