@@ -60,7 +60,7 @@ export default function Navbar() {
           : 'bg-transparent py-6'
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <nav className="relative max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Mobile Brand: Logo Emblem + Font Text */}
         <Link
           href="#home"
@@ -92,30 +92,32 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Desktop Navigation Centered Logo Layout */}
-        <div className="hidden md:flex items-center justify-between w-full">
-          {/* Left Links */}
-          <div className="flex items-center space-x-10 w-2/5 justify-end pr-10">
-            {navLinksLeft.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`link-underline-menu ${
-                  activeSection === link.id ? 'active' : ''
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
+        {/* Desktop Navigation Symmetrical Centered Layout */}
+        <div className="hidden md:flex items-center w-full relative">
+          {/* Left Navigation: Perfectly Centered in Left Wing */}
+          <div className="w-1/2 flex items-center justify-center">
+            <div className="flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
+              {navLinksLeft.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`link-underline-menu ${
+                    activeSection === link.id ? 'active' : ''
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Centered Desktop Brand: Logo Emblem + Font Text */}
-          <div className="w-1/5 text-center flex items-center justify-center">
+          {/* Center Brand: Mathematically Centered Logo Emblem + Font Text */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 pointer-events-auto">
             <Link
               href="#home"
-              className="flex items-center space-x-3.5 transition-opacity hover:opacity-85 group"
+              className="flex items-center space-x-3 lg:space-x-3.5 transition-opacity hover:opacity-85 group"
             >
-              <div className="relative w-10 h-10 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <div className="relative w-9 h-9 lg:w-10 lg:h-10 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
                 <Image
                   src="/assets/salford_logo_emblem.png"
                   alt="Salford Logo"
@@ -130,20 +132,26 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Right Links & Theme Switcher */}
-          <div className="flex items-center space-x-8 w-2/5 justify-start pl-8">
-            {navLinksRight.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`link-underline-menu ${
-                  activeSection === link.id ? 'active' : ''
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
-            <ThemeToggle className="ml-3 flex-shrink-0" />
+          {/* Right Navigation: Perfectly Centered in Right Wing */}
+          <div className="w-1/2 flex items-center justify-center">
+            <div className="flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
+              {navLinksRight.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`link-underline-menu ${
+                    activeSection === link.id ? 'active' : ''
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop Theme Switcher: Balanced at the far right edge */}
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center">
+            <ThemeToggle />
           </div>
         </div>
       </nav>
