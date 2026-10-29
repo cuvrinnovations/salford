@@ -35,9 +35,12 @@ export const metadata: Metadata = {
   publisher: 'Ministry of Cooperation, Government of India',
   metadataBase: new URL('https://salfordcooperative.com'),
   icons: {
-    icon: '/assets/salford_logo_emblem.png',
-    shortcut: '/assets/salford_logo_emblem.png',
-    apple: '/assets/salford_logo_emblem.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/assets/salford_logo_emblem.png', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-icon.png',
   },
   alternates: {
     canonical: '/',
