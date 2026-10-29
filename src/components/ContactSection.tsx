@@ -17,7 +17,7 @@ export default function ContactSection() {
       <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
         {/* Section Heading */}
         <h2 className="section-heading">
-          <span>06.</span> Contact
+          <span>07.</span> Contact
         </h2>
         <h3 className="section-subtitle">
           Statutory Registry &bull; Institutional Partnerships

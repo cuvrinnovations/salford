@@ -14,6 +14,7 @@ export default function FooterSection() {
     { name: 'Divisions', href: '#services' },
     { name: 'Works', href: '#works' },
     { name: 'Impact', href: '#impact' },
+    { name: 'Know Our Team', href: '#team' },
     { name: 'Contact', href: '#contact' },
   ];
 

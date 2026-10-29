@@ -6,6 +6,7 @@ import FactsSection from '@/components/FactsSection';
 import ServicesSection from '@/components/ServicesSection';
 import WorksSection from '@/components/WorksSection';
 import ImpactSection from '@/components/ImpactSection';
+import TeamSection from '@/components/TeamSection';
 import ContactSection from '@/components/ContactSection';
 import FooterSection from '@/components/FooterSection';
 
@@ -36,10 +37,13 @@ export default function Home() {
       {/* 8. Section 05: Social Impact (Women Workforce & Green Jobs) */}
       <ImpactSection />
 
-      {/* 9. Section 06: Contact & Statutory Desk */}
+      {/* 9. Section 06: Know Our Team */}
+      <TeamSection />
+
+      {/* 10. Section 07: Contact & Statutory Desk */}
       <ContactSection />
 
-      {/* 10. Monumental Architectural Footer Section (Directory, Big SALFORD, SEO/GEO/AEO) */}
+      {/* 11. Monumental Architectural Footer Section (Directory, Big SALFORD, SEO/GEO/AEO) */}
       <FooterSection />
     </main>
   );

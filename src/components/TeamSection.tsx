@@ -1,0 +1,243 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { X, CheckCircle2, ShieldCheck, Mail } from 'lucide-react';
+
+interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  badge: string;
+  department: string;
+  image: string;
+  bio: string;
+  credentials: string[];
+}
+
+export default function TeamSection() {
+  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
+
+  const team: TeamMember[] = [
+    {
+      id: '01',
+      name: 'Adv. Rajesh Menon',
+      role: 'Managing Director & CEO',
+      badge: 'Statutory Governance',
+      department: 'Central Cooperative Secretariat',
+      image: '/assets/team_md_bw.jpg',
+      bio: 'Leads Salford’s statutory multi-state operations and capital governance under the MSCS Act 2002. Spearheads national alignment with the Ministry of Cooperation and public-private corridor partnerships across Kerala and southern India.',
+      credentials: [
+        'Multi-State Cooperative Societies Act (MSCS 2002) Specialist',
+        'National Infrastructure Capital Allocation & Institutional Trust',
+        'Senior Counsel for Public Infrastructure & Inter-State Alliances',
+      ],
+    },
+    {
+      id: '02',
+      name: 'Er. Thomas Varghese',
+      role: 'Chief Infrastructure Officer',
+      badge: 'Highway Supergrids',
+      department: 'Salford Highway City Division',
+      image: '/assets/team_infra_bw.jpg',
+      bio: 'Directs the engineering and turnkey delivery of standardized 4-acre highway wayside plazas along Kerala’s 592 km National Highway 66 spine. Oversees heavy 350kW DC fast-charging grids and DGCA-compliant emergency vertiports.',
+      credentials: [
+        'Former NHAI Senior Highway Corridor Engineer',
+        '350kW High-Voltage Liquid-Cooled EV Grid Design',
+        'Architect of NexMile RFID Autonomous Transit Ingress',
+      ],
+    },
+    {
+      id: '03',
+      name: 'Ar. Siddharth Nair',
+      role: 'Chief Architect & Head of Design',
+      badge: 'Modular Architecture',
+      department: 'Salford Smart Modular Homes Division',
+      image: '/assets/team_architect_bw.jpg',
+      bio: 'Pioneers Salford’s robotic off-site prefabrication of precision galvanized steel capsule pods. Guarantees 30 to 60-day rapid delivery, zero on-site construction waste, and bioclimatic insulation tailored for tropical coastal climates.',
+      credentials: [
+        'Master of Architecture (AA London) • Prefabricated Systems',
+        'Patented Steel Capsule Bioclimatic Modular Envelope',
+        'BIM & Robotic CNC Automation Integration Lead',
+      ],
+    },
+    {
+      id: '04',
+      name: 'Dr. Priyamvada Kurup',
+      role: 'Director of Workforce & Skilling',
+      badge: '80% Women Workforce',
+      department: 'Human Capital & Social Impact Mission',
+      image: '/assets/team_impact_bw.jpg',
+      bio: 'Champions Salford’s flagship gender inclusion initiative, placing certified women technicians at the forefront of automated manufacturing, robotic welding, and structural quality assurance to create 5,000 green jobs by 2035.',
+      credentials: [
+        'Ph.D. in Industrial Sociology & Technical Skilling',
+        'Curriculum Lead: Certified Robotic Welding & Modular QA for Women',
+        'Pioneer of Gender-Equal Manufacturing Compensation Standards',
+      ],
+    },
+  ];
+
+  return (
+    <section id="team" className="relative bg-black text-white pt-28 pb-24 border-t border-white/10">
+      <div className="max-w-6xl mx-auto px-6 md:px-12 mb-16 text-center">
+        {/* Section Heading */}
+        <h2 className="section-heading">
+          <span>06.</span> Know Our Team
+        </h2>
+        <h3 className="section-subtitle">
+          Board of Directors &bull; Executive Leadership
+        </h3>
+        <p className="font-raleway text-neutral-400 text-sm md:text-base max-w-2xl mx-auto mt-6 text-center leading-relaxed">
+          Salford unites sovereign multi-state cooperative governance, heavy civil engineering, robotic architectural prefabrication, and inclusive workforce transformation.
+        </p>
+
+        <div className="the-line my-12" />
+      </div>
+
+      {/* Team Cards Grid (Matching Blackex News / Editorial Card Style) */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {team.map((member) => (
+            <div
+              key={member.id}
+              className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
+            >
+              {/* Portrait Image Container */}
+              <div className="relative w-full h-64 sm:h-72 overflow-hidden bg-neutral-900">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
+              </div>
+
+              {/* Content Block */}
+              <div className="p-6 flex flex-col flex-grow text-center bg-[#121212]">
+                {/* Department / Badge */}
+                <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-2">
+                  {member.badge}
+                </div>
+
+                {/* Member Name */}
+                <h4 className="font-montserrat text-lg font-black text-white uppercase tracking-tight mb-1">
+                  {member.name}
+                </h4>
+
+                {/* Role */}
+                <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3">
+                  {member.role}
+                </h5>
+
+                {/* Hairline Divider */}
+                <div className="w-12 h-[1px] bg-white/20 mx-auto mb-4" />
+
+                {/* Bio Snippet */}
+                <p className="font-raleway text-neutral-400 text-xs leading-relaxed mb-6 flex-grow">
+                  {member.bio}
+                </p>
+
+                {/* Action Button */}
+                <div className="the-button-wrapper mt-auto pt-2">
+                  <button
+                    onClick={() => setSelectedMember(member)}
+                    className="the-button"
+                  >
+                    <span>View Profile</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Member Profile Lightbox Modal */}
+      {selectedMember && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-8"
+          onClick={() => setSelectedMember(null)}
+        >
+          <div
+            className="relative max-w-3xl w-full bg-[#121212] border border-[#ff264a]/50 p-6 md:p-10 max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setSelectedMember(null)}
+              className="absolute top-4 right-4 text-white hover:text-[#ff264a] p-2 transition-colors"
+              aria-label="Close modal"
+            >
+              <X size={26} />
+            </button>
+
+            <div className="flex flex-col md:flex-row gap-8 items-center md:items-start mb-8">
+              <div className="relative w-48 h-60 flex-shrink-0 overflow-hidden bg-black border border-white/10">
+                <Image
+                  src={selectedMember.image}
+                  alt={selectedMember.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="text-center md:text-left flex-grow">
+                <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-1">
+                  {selectedMember.badge} &bull; {selectedMember.department}
+                </span>
+                <h3 className="font-montserrat text-2xl md:text-3xl font-black uppercase text-white tracking-tight mb-1">
+                  {selectedMember.name}
+                </h3>
+                <p className="font-raleway text-sm font-semibold uppercase tracking-wider text-neutral-300 mb-4">
+                  {selectedMember.role}
+                </p>
+                <p className="font-raleway text-neutral-300 text-sm leading-relaxed mb-4">
+                  {selectedMember.bio}
+                </p>
+
+                <div className="flex items-center justify-center md:justify-start space-x-4 pt-2 text-neutral-400 text-xs font-montserrat">
+                  <div className="flex items-center space-x-1.5">
+                    <ShieldCheck size={14} className="text-[#ff264a]" />
+                    <span>Salford Governing Board</span>
+                  </div>
+                  <div className="flex items-center space-x-1.5">
+                    <Mail size={14} className="text-[#ff264a]" />
+                    <span>corporate@salford.org</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Core Credentials & Governance Highlights */}
+            <div className="border-t border-white/10 pt-6">
+              <h4 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4 text-center md:text-left">
+                Institutional Mandate &amp; Governance Credentials
+              </h4>
+              <div className="space-y-2.5">
+                {selectedMember.credentials.map((cred, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center space-x-3 p-3 bg-neutral-900/60 border border-white/5 text-xs text-neutral-200 font-raleway"
+                  >
+                    <CheckCircle2 size={16} className="text-[#ff264a] flex-shrink-0" />
+                    <span>{cred}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Close Button */}
+            <div className="the-button-wrapper mt-8 text-center">
+              <button
+                onClick={() => setSelectedMember(null)}
+                className="the-button"
+              >
+                <span>Close Window</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
