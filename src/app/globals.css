@@ -6,6 +6,12 @@
     --background: #000000;
     --foreground: #ffffff;
     --accent-red: #ff264a;
+    --accent-color: #ff264a;
+  }
+
+  [data-theme="white"] {
+    --accent-red: #ffffff;
+    --accent-color: #ffffff;
   }
 
   html {
@@ -96,13 +102,13 @@
 }
 
 .link-underline-menu.active {
-  color: #ff264a !important;
+  color: var(--accent-color) !important;
 }
 
 .link-underline-menu.active::before {
   visibility: visible;
   transform: scaleX(1);
-  background: #ff264a;
+  background: var(--accent-color);
 }
 
 /* 2. Hero Upper Page */
@@ -249,7 +255,7 @@
   }
 }
 
-/* 5. Section Headings (Blackex Signature Red #ff264a) */
+/* 5. Section Headings (Theme-Driven Accent Color) */
 h2.section-heading {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(32px, 5vw, 46px);
@@ -257,11 +263,12 @@ h2.section-heading {
   text-transform: uppercase;
   text-align: center;
   letter-spacing: -0.02em;
-  color: #ff264a;
+  color: var(--accent-color);
   position: relative;
   margin: 0 auto;
   padding: 0;
   z-index: 10;
+  transition: color 0.3s ease;
 }
 
 h2.section-heading span {
@@ -282,7 +289,8 @@ h2.section-heading span::before {
   width: 55px;
   height: 0;
   margin-top: -1px;
-  border-top: 1px solid #ff264a;
+  border-top: 1px solid var(--accent-color);
+  transition: border-color 0.3s ease;
 }
 
 h2.section-subtitle {
@@ -292,8 +300,9 @@ h2.section-subtitle {
   text-transform: uppercase;
   text-align: center;
   letter-spacing: 0.2em;
-  color: #ff264a;
+  color: var(--accent-color);
   margin: 14px auto 0 auto;
+  transition: color 0.3s ease;
 }
 
 .the-line {
@@ -483,7 +492,7 @@ h2.section-subtitle {
   text-transform: uppercase;
   text-decoration: none;
   letter-spacing: 0.15em;
-  color: #ff264a;
+  color: var(--accent-color);
   background: transparent;
   padding: 12px 36px;
   border: none;
@@ -498,9 +507,9 @@ h2.section-subtitle {
   height: 100%;
   top: 0;
   left: 0;
-  border-top: 1px solid #ff264a;
-  border-bottom: 1px solid #ff264a;
-  border-left: 1px solid #ff264a;
+  border-top: 1px solid var(--accent-color);
+  border-bottom: 1px solid var(--accent-color);
+  border-left: 1px solid var(--accent-color);
   border-right: none;
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -512,9 +521,9 @@ h2.section-subtitle {
   height: 100%;
   top: 0;
   right: 0;
-  border-top: 1px solid #ff264a;
-  border-bottom: 1px solid #ff264a;
-  border-right: 1px solid #ff264a;
+  border-top: 1px solid var(--accent-color);
+  border-bottom: 1px solid var(--accent-color);
+  border-right: 1px solid var(--accent-color);
   border-left: none;
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -526,7 +535,12 @@ h2.section-subtitle {
 
 .the-button:hover {
   color: #ffffff;
-  background-color: #ff264a;
+  background-color: var(--accent-color);
+}
+
+[data-theme="white"] .the-button:hover {
+  color: #000000 !important;
+  background-color: #ffffff !important;
 }
 
 /* 8. Works Gallery Items (Title in #ff264a on hover) */
@@ -619,8 +633,9 @@ h2.section-subtitle {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #ff264a;
+  color: var(--accent-color);
   margin: 0 0 6px 0;
+  transition: color 0.3s ease;
 }
 
 .item-folio .description-second {
@@ -632,7 +647,7 @@ h2.section-subtitle {
   color: #ffffff;
 }
 
-/* 9. Minimalist Form Underlines with Red Focus/Hover */
+/* 9. Minimalist Form Underlines with Theme Focus/Hover */
 .blackex-form input,
 .blackex-form textarea {
   width: 100%;
@@ -653,12 +668,12 @@ h2.section-subtitle {
 
 .blackex-form input:hover,
 .blackex-form textarea:hover {
-  border-bottom-color: rgba(255, 38, 74, 0.6);
+  border-bottom-color: rgba(255, 255, 255, 0.6);
 }
 
 .blackex-form input:focus,
 .blackex-form textarea:focus {
-  border-bottom-color: #ff264a;
+  border-bottom-color: var(--accent-color);
 }
 
 .blackex-form input::placeholder,
@@ -669,7 +684,7 @@ h2.section-subtitle {
   letter-spacing: 0.15em;
 }
 
-/* 10. To Top Arrow with Red Hover */
+/* 10. To Top Arrow with Theme Hover */
 .to-top-arrow {
   position: fixed;
   right: 25px;
@@ -688,7 +703,97 @@ h2.section-subtitle {
 }
 
 .to-top-arrow:hover {
-  background: #ff264a;
+  background: var(--accent-color);
   color: #ffffff;
-  border-color: #ff264a;
+  border-color: var(--accent-color);
+}
+
+[data-theme="white"] .to-top-arrow:hover {
+  color: #000000 !important;
+}
+
+/* ==========================================================================
+   11. COMPREHENSIVE WHITE ACCENT THEME OVERRIDES
+   ========================================================================== */
+[data-theme="white"] {
+  --accent-color: #ffffff;
+  --accent-red: #ffffff;
+}
+
+/* Text overrides */
+[data-theme="white"] .text-\[\#ff264a\],
+[data-theme="white"] [class*="text-[#ff264a]"] {
+  color: #ffffff !important;
+}
+
+/* Border overrides */
+[data-theme="white"] .border-\[\#ff264a\],
+[data-theme="white"] [class*="border-[#ff264a]"] {
+  border-color: #ffffff !important;
+}
+
+[data-theme="white"] .border-\[\#ff264a\]\/50 {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="white"] .border-\[\#ff264a\]\/60 {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+[data-theme="white"] a[class*="border-[#ff264a]"] {
+  border-bottom-color: #ffffff !important;
+}
+
+/* Background overrides */
+[data-theme="white"] .bg-\[\#ff264a\] {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+[data-theme="white"] .bg-\[\#ff264a\]\/10 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="white"] .bg-\[\#ff264a\]\/20 {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Hover overrides */
+[data-theme="white"] .hover\:text-\[\#ff264a\]:hover,
+[data-theme="white"] [class*="hover:text-[#ff264a]"]:hover {
+  color: #ffffff !important;
+}
+
+[data-theme="white"] .hover\:border-\[\#ff264a\]:hover,
+[data-theme="white"] [class*="hover:border-[#ff264a]"]:hover {
+  border-color: #ffffff !important;
+}
+
+[data-theme="white"] .hover\:border-\[\#ff264a\]\/50:hover {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+[data-theme="white"] .hover\:border-\[\#ff264a\]\/60:hover {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Group hover overrides */
+[data-theme="white"] .group:hover [class*="group-hover:text-[#ff264a]"] {
+  color: #ffffff !important;
+}
+
+[data-theme="white"] .group:hover [class*="group-hover:border-[#ff264a]"] {
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* SVG stroke & fill overrides */
+[data-theme="white"] svg[class*="text-[#ff264a]"] {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Selection */
+[data-theme="white"] ::selection {
+  background: #ffffff !important;
+  color: #000000 !important;
 }

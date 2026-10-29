@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -76,14 +77,17 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Mobile Toggle Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-white p-2 focus:outline-none hover:text-[#ff264a] transition-colors"
-          aria-label="Toggle navigation menu"
-        >
-          {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        {/* Mobile Right Controls: Theme Switcher & Hamburger */}
+        <div className="md:hidden flex items-center space-x-2">
+          <ThemeToggle />
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="text-white p-2 focus:outline-none hover:text-[#ff264a] transition-colors"
+            aria-label="Toggle navigation menu"
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
 
         {/* Desktop Navigation Centered Logo Layout */}
         <div className="hidden md:flex items-center justify-between w-full">
@@ -120,8 +124,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Right Links */}
-          <div className="flex items-center space-x-10 w-2/5 justify-start pl-10">
+          {/* Right Links & Theme Switcher */}
+          <div className="flex items-center space-x-8 w-2/5 justify-start pl-8">
             {navLinksRight.map((link) => (
               <a
                 key={link.name}
@@ -133,6 +137,7 @@ export default function Navbar() {
                 {link.name}
               </a>
             ))}
+            <ThemeToggle className="ml-3 flex-shrink-0" />
           </div>
         </div>
       </nav>
@@ -156,6 +161,9 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
+            <li className="pt-4 flex justify-center border-t border-white/10">
+              <ThemeToggle />
+            </li>
           </ul>
         </div>
       )}

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import SmoothScroll from '@/components/SmoothScroll';
+import { ThemeProvider } from '@/context/ThemeContext';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -183,12 +184,19 @@ export default function RootLayout({
     >
       <head>
         <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('salford-accent-theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})()`,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="bg-black text-white min-h-screen flex flex-col relative overflow-x-hidden max-w-[100vw] w-full">
-        <SmoothScroll>{children}</SmoothScroll>
+        <ThemeProvider>
+          <SmoothScroll>{children}</SmoothScroll>
+        </ThemeProvider>
       </body>
     </html>
   );
