@@ -61,20 +61,23 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Mobile Brand */}
+        {/* Mobile Brand: Logo Emblem + Font Text */}
         <Link
           href="#home"
-          className="md:hidden flex items-center transition-opacity hover:opacity-85"
+          className="md:hidden flex items-center space-x-2.5 transition-opacity hover:opacity-85"
         >
-          <div className="relative h-8 w-44">
+          <div className="relative w-8 h-8 flex-shrink-0">
             <Image
-              src="/assets/salford_logo_nav.png"
-              alt="Salford"
+              src="/assets/salford_logo_emblem.png"
+              alt="Salford Logo"
               fill
-              className="object-contain drop-shadow-[0_2px_8px_rgba(255,255,255,0.12)]"
+              className="object-contain drop-shadow-[0_0_10px_rgba(255,215,0,0.3)]"
               priority
             />
           </div>
+          <span className="font-montserrat text-lg font-black tracking-widest text-white uppercase leading-none select-none">
+            SALFORD
+          </span>
         </Link>
 
         {/* Mobile Right Controls: Theme Switcher & Hamburger */}
@@ -106,21 +109,24 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Centered Desktop Brand Logo - The Logo Only */}
+          {/* Centered Desktop Brand: Logo Emblem + Font Text */}
           <div className="w-1/5 text-center flex items-center justify-center">
             <Link
               href="#home"
-              className="flex items-center justify-center transition-opacity hover:opacity-85 group"
+              className="flex items-center space-x-3.5 transition-opacity hover:opacity-85 group"
             >
-              <div className="relative h-10 w-56 group-hover:scale-105 transition-transform duration-300">
+              <div className="relative w-10 h-10 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
                 <Image
-                  src="/assets/salford_logo_nav.png"
-                  alt="Salford"
+                  src="/assets/salford_logo_emblem.png"
+                  alt="Salford Logo"
                   fill
-                  className="object-contain drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]"
+                  className="object-contain drop-shadow-[0_0_12px_rgba(255,215,0,0.3)]"
                   priority
                 />
               </div>
+              <span className="font-montserrat text-xl lg:text-2xl font-black tracking-[0.25em] text-white uppercase leading-none select-none">
+                SALFORD
+              </span>
             </Link>
           </div>
 
