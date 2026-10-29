@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { ArrowUp, ShieldCheck, MapPin, Mail, Phone, ExternalLink } from 'lucide-react';
 
 export default function FooterSection() {
@@ -23,17 +22,8 @@ export default function FooterSection() {
     <footer id="footer" className="relative w-full bg-black text-white border-t border-white/10 pt-24 pb-12 overflow-hidden select-none">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
-        {/* 1. Official Crest Logo & Monumental Architectural SALFORD Wordmark */}
+        {/* 1. Monumental Architectural SALFORD Wordmark */}
         <div className="pb-12 border-b border-white/10 flex flex-col items-center text-center">
-          <div className="relative w-36 h-44 mb-6 drop-shadow-[0_0_25px_rgba(255,215,0,0.2)]">
-            <Image
-              src="/assets/salford_logo_full.png"
-              alt="Salford Multi-State Housing & Construction Cooperative Society Limited"
-              fill
-              className="object-contain"
-            />
-          </div>
-
           <div className="w-full overflow-hidden text-center py-2">
             <span className="font-montserrat text-6xl sm:text-8xl md:text-[14vw] font-black tracking-tighter text-white/[0.07] hover:text-[#ff264a]/20 uppercase select-none transition-colors duration-700 leading-none block">
               SALFORD

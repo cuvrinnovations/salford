@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Image from 'next/image';
 import WaveAnimation from './WaveAnimation';
 
 export default function HeroSection() {
@@ -57,19 +56,6 @@ export default function HeroSection() {
 
       {/* Center Introduction Content */}
       <div className="relative z-20 introduction text-center max-w-4xl px-6">
-        {/* Official Salford Emblem from PDF */}
-        <div className="flex justify-center mb-5">
-          <div className="relative w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_25px_rgba(255,215,0,0.35)]">
-            <Image
-              src="/assets/salford_logo_emblem.png"
-              alt="Salford Cooperative Emblem"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-        </div>
-
         <div className="mb-4 inline-block">
           <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-[#ff264a] border border-[#ff264a]/50 px-3 py-1 bg-black/60">
             MSCS / CR / 1691 / 2026 &bull; GOVT OF INDIA
