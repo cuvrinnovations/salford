@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
@@ -62,9 +63,20 @@ export default function Navbar() {
         {/* Mobile Brand */}
         <Link
           href="#home"
-          className="md:hidden font-montserrat text-lg font-black tracking-widest text-white uppercase"
+          className="md:hidden flex items-center space-x-2.5 transition-opacity hover:opacity-85"
         >
-          SALFORD
+          <div className="relative w-8 h-8 flex-shrink-0">
+            <Image
+              src="/assets/salford_logo_emblem.png"
+              alt="Salford Cooperative Emblem"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
+          <span className="font-montserrat text-lg font-black tracking-widest text-white uppercase">
+            SALFORD
+          </span>
         </Link>
 
         {/* Mobile Toggle Button */}
@@ -94,12 +106,28 @@ export default function Navbar() {
           </div>
 
           {/* Centered Desktop Brand Logo */}
-          <div className="w-1/5 text-center">
+          <div className="w-1/5 text-center flex items-center justify-center">
             <Link
               href="#home"
-              className="font-montserrat text-xl lg:text-2xl font-black tracking-[0.25em] text-white uppercase transition-opacity hover:opacity-85"
+              className="flex items-center space-x-3 transition-opacity hover:opacity-85 group"
             >
-              SALFORD
+              <div className="relative w-10 h-10 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+                <Image
+                  src="/assets/salford_logo_emblem.png"
+                  alt="Salford Cooperative Logo"
+                  fill
+                  className="object-contain drop-shadow-[0_0_12px_rgba(255,215,0,0.3)]"
+                  priority
+                />
+              </div>
+              <div className="flex flex-col text-left">
+                <span className="font-montserrat text-xl font-black tracking-[0.22em] text-white uppercase leading-none">
+                  SALFORD
+                </span>
+                <span className="font-montserrat text-[8px] font-bold tracking-[0.22em] text-[#ff264a] uppercase mt-1 leading-none">
+                  COOPERATIVE
+                </span>
+              </div>
             </Link>
           </div>
 
