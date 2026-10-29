@@ -96,20 +96,20 @@ export default function TeamSection() {
         <div className="the-line my-12" />
       </div>
 
-      {/* Team Cards Grid (Matching Blackex News / Editorial Card Style) */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className={`grid gap-8 ${
+      {/* Team Cards Grid (Matching Exact Previous Card Size and Blackex Editorial Style) */}
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-center">
+        <div className={`w-full ${
           team.length === 1 
-            ? 'max-w-md mx-auto grid-cols-1' 
-            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+            ? 'max-w-[280px] sm:max-w-xs' 
+            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'
         }`}>
           {team.map((member) => (
             <div
               key={member.id}
               className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
             >
-              {/* Portrait Image Container */}
-              <div className="relative w-full h-80 sm:h-96 overflow-hidden bg-neutral-900">
+              {/* Portrait Image Container - Exact Previous Height */}
+              <div className="relative w-full h-64 sm:h-72 overflow-hidden bg-neutral-900">
                 <Image
                   src={member.image}
                   alt={member.name}
