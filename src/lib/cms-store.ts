@@ -291,7 +291,7 @@ const INITIAL_DATA: LocalCmsData = {
       tag: 'Highway City &bull; Hospitality',
       subtitle: 'Acoustic Soundproofing • Private Pods',
       category: 'highway' as const,
-      image: '/assets/dormitory_suite.jpg',
+      image: '/assets/salford_dormitory_interior.jpg',
       description:
         'Micro-hotel suites and quiet driver rejuvenation capsules designed to eradicate driver fatigue on national highways through climate-controlled sleep chambers.',
       specs: [
@@ -305,11 +305,47 @@ const INITIAL_DATA: LocalCmsData = {
     },
     {
       id: '06',
-      title: 'Eco-Play & Recreation Lawns',
-      tag: 'Highway City &bull; Family Spaces',
-      subtitle: 'Native Flora • Rubberized Play Zones',
+      title: 'Aviation Vertiport',
+      tag: 'Highway City &bull; Drone & Aviation',
+      subtitle: 'eVTOL & Air Ambulance Landing Pad • Rooftop',
       category: 'highway' as const,
-      image: '/assets/kids_play_zone.jpg',
+      image: '/assets/salford_helipad.jpg',
+      description:
+        'Engineered rooftop helipad and autonomous drone vertiport enabling rapid medical transit, organ logistics, and next-generation regional air taxi connections.',
+      specs: [
+        'DGCA-Compliant Reinforced Rooftop Pad',
+        'Emergency Air-Ambulance Evacuation Ready',
+        'Heavy-Lift Medical Logistics Drone Port',
+        'Automated Perimeter Weather Instrumentation',
+      ],
+      order: 6,
+      isFeatured: true,
+    },
+    {
+      id: '07',
+      title: 'Sanitation Architecture',
+      tag: 'Highway City &bull; Sanitation Standards',
+      subtitle: 'Touchless Hygiene • Luxury Dressing Suites',
+      category: 'highway' as const,
+      image: '/assets/salford_modern_washroom.jpg',
+      description:
+        'Hospital-grade contactless sanitation suites, dedicated baby-care stations, shower booths, and barrier-free universal access exceeding international airport standards.',
+      specs: [
+        '100% Contactless Sensor Faucets & Flushers',
+        'Private Heated Shower & Dressing Cubicles',
+        'Dedicated Sanitary Napkin Vending & Disposal',
+        'ADA-Compliant Wheelchair Accessibility',
+      ],
+      order: 7,
+      isFeatured: true,
+    },
+    {
+      id: '08',
+      title: 'Kids & Community Park',
+      tag: 'Highway City &bull; Recreation & Dining',
+      subtitle: 'Open Green Spaces • Safe Play Enclosures',
+      category: 'highway' as const,
+      image: '/assets/salford_kids_play_area.jpg',
       description:
         'Safe, enclosed landscape parklands designed for families and pets traveling through the highway corridor, featuring indigenous plants and certified play surfaces.',
       specs: [
@@ -318,7 +354,7 @@ const INITIAL_DATA: LocalCmsData = {
         'Dedicated Pet Hydration & Walking Stations',
         'Perimeter Fencing & Direct CCTV Surveillance',
       ],
-      order: 6,
+      order: 8,
       isFeatured: true,
     },
   ],
