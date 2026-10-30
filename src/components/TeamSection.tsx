@@ -26,10 +26,10 @@ export default function TeamSection() {
       id: '01',
       name: 'Sushanthlal Krishnan',
       role: 'Chairman',
-      badge: 'Entrepreneur & Chairman',
+      badge: 'Chairman',
       department: 'Salford Multi-State Cooperative Society Limited',
       image: '/assets/team_founder_bw.jpg',
-      bio: 'Entrepreneur, cooperative leader, and consumer rights advocate committed to creating sustainable economic and social impact through accountable governance, cooperative housing, and community enterprise.',
+      bio: 'Cooperative leader and consumer rights advocate committed to creating sustainable economic and social impact through accountable governance, cooperative housing, and community enterprise.',
       philosophy: 'Trust • Transparency • Transformation',
       motto: 'Building Together. Growing Together. Serving the Nation.',
       credentials: [
