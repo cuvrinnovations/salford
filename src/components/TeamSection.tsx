@@ -210,10 +210,10 @@ export default function TeamSection() {
                   </p>
 
                   {/* Action Button */}
-                  <div className="the-button-wrapper mt-auto pt-2">
+                  <div className="the-button-wrapper mt-auto pt-2 cursor-pointer">
                     <button
                       onClick={() => handleOpenProfile(member)}
-                      className="the-button"
+                      className="the-button cursor-pointer"
                     >
                       <span>View Profile</span>
                     </button>
@@ -236,7 +236,7 @@ export default function TeamSection() {
           <div className="sticky top-0 z-20 bg-black/95 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-3 flex items-center justify-between">
             <button
               onClick={handleCloseProfile}
-              className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff264a] transition-colors group"
+              className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff264a] transition-colors group cursor-pointer"
             >
               <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
               <span>Back to All Leaders</span>
@@ -253,7 +253,7 @@ export default function TeamSection() {
               <div className="hidden md:flex items-center space-x-1 border-r border-white/10 pr-3">
                 <button
                   onClick={handlePrevMember}
-                  className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
+                  className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded cursor-pointer"
                   title="Previous Profile"
                   aria-label="Previous Profile"
                 >
@@ -261,7 +261,7 @@ export default function TeamSection() {
                 </button>
                 <button
                   onClick={handleNextMember}
-                  className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
+                  className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded cursor-pointer"
                   title="Next Profile"
                   aria-label="Next Profile"
                 >
@@ -271,7 +271,7 @@ export default function TeamSection() {
 
               <button
                 onClick={handleCloseProfile}
-                className="flex items-center space-x-1.5 text-xs font-montserrat uppercase tracking-wider text-neutral-400 hover:text-white p-2 rounded hover:bg-white/10 transition-colors"
+                className="flex items-center space-x-1.5 text-xs font-montserrat uppercase tracking-wider text-neutral-400 hover:text-white p-2 rounded hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close profile panel"
               >
                 <X size={20} />
@@ -370,13 +370,13 @@ export default function TeamSection() {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     onClick={handleCloseProfile}
-                    className="the-button text-xs py-2.5 px-5"
+                    className="the-button text-xs py-2.5 px-5 cursor-pointer"
                   >
                     <span>← Return to All Leaders</span>
                   </button>
                   <button
                     onClick={handleNextMember}
-                    className="px-5 py-2.5 border border-white/20 text-white font-montserrat text-xs uppercase tracking-widest hover:border-[#ff264a] hover:text-[#ff264a] transition-colors"
+                    className="px-5 py-2.5 border border-white/20 text-white font-montserrat text-xs uppercase tracking-widest hover:border-[#ff264a] hover:text-[#ff264a] transition-colors cursor-pointer"
                   >
                     Next Profile →
                   </button>

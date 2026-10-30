@@ -31,6 +31,26 @@
     max-width: 100vw;
   }
 
+  /* Universal Anchor & Button Cursor */
+  a,
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  summary,
+  select,
+  .the-button,
+  .the-button-wrapper {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"]:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
   body {
     background-color: #000000;
     color: #ffffff;
@@ -829,4 +849,28 @@ h2.section-subtitle {
 .custom-drawer-scroll::-webkit-scrollbar-thumb:hover {
   background: #ff4d6d;
 }
+
+/* ==========================================================================
+   UNIVERSAL INTERACTIVE ANCHOR & BUTTON HOVER STYLING
+   ========================================================================== */
+a,
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+select,
+summary,
+.the-button,
+.the-button-wrapper {
+  cursor: pointer !important;
+}
+
+button:disabled,
+button[disabled],
+input:disabled,
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
+
 
