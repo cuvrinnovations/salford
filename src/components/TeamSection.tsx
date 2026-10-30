@@ -12,10 +12,8 @@ interface TeamMember {
   department: string;
   image: string;
   bio: string;
-  fullBio?: string[];
   philosophy?: string;
   motto?: string;
-  priorities?: string[];
   credentials: string[];
 }
 
@@ -31,28 +29,16 @@ export default function TeamSection() {
       badge: 'Entrepreneur & Chairman',
       department: 'Salford Multi-State Cooperative Society Limited',
       image: '/assets/team_founder_bw.jpg',
-      bio: 'Entrepreneur, cooperative leader, and consumer rights advocate leading member-oriented housing, construction, and sustainable community development initiatives.',
+      bio: 'Entrepreneur, cooperative leader, and consumer rights advocate committed to creating sustainable economic and social impact through accountable governance, cooperative housing, and community enterprise.',
       philosophy: 'Trust • Transparency • Transformation',
       motto: 'Building Together. Growing Together. Serving the Nation.',
-      fullBio: [
-        'Sushanthlal Krishnan is an entrepreneur, cooperative leader, consumer rights advocate, and community-focused professional committed to creating sustainable economic and social impact. Through business leadership, accountable governance, cooperative development, and public engagement, he advances initiatives that balance organisational growth with community needs.',
-        'As Chairman of Salford Multi-State Housing and Construction Cooperative Society Limited, he provides strategic direction for housing, construction, and member-oriented development initiatives—championing transparent administration, effective member participation, professional project planning, and responsible real-estate and construction development.',
-        'As District Secretary of Akhil Bharatiya Grahak Panchayat (ABGP), Kannur District, Kerala, he supports consumer-awareness programmes, public information campaigns, rights-based initiatives, and community outreach, promoting informed consumer decision-making and responsible market conduct.',
-        'As Founder and Managing Director of Star City Advertisers Private Limited, Kannur, he leads strategic advertising, branding, marketing, consultancy, and promotional communications, combining structured planning with disciplined execution to support business growth and strengthen organisational positioning.',
-        'Sushanthlal Krishnan is committed to connecting entrepreneurship, cooperative enterprise, consumer welfare, and social responsibility through practical, inclusive, and well-governed initiatives—building institutional trust, expanding community participation, and delivering tangible economic and social benefits.',
-      ],
       credentials: [
-        'Chairman, Salford Multi-State Housing and Construction Cooperative Society Limited',
-        'Founder & Managing Director, Star City Advertisers Private Limited, Kannur',
-        'District Secretary, Akhil Bharatiya Grahak Panchayat (ABGP), Kannur District, Kerala',
-        'Advocate for Transparent Administration, Responsible Enterprise & Informed Consumer Rights',
-      ],
-      priorities: [
-        'Transparent administration and accountable decision-making',
-        'Effective member participation and service delivery',
-        'Professional project planning and management',
-        'Responsible real-estate and construction development',
-        'Efficient use of collective resources to advance member interests',
+        'Chairman – Salford Multi-State Housing & Construction Cooperative Society Ltd',
+        'Founder & Managing Director – Star City Advertisers Private Limited, Kannur',
+        'District Secretary – Akhil Bharatiya Grahak Panchayat (ABGP), Kannur District, Kerala',
+        'Consumer Rights Advocacy – Promoting consumer awareness & ethical commerce',
+        'Transparent Administration – Accountable governance & efficient collective resources',
+        'Member-Oriented Housing – Strategic direction for responsible construction development',
       ],
     },
     {
@@ -62,11 +48,16 @@ export default function TeamSection() {
       badge: 'Highway Supergrids',
       department: 'Salford Highway City Division',
       image: '/assets/team_thomas_varghese.jpg',
-      bio: 'Directs the engineering and turnkey delivery of standardized 4-acre highway wayside plazas along Kerala’s 592 km National Highway 66 spine. Oversees heavy 350kW DC fast-charging grids and DGCA-compliant emergency vertiports.',
+      bio: 'Directs the engineering and turnkey delivery of standardized 4-acre highway wayside plazas along Kerala’s 592 km National Highway 66 spine.',
+      philosophy: 'Corridor Decarbonization • Zero Transit Fatigue',
+      motto: 'Powering Mobility. Connecting Nation.',
       credentials: [
         'Former NHAI Senior Highway Corridor Engineer',
-        '350kW High-Voltage Liquid-Cooled EV Grid Design',
-        'Architect of NexMile RFID Autonomous Transit Ingress',
+        'Turnkey Delivery – Standardized 4-acre highway plazas along NH-66 corridor',
+        '350kW Liquid-Cooled DC Fast-Charging Grid & High-Voltage Architecture',
+        'DGCA-Compliant Emergency Vertiport Ingress & Transit Logistics',
+        'NexMile RFID Autonomous Transit & Toll-Free Ingress Technology',
+        'Heavy Civil Infrastructure & Sustainable Corridor Deployment Lead',
       ],
     },
     {
@@ -76,11 +67,16 @@ export default function TeamSection() {
       badge: 'Modular Architecture',
       department: 'Salford Smart Modular Homes Division',
       image: '/assets/team_siddharth_nair_v2.jpg',
-      bio: 'Pioneers Salford’s robotic off-site prefabrication of precision galvanized steel capsule pods. Guarantees 30 to 60-day rapid delivery, zero on-site construction waste, and bioclimatic insulation tailored for tropical coastal climates.',
+      bio: 'Pioneers Salford’s robotic off-site prefabrication of precision galvanized steel capsule pods with rapid 30-to-60-day turnkey deployment.',
+      philosophy: 'Form Follows Speed • Sustainable Living',
+      motto: 'Zero Waste. Factory Precision. Bioclimatic Habitats.',
       credentials: [
-        'Master of Architecture (AA London) • Prefabricated Systems',
-        'Patented Steel Capsule Bioclimatic Modular Envelope',
-        'BIM & Robotic CNC Automation Integration Lead',
+        'Master of Architecture (AA London) – Prefabricated Systems Specialist',
+        'Robotic Off-Site Prefabrication – Precision galvanized steel capsule pods',
+        'Rapid Turnkey Delivery – 30 to 60-day move-in ready modular habitats',
+        'Patented Bioclimatic Modular Envelope for tropical coastal climates',
+        'BIM & Robotic CNC Automation Integration for modular manufacturing',
+        'Zero On-Site Construction Waste & Certified Thermal Efficiency Standards',
       ],
     },
     {
@@ -90,11 +86,16 @@ export default function TeamSection() {
       badge: '80% Women Workforce',
       department: 'Human Capital & Social Impact Mission',
       image: '/assets/team_impact_bw.jpg',
-      bio: 'Champions Salford’s flagship gender inclusion initiative, placing certified women technicians at the forefront of automated manufacturing, robotic welding, and structural quality assurance to create 5,000 green jobs by 2035.',
+      bio: 'Champions Salford’s flagship gender inclusion initiative, placing certified women technicians at the forefront of automated manufacturing.',
+      philosophy: 'Empowerment Through Skill • Equal Opportunity',
+      motto: 'Transforming Lives. Building Equity. 5,000 Green Jobs by 2035.',
       credentials: [
         'Ph.D. in Industrial Sociology & Technical Skilling',
-        'Curriculum Lead: Certified Robotic Welding & Modular QA for Women',
+        'Workforce Scale Director – Empowering 5,000+ women technicians by 2035',
+        'Curriculum Director – Certified robotic welding & modular QA for women',
         'Pioneer of Gender-Equal Manufacturing Compensation Standards',
+        'Factory Floor Inclusion – Women leading CNC cutting, assembly & QC',
+        'Constitutional Cooperative Governance – Direct citizen dividend under MSCS Act',
       ],
     },
   ];
@@ -225,13 +226,14 @@ export default function TeamSection() {
 
         {/* Slide-In Executive Profile Panel (Slides from Right covering ONLY the Profile Cards Area) */}
         <div
-          className={`absolute inset-0 z-30 bg-[#0c0c0c] border-y border-white/10 transition-transform duration-500 ease-in-out flex flex-col overflow-y-auto ${
+          className={`absolute inset-0 z-30 bg-[#0c0c0c] border-y border-white/10 transition-transform duration-500 ease-in-out flex flex-col overflow-y-auto overscroll-contain custom-drawer-scroll ${
             isSlideOpen ? 'translate-x-0 pointer-events-auto' : 'translate-x-full pointer-events-none'
           }`}
+          style={{ touchAction: 'pan-y' }}
           aria-hidden={!isSlideOpen}
         >
           {/* Top Control Bar */}
-          <div className="sticky top-0 z-20 bg-black/95 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-3.5 flex items-center justify-between">
+          <div className="sticky top-0 z-20 bg-black/95 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-3 flex items-center justify-between">
             <button
               onClick={handleCloseProfile}
               className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff264a] transition-colors group"
@@ -278,137 +280,111 @@ export default function TeamSection() {
             </div>
           </div>
 
-        {/* Profile Content Body */}
-        <div className="max-w-6xl mx-auto px-6 md:px-12 py-10 w-full flex-grow flex flex-col justify-center">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Portrait & Governance Badge */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <div className="relative w-full max-w-sm aspect-[3/4] overflow-hidden border border-white/20 bg-neutral-900 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
-                <Image
-                  src={activeMember.image}
-                  alt={activeMember.name}
-                  fill
-                  className="object-cover object-top"
-                  priority
-                />
-              </div>
-
-              {/* Secretariat Metadata Strip */}
-              <div className="w-full max-w-sm mt-4 p-3 bg-white/[0.03] border border-white/10 flex items-center justify-between text-[11px] font-montserrat text-neutral-400">
-                <div className="flex items-center space-x-1.5">
-                  <ShieldCheck size={14} className="text-[#ff264a]" />
-                  <span>Governing Board</span>
+          {/* Profile Content Body - flex-1 without justify-center guarantees full top-to-bottom scroll */}
+          <div className="max-w-6xl mx-auto px-6 md:px-12 py-6 w-full flex-1">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              {/* Left Column: Portrait & Governance Badge */}
+              <div className="lg:col-span-4 xl:col-span-4 flex flex-col items-center">
+                <div className="relative w-full max-w-[260px] sm:max-w-[280px] aspect-[3/4] overflow-hidden border border-white/20 bg-neutral-900 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                  <Image
+                    src={activeMember.image}
+                    alt={activeMember.name}
+                    fill
+                    className="object-cover object-top"
+                    priority
+                  />
                 </div>
-                <div className="flex items-center space-x-1.5">
-                  <Mail size={14} className="text-[#ff264a]" />
-                  <span>corporate@salford.org</span>
+
+                {/* Secretariat Metadata Strip */}
+                <div className="w-full max-w-[260px] sm:max-w-[280px] mt-3 p-2.5 bg-white/[0.03] border border-white/10 flex items-center justify-between text-[11px] font-montserrat text-neutral-400">
+                  <div className="flex items-center space-x-1.5">
+                    <ShieldCheck size={14} className="text-[#ff264a]" />
+                    <span>Governing Board</span>
+                  </div>
+                  <div className="flex items-center space-x-1.5">
+                    <Mail size={14} className="text-[#ff264a]" />
+                    <span>corporate@salford.org</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Right Column: Title, Mandate, Bio, and Credentials */}
-            <div className="lg:col-span-7 flex flex-col text-left">
-              <div className="font-montserrat text-xs uppercase tracking-[0.25em] text-[#ff264a] font-bold mb-2">
-                [ {activeMember.badge} &bull; {activeMember.department} ]
-              </div>
+              {/* Right Column: Title, Philosophy, Bio, and Pointed Credentials */}
+              <div className="lg:col-span-8 xl:col-span-8 flex flex-col text-left">
+                <div className="font-montserrat text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#ff264a] font-bold mb-1.5">
+                  [ {activeMember.badge} &bull; {activeMember.department} ]
+                </div>
 
-              <h3 className="font-montserrat text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-white tracking-tight mb-2">
-                {activeMember.name}
-              </h3>
+                <h3 className="font-montserrat text-2xl sm:text-3xl lg:text-4xl font-black uppercase text-white tracking-tight mb-1.5">
+                  {activeMember.name}
+                </h3>
 
-              <h4 className="font-montserrat text-sm sm:text-base font-bold uppercase tracking-widest text-neutral-300 mb-6">
-                {activeMember.role}
-              </h4>
+                <h4 className="font-montserrat text-xs sm:text-sm font-bold uppercase tracking-widest text-neutral-300 mb-3">
+                  {activeMember.role}
+                </h4>
 
-              <div className="w-20 h-[2px] bg-[#ff264a] mb-6" />
+                <div className="w-16 h-[2px] bg-[#ff264a] mb-3.5" />
 
-              {/* Leadership Philosophy & Motto Banner */}
-              {activeMember.philosophy && (
-                <div className="mb-6 p-4 sm:p-5 bg-white/[0.03] border-l-2 border-[#ff264a] font-montserrat">
-                  <div className="text-[10px] uppercase tracking-[0.25em] text-[#ff264a] font-bold mb-1">
-                    Leadership Philosophy
-                  </div>
-                  <div className="text-white text-sm sm:text-base font-bold tracking-wide">
-                    {activeMember.philosophy}
-                  </div>
-                  {activeMember.motto && (
-                    <div className="text-neutral-400 text-xs tracking-wider uppercase mt-1.5 font-medium">
-                      &bull; {activeMember.motto}
+                {/* Philosophy & Motto Banner */}
+                {activeMember.philosophy && (
+                  <div className="mb-3.5 p-3 bg-white/[0.03] border-l-2 border-[#ff264a] font-montserrat">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold">
+                        Philosophy:
+                      </span>
+                      <span className="text-white text-xs font-semibold tracking-wide">
+                        {activeMember.philosophy}
+                      </span>
+                      {activeMember.motto && (
+                        <span className="text-neutral-400 text-xs italic font-raleway hidden sm:inline">
+                          &bull; &ldquo;{activeMember.motto}&rdquo;
+                        </span>
+                      )}
                     </div>
-                  )}
-                </div>
-              )}
+                  </div>
+                )}
 
-              {/* Executive Summary / Bio Paragraphs */}
-              {activeMember.fullBio && activeMember.fullBio.length > 0 ? (
-                <div className="space-y-4 mb-8 font-raleway text-neutral-300 text-sm md:text-base leading-relaxed">
-                  {activeMember.fullBio.map((paragraph, idx) => (
-                    <p key={idx}>{paragraph}</p>
-                  ))}
-                </div>
-              ) : (
-                <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
+                {/* Concise Executive Summary */}
+                <p className="font-raleway text-neutral-300 text-xs sm:text-sm leading-relaxed mb-4">
                   {activeMember.bio}
                 </p>
-              )}
 
-              {/* Key Leadership Priorities & Focus Areas */}
-              {activeMember.priorities && activeMember.priorities.length > 0 && (
-                <div className="border-t border-white/10 pt-6 mb-8">
-                  <h5 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4">
-                    Key Leadership Priorities &amp; Governance Focus
+                {/* Pointed Leadership & Credentials Grid (Using Exact Same Bullet Design) */}
+                <div className="border-t border-white/10 pt-3.5 mb-5">
+                  <h5 className="font-montserrat text-[11px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-3">
+                    Professional Leadership &amp; Institutional Credentials
                   </h5>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {activeMember.priorities.map((item, idx) => (
+                    {activeMember.credentials.map((cred, i) => (
                       <div
-                        key={idx}
-                        className="p-3 bg-white/[0.02] border border-white/10 text-xs text-neutral-200 font-raleway flex items-center space-x-2.5 hover:border-[#ff264a]/30 transition-colors"
+                        key={i}
+                        className="flex items-start space-x-2.5 p-2.5 bg-white/[0.02] border border-white/10 text-xs text-neutral-200 font-raleway hover:border-[#ff264a]/30 transition-colors"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] flex-shrink-0" />
-                        <span>{item}</span>
+                        <CheckCircle2 size={16} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
+                        <span className="leading-snug">{cred}</span>
                       </div>
                     ))}
                   </div>
                 </div>
-              )}
 
-              {/* Professional Leadership & Institutional Credentials */}
-              <div className="border-t border-white/10 pt-6 mb-8">
-                <h5 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4">
-                  Professional Leadership &amp; Institutional Credentials
-                </h5>
-                <div className="space-y-3">
-                  {activeMember.credentials.map((cred, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start space-x-3 p-3.5 bg-white/[0.02] border border-white/10 text-xs sm:text-sm text-neutral-200 font-raleway hover:border-[#ff264a]/30 transition-colors"
-                    >
-                      <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
-                      <span>{cred}</span>
-                    </div>
-                  ))}
+                {/* Bottom Actions */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    onClick={handleCloseProfile}
+                    className="the-button text-xs py-2.5 px-5"
+                  >
+                    <span>← Return to All Leaders</span>
+                  </button>
+                  <button
+                    onClick={handleNextMember}
+                    className="px-5 py-2.5 border border-white/20 text-white font-montserrat text-xs uppercase tracking-widest hover:border-[#ff264a] hover:text-[#ff264a] transition-colors"
+                  >
+                    Next Profile →
+                  </button>
                 </div>
-              </div>
-
-              {/* Bottom Actions */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  onClick={handleCloseProfile}
-                  className="the-button"
-                >
-                  <span>← Return to All Leaders</span>
-                </button>
-                <button
-                  onClick={handleNextMember}
-                  className="px-6 py-3 border border-white/20 text-white font-montserrat text-xs uppercase tracking-widest hover:border-[#ff264a] hover:text-[#ff264a] transition-colors"
-                >
-                  Next Profile →
-                </button>
               </div>
             </div>
           </div>
         </div>
-      </div>
     </div>
   </section>
 );
