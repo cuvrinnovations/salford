@@ -12,6 +12,10 @@ interface TeamMember {
   department: string;
   image: string;
   bio: string;
+  fullBio?: string[];
+  philosophy?: string;
+  motto?: string;
+  priorities?: string[];
   credentials: string[];
 }
 
@@ -23,15 +27,32 @@ export default function TeamSection() {
     {
       id: '01',
       name: 'Sushanthlal Krishnan',
-      role: 'Founder & Chairman',
-      badge: 'Founder & CEO',
-      department: 'Apex Board & Central Cooperative Secretariat',
+      role: 'Chairman',
+      badge: 'Entrepreneur & Chairman',
+      department: 'Salford Multi-State Cooperative Society Limited',
       image: '/assets/team_founder_bw.jpg',
-      bio: 'Founder and Chairman of Salford Multi-State Housing and Construction Cooperative Society Limited. Directs Salford’s sovereign multi-state roadmap under the MSCS Act 2002, championing the 4-acre Highway City plazas along Kerala’s NH-66 spine and automated robotic modular housing.',
+      bio: 'Entrepreneur, cooperative leader, and consumer rights advocate leading member-oriented housing, construction, and sustainable community development initiatives.',
+      philosophy: 'Trust • Transparency • Transformation',
+      motto: 'Building Together. Growing Together. Serving the Nation.',
+      fullBio: [
+        'Sushanthlal Krishnan is an entrepreneur, cooperative leader, consumer rights advocate, and community-focused professional committed to creating sustainable economic and social impact. Through business leadership, accountable governance, cooperative development, and public engagement, he advances initiatives that balance organisational growth with community needs.',
+        'As Chairman of Salford Multi-State Housing and Construction Cooperative Society Limited, he provides strategic direction for housing, construction, and member-oriented development initiatives—championing transparent administration, effective member participation, professional project planning, and responsible real-estate and construction development.',
+        'As District Secretary of Akhil Bharatiya Grahak Panchayat (ABGP), Kannur District, Kerala, he supports consumer-awareness programmes, public information campaigns, rights-based initiatives, and community outreach, promoting informed consumer decision-making and responsible market conduct.',
+        'As Founder and Managing Director of Star City Advertisers Private Limited, Kannur, he leads strategic advertising, branding, marketing, consultancy, and promotional communications, combining structured planning with disciplined execution to support business growth and strengthen organisational positioning.',
+        'Sushanthlal Krishnan is committed to connecting entrepreneurship, cooperative enterprise, consumer welfare, and social responsibility through practical, inclusive, and well-governed initiatives—building institutional trust, expanding community participation, and delivering tangible economic and social benefits.',
+      ],
       credentials: [
-        'Founder & Chairman, Salford Multi-State Cooperative Society Limited',
-        'Chief Architect of NH-66 Greenfield Corridor & 350kW Supergrid Vision',
-        'Pioneer of Zero-Waste Robotic Modular Housing & Women Skilling Ecosystem',
+        'Chairman, Salford Multi-State Housing and Construction Cooperative Society Limited',
+        'Founder & Managing Director, Star City Advertisers Private Limited, Kannur',
+        'District Secretary, Akhil Bharatiya Grahak Panchayat (ABGP), Kannur District, Kerala',
+        'Advocate for Transparent Administration, Responsible Enterprise & Informed Consumer Rights',
+      ],
+      priorities: [
+        'Transparent administration and accountable decision-making',
+        'Effective member participation and service delivery',
+        'Professional project planning and management',
+        'Responsible real-estate and construction development',
+        'Efficient use of collective resources to advance member interests',
       ],
     },
     {
@@ -301,20 +322,66 @@ export default function TeamSection() {
 
               <div className="w-20 h-[2px] bg-[#ff264a] mb-6" />
 
-              <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
-                {activeMember.bio}
-              </p>
+              {/* Leadership Philosophy & Motto Banner */}
+              {activeMember.philosophy && (
+                <div className="mb-6 p-4 sm:p-5 bg-white/[0.03] border-l-2 border-[#ff264a] font-montserrat">
+                  <div className="text-[10px] uppercase tracking-[0.25em] text-[#ff264a] font-bold mb-1">
+                    Leadership Philosophy
+                  </div>
+                  <div className="text-white text-sm sm:text-base font-bold tracking-wide">
+                    {activeMember.philosophy}
+                  </div>
+                  {activeMember.motto && (
+                    <div className="text-neutral-400 text-xs tracking-wider uppercase mt-1.5 font-medium">
+                      &bull; {activeMember.motto}
+                    </div>
+                  )}
+                </div>
+              )}
 
-              {/* Institutional Credentials */}
+              {/* Executive Summary / Bio Paragraphs */}
+              {activeMember.fullBio && activeMember.fullBio.length > 0 ? (
+                <div className="space-y-4 mb-8 font-raleway text-neutral-300 text-sm md:text-base leading-relaxed">
+                  {activeMember.fullBio.map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+                </div>
+              ) : (
+                <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
+                  {activeMember.bio}
+                </p>
+              )}
+
+              {/* Key Leadership Priorities & Focus Areas */}
+              {activeMember.priorities && activeMember.priorities.length > 0 && (
+                <div className="border-t border-white/10 pt-6 mb-8">
+                  <h5 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4">
+                    Key Leadership Priorities &amp; Governance Focus
+                  </h5>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {activeMember.priorities.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3 bg-white/[0.02] border border-white/10 text-xs text-neutral-200 font-raleway flex items-center space-x-2.5 hover:border-[#ff264a]/30 transition-colors"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] flex-shrink-0" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Professional Leadership & Institutional Credentials */}
               <div className="border-t border-white/10 pt-6 mb-8">
                 <h5 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4">
-                  Institutional Mandate &amp; Governance Credentials
+                  Professional Leadership &amp; Institutional Credentials
                 </h5>
                 <div className="space-y-3">
                   {activeMember.credentials.map((cred, i) => (
                     <div
                       key={i}
-                      className="flex items-start space-x-3 p-3.5 bg-white/[0.02] border border-white/10 text-xs sm:text-sm text-neutral-200 font-raleway"
+                      className="flex items-start space-x-3 p-3.5 bg-white/[0.02] border border-white/10 text-xs sm:text-sm text-neutral-200 font-raleway hover:border-[#ff264a]/30 transition-colors"
                     >
                       <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
                       <span>{cred}</span>
