@@ -53,7 +53,7 @@ export default function TeamSection() {
       role: 'Chief Architect & Head of Design',
       badge: 'Modular Architecture',
       department: 'Salford Smart Modular Homes Division',
-      image: '/assets/team_siddharth_nair.jpg',
+      image: '/assets/team_siddharth_nair_v2.jpg',
       bio: 'Pioneers Salford’s robotic off-site prefabrication of precision galvanized steel capsule pods. Guarantees 30 to 60-day rapid delivery, zero on-site construction waste, and bioclimatic insulation tailored for tropical coastal climates.',
       credentials: [
         'Master of Architecture (AA London) • Prefabricated Systems',
@@ -106,8 +106,8 @@ export default function TeamSection() {
               key={member.id}
               className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
             >
-              {/* Portrait Image Container - Exact Previous Height */}
-              <div className="relative w-full h-64 sm:h-72 overflow-hidden bg-neutral-900">
+              {/* Portrait Image Container - Symmetrical 3:4 Aspect Ratio */}
+              <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-900">
                 <Image
                   src={member.image}
                   alt={member.name}
@@ -130,7 +130,7 @@ export default function TeamSection() {
                 </h4>
 
                 {/* Role */}
-                <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3">
+                <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3 min-h-[2.25rem] flex items-center justify-center">
                   {member.role}
                 </h5>
 
@@ -176,7 +176,7 @@ export default function TeamSection() {
             </button>
 
             <div className="flex flex-col md:flex-row gap-8 items-center md:items-start mb-8">
-              <div className="relative w-48 h-60 flex-shrink-0 overflow-hidden bg-black border border-white/10">
+              <div className="relative w-48 aspect-[3/4] flex-shrink-0 overflow-hidden bg-black border border-white/10">
                 <Image
                   src={selectedMember.image}
                   alt={selectedMember.name}
