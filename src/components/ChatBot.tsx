@@ -1,0 +1,255 @@
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
+import {
+  MessageSquare,
+  X,
+  Send,
+  Loader2,
+  Sparkles,
+  ChevronDown,
+  Building2,
+  ShieldCheck,
+  Bot
+} from 'lucide-react';
+
+interface Message {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: string;
+}
+
+const STARTER_PROMPTS = [
+  { label: '⚡ NH-66 Supergrid', query: 'Tell me about the NH-66 Highway City Supergrid project' },
+  { label: '🏗️ 30–60 Day Homes', query: 'How do Salford Smart Modular Homes work?' },
+  { label: '👥 Board Leadership', query: 'Who are the Chairman and Board of Directors?' },
+  { label: 'മലയാളത്തിൽ', query: 'സാൽഫോർഡ് കോ-ഓപ്പറേറ്റീവിനെക്കുറിച്ച് മലയാളത്തിൽ വിശദീകരിക്കാമോ?' },
+];
+
+export default function ChatBot() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 'init-1',
+      role: 'assistant',
+      content:
+        'Greetings. I am the official AI Assistant for **Salford Multi-State Housing and Construction Cooperative Society Limited** (Ministry of Cooperation, Govt. of India • Reg: MSCS/CR/1691/2026).\n\nHow may I assist your inquiry regarding our NH-66 Highway Cities, Smart Modular Homes, or Cooperative Leadership today? (മലയാളത്തിലും ചോദിക്കാവുന്നതാണ്)',
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    },
+  ]);
+  const [inputValue, setInputValue] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll to bottom
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      scrollToBottom();
+    }
+  }, [messages, isOpen]);
+
+  const handleSendMessage = async (textToSend?: string) => {
+    const query = (textToSend || inputValue).trim();
+    if (!query || isTyping) return;
+
+    const userMsg: Message = {
+      id: `msg-${Date.now()}`,
+      role: 'user',
+      content: query,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
+    setInputValue('');
+    setIsTyping(true);
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [...messages, userMsg].map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
+        }),
+      });
+
+      const data = await res.json();
+      const replyContent =
+        data.reply ||
+        'Thank you for your inquiry. For specific statutory filings, please reach out directly to the Salford Secretariat at corporate@salford.org.';
+
+      const botMsg: Message = {
+        id: `bot-${Date.now()}`,
+        role: 'assistant',
+        content: replyContent,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+
+      setMessages((prev) => [...prev, botMsg]);
+    } catch (err) {
+      console.error('Chat error:', err);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `bot-err-${Date.now()}`,
+          role: 'assistant',
+          content: 'I apologize, but our transmission server encountered a temporary network delay. You may also contact our secretariat directly at corporate@salford.org.',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        },
+      ]);
+    } finally {
+      setIsTyping(false);
+    }
+  };
+
+  return (
+    <>
+      {/* Floating Launcher Button */}
+      <div className="fixed bottom-6 right-6 z-40">
+        {!isOpen && (
+          <button
+            onClick={() => setIsOpen(true)}
+            className="group relative flex items-center gap-2.5 px-4 py-3 bg-black border border-[#ff264a] text-white shadow-2xl hover:bg-[#ff264a] transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
+            aria-label="Open Salford AI Assistant"
+          >
+            {/* Pulsing ring indicator */}
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff264a] group-hover:bg-white opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff264a] group-hover:bg-white" />
+            </span>
+
+            <MessageSquare size={18} className="text-[#ff264a] group-hover:text-white transition-colors" />
+
+            <span className="font-montserrat text-xs uppercase tracking-widest font-bold hidden sm:inline">
+              Salford AI
+            </span>
+          </button>
+        )}
+      </div>
+
+      {/* Floating Chat Drawer */}
+      {isOpen && (
+        <div className="fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[410px] h-[580px] max-h-[85vh] bg-[#0c0c0c] border border-white/20 shadow-2xl shadow-black flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-300">
+          {/* Top Decorative Border Accent */}
+          <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#ff264a] to-transparent" />
+
+          {/* Chat Window Header */}
+          <div className="p-4 bg-black/90 border-b border-white/10 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="relative w-8 h-8 rounded-full border border-white/20 p-1 bg-[#141414] flex items-center justify-center shrink-0">
+                <Image
+                  src="/assets/salford_logo_official_seal.png"
+                  alt="Salford Seal"
+                  width={24}
+                  height={24}
+                  className="object-contain"
+                />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-montserrat text-xs font-black uppercase tracking-tight text-white">
+                    Salford AI Assistant
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                </div>
+                <div className="text-[9px] font-mono text-[#ff264a] uppercase tracking-wider">
+                  Govt. of India • MSCS/CR/1691/2026
+                </div>
+              </div>
+            </div>
+
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="Close Chat"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          {/* Chat Messages Area */}
+          <div className="flex-1 p-4 overflow-y-auto space-y-4 font-raleway text-xs text-neutral-200">
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
+              >
+                <div
+                  className={`max-w-[85%] p-3.5 leading-relaxed rounded ${
+                    msg.role === 'user'
+                      ? 'bg-[#ff264a] text-white font-medium'
+                      : 'bg-[#161616] border border-white/10 text-neutral-200 shadow-md whitespace-pre-wrap'
+                  }`}
+                >
+                  {msg.content}
+                </div>
+                <span className="text-[9px] text-neutral-500 font-mono mt-1 px-1">
+                  {msg.timestamp}
+                </span>
+              </div>
+            ))}
+
+            {isTyping && (
+              <div className="flex items-center gap-2 p-3 bg-[#161616] border border-white/10 w-24 rounded">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.2s]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.4s]" />
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Quick Starter Chips */}
+          <div className="px-4 py-2 bg-black/60 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar">
+            {STARTER_PROMPTS.map((prompt, idx) => (
+              <button
+                key={idx}
+                onClick={() => handleSendMessage(prompt.query)}
+                disabled={isTyping}
+                className="shrink-0 px-2.5 py-1 bg-white/5 hover:bg-[#ff264a]/20 border border-white/10 hover:border-[#ff264a] text-[10px] font-montserrat uppercase tracking-wider text-neutral-300 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {prompt.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Message Input Box */}
+          <div className="p-3 bg-black border-t border-white/10">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSendMessage();
+              }}
+              className="flex items-center gap-2"
+            >
+              <input
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Ask about NH-66, Modular Homes, Board..."
+                className="flex-1 bg-[#161616] border border-white/15 px-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#ff264a] transition-colors"
+              />
+              <button
+                type="submit"
+                disabled={!inputValue.trim() || isTyping}
+                className="p-2 bg-[#ff264a] hover:bg-[#d61b3c] text-white transition-colors cursor-pointer disabled:opacity-40 disabled:hover:bg-[#ff264a]"
+                aria-label="Send Message"
+              >
+                <Send size={15} />
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

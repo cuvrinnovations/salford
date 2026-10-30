@@ -17,90 +17,103 @@ interface TeamMember {
   credentials: string[];
 }
 
+const INITIAL_TEAM: TeamMember[] = [
+  {
+    id: '01',
+    name: 'Sushanthlal Krishnan',
+    role: 'Chairman',
+    badge: 'Chairman',
+    department: 'Salford Multi-State Cooperative Society Limited',
+    image: '/assets/team_founder_bw.jpg',
+    bio: 'Cooperative leader and consumer rights advocate committed to creating sustainable economic and social impact through accountable governance, cooperative housing, and community enterprise.',
+    philosophy: 'Trust • Transparency • Transformation',
+    motto: 'Building Together. Growing Together. Serving the Nation.',
+    credentials: [
+      'Chairman – Salford Multi-State Housing & Construction Cooperative Society Ltd',
+      'Founder & Managing Director – Star City Advertisers Private Limited, Kannur',
+      'District Secretary – Akhil Bharatiya Grahak Panchayat (ABGP), Kannur District, Kerala',
+      'Consumer Rights Advocacy – Promoting consumer awareness & ethical commerce',
+      'Transparent Administration – Accountable governance & efficient collective resources',
+      'Member-Oriented Housing – Strategic direction for responsible construction development',
+    ],
+  },
+  {
+    id: '02',
+    name: 'Dr. K U Shaji Sharma',
+    role: 'Director & National Business Development Officer',
+    badge: 'Director & NBDO',
+    department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+    image: '/assets/team_shaji_sharma.jpg',
+    bio: 'Accomplished leader in corporate compliance, business motivation, and social enterprise, directing national business development, regulatory compliance, and institutional growth.',
+    philosophy: 'Compliance • Leadership • Social Enterprise',
+    motto: 'Empowering Enterprise. Sustaining Community Growth.',
+    credentials: [
+      'Director & National BDO – Salford Multi-State Housing and Construction Cooperative Society Ltd',
+      'General Secretary – All India Nidhi Federation (National Regulatory Advocacy & Liaison)',
+      'Board Director & Compliance Manager – Suvarnakumbh Nidhi Limited',
+      'Director – Elanad Sreekrishna Seva Foundation (Community Welfare & Social Service)',
+      'Ph.D. in Yoga – Academic doctorate, yoga research scholar & motivational mentor',
+      'Author & Scholar – Authored "The Four Vedas", "Nidhi Operational Blueprint" & "Laghu Pooja Paddhathi"',
+    ],
+  },
+  {
+    id: '03',
+    name: 'Ajayakumar Meenoth',
+    role: 'Chief Executive Officer',
+    badge: 'CEO',
+    department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+    image: '/assets/team_ajayakumar_meenoth.jpg',
+    bio: 'Retired senior government official and former District Planning Officer, leading executive administration, regional development, and strategic infrastructure planning.',
+    philosophy: 'Public Administration • Strategic Planning • Governance',
+    motto: 'Structured Planning. Transparent Execution. Sustainable Development.',
+    credentials: [
+      'Chief Executive Officer – Salford Multi-State Housing and Construction Cooperative Society Ltd',
+      'Former District Planning Officer (DPO) – Government of Kerala (Kasaragod District)',
+      'Regional Infrastructure Planning – Overseeing public fund allocations & development projects',
+      'Public Ombudsman & Committee Member – Various government and statutory administrative bodies',
+      'Academic & Institutional Governance – Leadership associations with Kannur University',
+      'Public Administration & Policy – Transparent governance and cooperative project delivery',
+    ],
+  },
+];
+
 export default function TeamSection() {
+  const [team, setTeam] = useState<TeamMember[]>(INITIAL_TEAM);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [isSlideOpen, setIsSlideOpen] = useState(false);
 
-  const team: TeamMember[] = [
-    {
-      id: '01',
-      name: 'Sushanthlal Krishnan',
-      role: 'Chairman',
-      badge: 'Chairman',
-      department: 'Salford Multi-State Cooperative Society Limited',
-      image: '/assets/team_founder_bw.jpg',
-      bio: 'Cooperative leader and consumer rights advocate committed to creating sustainable economic and social impact through accountable governance, cooperative housing, and community enterprise.',
-      philosophy: 'Trust • Transparency • Transformation',
-      motto: 'Building Together. Growing Together. Serving the Nation.',
-      credentials: [
-        'Chairman – Salford Multi-State Housing & Construction Cooperative Society Ltd',
-        'Founder & Managing Director – Star City Advertisers Private Limited, Kannur',
-        'District Secretary – Akhil Bharatiya Grahak Panchayat (ABGP), Kannur District, Kerala',
-        'Consumer Rights Advocacy – Promoting consumer awareness & ethical commerce',
-        'Transparent Administration – Accountable governance & efficient collective resources',
-        'Member-Oriented Housing – Strategic direction for responsible construction development',
-      ],
-    },
-    {
-      id: '02',
-      name: 'Dr. K U Shaji Sharma',
-      role: 'Director & National Business Development Officer',
-      badge: 'Director & NBDO',
-      department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
-      image: '/assets/team_shaji_sharma.jpg',
-      bio: 'Accomplished leader in corporate compliance, business motivation, and social enterprise, directing national business development, regulatory compliance, and institutional growth.',
-      philosophy: 'Compliance • Leadership • Social Enterprise',
-      motto: 'Empowering Enterprise. Sustaining Community Growth.',
-      credentials: [
-        'Director & National BDO – Salford Multi-State Housing and Construction Cooperative Society Ltd',
-        'General Secretary – All India Nidhi Federation (National Regulatory Advocacy & Liaison)',
-        'Board Director & Compliance Manager – Suvarnakumbh Nidhi Limited',
-        'Director – Elanad Sreekrishna Seva Foundation (Community Welfare & Social Service)',
-        'Ph.D. in Yoga – Academic doctorate, yoga research scholar & motivational mentor',
-        'Author & Scholar – Authored "The Four Vedas", "Nidhi Operational Blueprint" & "Laghu Pooja Paddhathi"',
-      ],
-    },
-    {
-      id: '03',
-      name: 'Ajayakumar Meenoth',
-      role: 'Chief Executive Officer',
-      badge: 'CEO',
-      department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
-      image: '/assets/team_ajayakumar_meenoth.jpg',
-      bio: 'Retired senior government official and former District Planning Officer, leading executive administration, regional development, and strategic infrastructure planning.',
-      philosophy: 'Public Administration • Strategic Planning • Governance',
-      motto: 'Structured Planning. Transparent Execution. Sustainable Development.',
-      credentials: [
-        'Chief Executive Officer – Salford Multi-State Housing and Construction Cooperative Society Ltd',
-        'Former District Planning Officer (DPO) – Government of Kerala (Kasaragod District)',
-        'Regional Infrastructure Planning – Overseeing public fund allocations & development projects',
-        'Public Ombudsman & Committee Member – Various government and statutory administrative bodies',
-        'Academic & Institutional Governance – Leadership associations with Kannur University',
-        'Public Administration & Policy – Transparent governance and cooperative project delivery',
-      ],
-    },
-    /*
-    {
-      id: '04',
-      name: 'Dr. Priyamvada Kurup',
-      role: 'Director of Workforce & Skilling',
-      badge: '80% Women Workforce',
-      department: 'Human Capital & Social Impact Mission',
-      image: '/assets/team_impact_bw.jpg',
-      bio: 'Champions Salford’s flagship gender inclusion initiative, placing certified women technicians at the forefront of automated manufacturing.',
-      philosophy: 'Empowerment Through Skill • Equal Opportunity',
-      motto: 'Transforming Lives. Building Equity. 5,000 Green Jobs by 2035.',
-      credentials: [
-        'Ph.D. in Industrial Sociology & Technical Skilling',
-        'Workforce Scale Director – Empowering 5,000+ women technicians by 2035',
-        'Curriculum Director – Certified robotic welding & modular QA for women',
-        'Pioneer of Gender-Equal Manufacturing Compensation Standards',
-        'Factory Floor Inclusion – Women leading CNC cutting, assembly & QC',
-        'Constitutional Cooperative Governance – Direct citizen dividend under MSCS Act',
-      ],
-    },
-    */
-  ];
+  useEffect(() => {
+    fetch('/api/content')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.team && Array.isArray(data.team) && data.team.length > 0) {
+          setTeam(data.team.map((m: {
+            id: string;
+            name: string;
+            roleTitle: string;
+            badge?: string;
+            department?: string;
+            image: string;
+            bio: string;
+            philosophy?: string;
+            motto?: string;
+            credentials: string[];
+          }) => ({
+            id: m.id,
+            name: m.name,
+            role: m.roleTitle,
+            badge: m.badge || m.roleTitle,
+            department: m.department || 'Salford Multi-State Cooperative Society Limited',
+            image: m.image,
+            bio: m.bio,
+            philosophy: m.philosophy,
+            motto: m.motto,
+            credentials: m.credentials || [],
+          })));
+        }
+      })
+      .catch((err) => console.debug('CMS content fetch fallback:', err));
+  }, []);
 
   // Set default member for slide panel so transitions are seamless
   const activeMember = selectedMember || team[0];

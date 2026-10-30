@@ -9,6 +9,7 @@ import ImpactSection from '@/components/ImpactSection';
 import TeamSection from '@/components/TeamSection';
 import ContactSection from '@/components/ContactSection';
 import FooterSection from '@/components/FooterSection';
+import ChatBot from '@/components/ChatBot';
 
 export default function Home() {
   return (
@@ -45,6 +46,9 @@ export default function Home() {
 
       {/* 11. Monumental Architectural Footer Section (Directory, Big SALFORD, SEO/GEO/AEO) */}
       <FooterSection />
+
+      {/* 12. Floating Salford AI Assistant Widget */}
+      <ChatBot />
     </main>
   );
 }

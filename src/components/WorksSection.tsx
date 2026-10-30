@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { X, CheckCircle2 } from 'lucide-react';
 
@@ -15,11 +15,7 @@ interface WorkItem {
   specs: string[];
 }
 
-export default function WorksSection() {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'highway' | 'modular'>('all');
-  const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
-
-  const works: WorkItem[] = [
+const INITIAL_WORKS: WorkItem[] = [
     {
       id: '01',
       title: 'Capsule Modular Pod',
@@ -149,6 +145,40 @@ export default function WorksSection() {
       ],
     },
   ];
+
+export default function WorksSection() {
+  const [works, setWorks] = useState<WorkItem[]>(INITIAL_WORKS);
+  const [activeFilter, setActiveFilter] = useState<'all' | 'highway' | 'modular'>('all');
+  const [selectedWork, setSelectedWork] = useState<WorkItem | null>(null);
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.projects && Array.isArray(data.projects) && data.projects.length > 0) {
+          setWorks(data.projects.map((p: {
+            id: string;
+            title: string;
+            tag: string;
+            subtitle?: string;
+            category: 'all' | 'highway' | 'modular';
+            image: string;
+            description: string;
+            specs: string[];
+          }) => ({
+            id: p.id,
+            title: p.title,
+            tag: p.tag,
+            subtitle: p.subtitle || '',
+            category: p.category || 'modular',
+            image: p.image,
+            description: p.description,
+            specs: p.specs || [],
+          })));
+        }
+      })
+      .catch((err) => console.debug('Works CMS fetch fallback:', err));
+  }, []);
 
   const filteredWorks =
     activeFilter === 'all'

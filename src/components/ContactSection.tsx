@@ -5,11 +5,36 @@ import { CheckCircle2 } from 'lucide-react';
 
 export default function ContactSection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    setTimeout(() => setFormSubmitted(false), 5000);
+    setSubmitting(true);
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const subject = formData.get('subject') as string;
+    const message = formData.get('message') as string;
+
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          phone: subject,
+          message,
+        }),
+      });
+      setFormSubmitted(true);
+      setTimeout(() => setFormSubmitted(false), 7000);
+    } catch (err) {
+      console.error('Contact transmission error:', err);
+      setFormSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -99,8 +124,8 @@ export default function ContactSection() {
               </div>
 
               <div className="the-button-wrapper pt-4">
-                <button type="submit" className="the-button">
-                  <span>Submit Enquiry</span>
+                <button type="submit" disabled={submitting} className="the-button disabled:opacity-50">
+                  <span>{submitting ? 'Transmitting...' : 'Submit Enquiry'}</span>
                 </button>
               </div>
             </form>

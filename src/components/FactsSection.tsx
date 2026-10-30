@@ -1,28 +1,47 @@
 'use client';
 
+import { useState, useEffect } from 'react';
+
+const INITIAL_FACTS = [
+  {
+    number: '350 kW',
+    title: 'EV Supergrids',
+    isPrimary: true,
+  },
+  {
+    number: '4.0 Acres',
+    title: 'Highway Plazas',
+    isPrimary: true,
+  },
+  {
+    number: '30–60 Days',
+    title: 'Factory Delivery',
+    isPrimary: false,
+  },
+  {
+    number: '80%',
+    title: 'Women Workforce',
+    isPrimary: false,
+  },
+];
+
 export default function FactsSection() {
-  const facts = [
-    {
-      number: '350 kW',
-      title: 'EV Supergrids',
-      isPrimary: true,
-    },
-    {
-      number: '4.0 Acres',
-      title: 'Highway Plazas',
-      isPrimary: true,
-    },
-    {
-      number: '30–60 Days',
-      title: 'Factory Delivery',
-      isPrimary: false,
-    },
-    {
-      number: '80%',
-      title: 'Women Workforce',
-      isPrimary: false,
-    },
-  ];
+  const [facts, setFacts] = useState(INITIAL_FACTS);
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.facts && Array.isArray(data.facts) && data.facts.length > 0) {
+          setFacts(data.facts.map((f: { number: string; title: string; isPrimary: boolean }) => ({
+            number: f.number,
+            title: f.title,
+            isPrimary: f.isPrimary,
+          })));
+        }
+      })
+      .catch((err) => console.debug('Facts CMS fetch fallback:', err));
+  }, []);
 
   return (
     <>
