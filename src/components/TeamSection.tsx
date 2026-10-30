@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { X, CheckCircle2, ShieldCheck, Mail } from 'lucide-react';
+import { X, CheckCircle2, ShieldCheck, Mail, ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface TeamMember {
   id: string;
@@ -17,6 +17,7 @@ interface TeamMember {
 
 export default function TeamSection() {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
+  const [isSlideOpen, setIsSlideOpen] = useState(false);
 
   const team: TeamMember[] = [
     {
@@ -77,8 +78,47 @@ export default function TeamSection() {
     },
   ];
 
+  // Set default member for slide panel so transitions are seamless
+  const activeMember = selectedMember || team[0];
+
+  const handleOpenProfile = (member: TeamMember) => {
+    setSelectedMember(member);
+    setIsSlideOpen(true);
+    const teamEl = document.getElementById('team');
+    if (teamEl) {
+      teamEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleCloseProfile = () => {
+    setIsSlideOpen(false);
+  };
+
+  const handleNextMember = () => {
+    const currentIndex = team.findIndex((m) => m.id === activeMember.id);
+    const nextIndex = (currentIndex + 1) % team.length;
+    setSelectedMember(team[nextIndex]);
+  };
+
+  const handlePrevMember = () => {
+    const currentIndex = team.findIndex((m) => m.id === activeMember.id);
+    const prevIndex = (currentIndex - 1 + team.length) % team.length;
+    setSelectedMember(team[prevIndex]);
+  };
+
+  // Close slide panel on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isSlideOpen) {
+        setIsSlideOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isSlideOpen]);
+
   return (
-    <section id="team" className="relative bg-black text-white pt-28 pb-24 border-t border-white/10">
+    <section id="team" className="relative bg-black text-white pt-28 pb-24 border-t border-white/10 overflow-hidden min-h-[750px]">
       <div className="max-w-6xl mx-auto px-6 md:px-12 mb-16 text-center">
         {/* Section Heading */}
         <h2 className="section-heading">
@@ -145,7 +185,7 @@ export default function TeamSection() {
                 {/* Action Button */}
                 <div className="the-button-wrapper mt-auto pt-2">
                   <button
-                    onClick={() => setSelectedMember(member)}
+                    onClick={() => handleOpenProfile(member)}
                     className="the-button"
                   >
                     <span>View Profile</span>
@@ -157,91 +197,146 @@ export default function TeamSection() {
         </div>
       </div>
 
-      {/* Member Profile Lightbox Modal */}
-      {selectedMember && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-8"
-          onClick={() => setSelectedMember(null)}
-        >
-          <div
-            className="relative max-w-3xl w-full bg-[#121212] border border-[#ff264a]/50 p-6 md:p-10 max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
+      {/* Slide-In Executive Profile Panel (Slides from Right covering the Profile Section) */}
+      <div
+        className={`absolute inset-0 z-40 bg-[#0c0c0c] border-l border-white/10 transition-transform duration-500 ease-in-out flex flex-col overflow-y-auto ${
+          isSlideOpen ? 'translate-x-0 pointer-events-auto' : 'translate-x-full pointer-events-none'
+        }`}
+        aria-hidden={!isSlideOpen}
+      >
+        {/* Top Control Bar */}
+        <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-4 flex items-center justify-between">
+          <button
+            onClick={handleCloseProfile}
+            className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff264a] transition-colors group"
           >
-            <button
-              onClick={() => setSelectedMember(null)}
-              className="absolute top-4 right-4 text-white hover:text-[#ff264a] p-2 transition-colors"
-              aria-label="Close modal"
-            >
-              <X size={26} />
-            </button>
+            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+            <span>Back to All Leaders</span>
+          </button>
 
-            <div className="flex flex-col md:flex-row gap-8 items-center md:items-start mb-8">
-              <div className="relative w-48 aspect-[3/4] flex-shrink-0 overflow-hidden bg-black border border-white/10">
+          {/* Center Department Tag */}
+          <div className="hidden sm:flex items-center space-x-2 text-[10px] font-montserrat uppercase tracking-[0.25em] text-[#ff264a] font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] inline-block" />
+            <span>Executive Governance Profile</span>
+          </div>
+
+          {/* Right Navigation & Close */}
+          <div className="flex items-center space-x-3">
+            <div className="hidden md:flex items-center space-x-1 border-r border-white/10 pr-3">
+              <button
+                onClick={handlePrevMember}
+                className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
+                title="Previous Profile"
+                aria-label="Previous Profile"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                onClick={handleNextMember}
+                className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
+                title="Next Profile"
+                aria-label="Next Profile"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+
+            <button
+              onClick={handleCloseProfile}
+              className="flex items-center space-x-1.5 text-xs font-montserrat uppercase tracking-wider text-neutral-400 hover:text-white p-2 rounded hover:bg-white/10 transition-colors"
+              aria-label="Close profile panel"
+            >
+              <X size={20} />
+              <span className="hidden sm:inline">Close</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Profile Content Body */}
+        <div className="max-w-6xl mx-auto px-6 md:px-12 py-10 w-full flex-grow flex flex-col justify-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column: Portrait & Governance Badge */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="relative w-full max-w-sm aspect-[3/4] overflow-hidden border border-white/20 bg-neutral-900 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
                 <Image
-                  src={selectedMember.image}
-                  alt={selectedMember.name}
+                  src={activeMember.image}
+                  alt={activeMember.name}
                   fill
                   className="object-cover object-top"
+                  priority
                 />
               </div>
 
-              <div className="text-center md:text-left flex-grow">
-                <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-1">
-                  {selectedMember.badge} &bull; {selectedMember.department}
-                </span>
-                <h3 className="font-montserrat text-2xl md:text-3xl font-black uppercase text-white tracking-tight mb-1">
-                  {selectedMember.name}
-                </h3>
-                <p className="font-raleway text-sm font-semibold uppercase tracking-wider text-neutral-300 mb-4">
-                  {selectedMember.role}
-                </p>
-                <p className="font-raleway text-neutral-300 text-sm leading-relaxed mb-4">
-                  {selectedMember.bio}
-                </p>
-
-                <div className="flex items-center justify-center md:justify-start space-x-4 pt-2 text-neutral-400 text-xs font-montserrat">
-                  <div className="flex items-center space-x-1.5">
-                    <ShieldCheck size={14} className="text-[#ff264a]" />
-                    <span>Salford Governing Board</span>
-                  </div>
-                  <div className="flex items-center space-x-1.5">
-                    <Mail size={14} className="text-[#ff264a]" />
-                    <span>corporate@salford.org</span>
-                  </div>
+              {/* Secretariat Metadata Strip */}
+              <div className="w-full max-w-sm mt-4 p-3 bg-white/[0.03] border border-white/10 flex items-center justify-between text-[11px] font-montserrat text-neutral-400">
+                <div className="flex items-center space-x-1.5">
+                  <ShieldCheck size={14} className="text-[#ff264a]" />
+                  <span>Governing Board</span>
+                </div>
+                <div className="flex items-center space-x-1.5">
+                  <Mail size={14} className="text-[#ff264a]" />
+                  <span>corporate@salford.org</span>
                 </div>
               </div>
             </div>
 
-            {/* Core Credentials & Governance Highlights */}
-            <div className="border-t border-white/10 pt-6">
-              <h4 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4 text-center md:text-left">
-                Institutional Mandate &amp; Governance Credentials
-              </h4>
-              <div className="space-y-2.5">
-                {selectedMember.credentials.map((cred, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center space-x-3 p-3 bg-neutral-900/60 border border-white/5 text-xs text-neutral-200 font-raleway"
-                  >
-                    <CheckCircle2 size={16} className="text-[#ff264a] flex-shrink-0" />
-                    <span>{cred}</span>
-                  </div>
-                ))}
+            {/* Right Column: Title, Mandate, Bio, and Credentials */}
+            <div className="lg:col-span-7 flex flex-col text-left">
+              <div className="font-montserrat text-xs uppercase tracking-[0.25em] text-[#ff264a] font-bold mb-2">
+                [ {activeMember.badge} &bull; {activeMember.department} ]
               </div>
-            </div>
 
-            {/* Close Button */}
-            <div className="the-button-wrapper mt-8 text-center">
-              <button
-                onClick={() => setSelectedMember(null)}
-                className="the-button"
-              >
-                <span>Close Window</span>
-              </button>
+              <h3 className="font-montserrat text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-white tracking-tight mb-2">
+                {activeMember.name}
+              </h3>
+
+              <h4 className="font-montserrat text-sm sm:text-base font-bold uppercase tracking-widest text-neutral-300 mb-6">
+                {activeMember.role}
+              </h4>
+
+              <div className="w-20 h-[2px] bg-[#ff264a] mb-6" />
+
+              <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
+                {activeMember.bio}
+              </p>
+
+              {/* Institutional Credentials */}
+              <div className="border-t border-white/10 pt-6 mb-8">
+                <h5 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4">
+                  Institutional Mandate &amp; Governance Credentials
+                </h5>
+                <div className="space-y-3">
+                  {activeMember.credentials.map((cred, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start space-x-3 p-3.5 bg-white/[0.02] border border-white/10 text-xs sm:text-sm text-neutral-200 font-raleway"
+                    >
+                      <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
+                      <span>{cred}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Actions */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  onClick={handleCloseProfile}
+                  className="the-button"
+                >
+                  <span>← Return to All Leaders</span>
+                </button>
+                <button
+                  onClick={handleNextMember}
+                  className="px-6 py-3 border border-white/20 text-white font-montserrat text-xs uppercase tracking-widest hover:border-[#ff264a] hover:text-[#ff264a] transition-colors"
+                >
+                  Next Profile →
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }
