@@ -43,21 +43,21 @@ export default function TeamSection() {
     },
     {
       id: '02',
-      name: 'Er. Thomas Varghese',
-      role: 'Chief Infrastructure Officer',
-      badge: 'Highway Supergrids',
-      department: 'Salford Highway City Division',
-      image: '/assets/team_thomas_varghese.jpg',
-      bio: 'Directs the engineering and turnkey delivery of standardized 4-acre highway wayside plazas along Kerala’s 592 km National Highway 66 spine.',
-      philosophy: 'Corridor Decarbonization • Zero Transit Fatigue',
-      motto: 'Powering Mobility. Connecting Nation.',
+      name: 'Dr. K U Shaji Sharma',
+      role: 'Director & National Business Development Officer',
+      badge: 'Director & NBDO',
+      department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+      image: '/assets/team_shaji_sharma.jpg',
+      bio: 'Accomplished leader in corporate compliance, business motivation, and social enterprise, directing national business development, regulatory compliance, and institutional growth.',
+      philosophy: 'Compliance • Leadership • Social Enterprise',
+      motto: 'Empowering Enterprise. Sustaining Community Growth.',
       credentials: [
-        'Former NHAI Senior Highway Corridor Engineer',
-        'Turnkey Delivery – Standardized 4-acre highway plazas along NH-66 corridor',
-        '350kW Liquid-Cooled DC Fast-Charging Grid & High-Voltage Architecture',
-        'DGCA-Compliant Emergency Vertiport Ingress & Transit Logistics',
-        'NexMile RFID Autonomous Transit & Toll-Free Ingress Technology',
-        'Heavy Civil Infrastructure & Sustainable Corridor Deployment Lead',
+        'Director & National BDO – Salford Multi-State Housing and Construction Cooperative Society Ltd',
+        'General Secretary – All India Nidhi Federation (National Regulatory Advocacy & Liaison)',
+        'Board Director & Compliance Manager – Suvarnakumbh Nidhi Limited',
+        'Director – Elanad Sreekrishna Seva Foundation (Community Welfare & Social Service)',
+        'Ph.D. in Yoga – Academic doctorate, yoga research scholar & motivational mentor',
+        'Author & Scholar – Authored "The Four Vedas", "Nidhi Operational Blueprint" & "Laghu Pooja Paddhathi"',
       ],
     },
     {
@@ -197,7 +197,7 @@ export default function TeamSection() {
                   </h4>
 
                   {/* Role */}
-                  <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3 min-h-[2.25rem] flex items-center justify-center">
+                  <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3 min-h-[2.75rem] flex items-center justify-center text-center leading-snug">
                     {member.role}
                   </h5>
 
