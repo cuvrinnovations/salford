@@ -203,7 +203,7 @@ export default function WorksSection() {
         <div className="the-line my-12" />
       </div>
 
-      {/* Works Cards Grid Styled Exactly Like Blackex News Section */}
+      {/* Works Cards Grid in Editorial Magazine Style */}
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredWorks.map((work) => (
@@ -230,7 +230,7 @@ export default function WorksSection() {
                   dangerouslySetInnerHTML={{ __html: work.tag }}
                 />
 
-                {/* Card Title in Blackex Crimson */}
+                {/* Card Title in Salford Crimson */}
                 <h4 className="font-montserrat text-xl font-extrabold text-[#ff264a] uppercase tracking-tight mb-2">
                   {work.title}
                 </h4>
@@ -248,7 +248,7 @@ export default function WorksSection() {
                   {work.description}
                 </p>
 
-                {/* Signature Blackex Corner-Brackets Button */}
+                {/* Signature Architectural Corner-Brackets Button */}
                 <div className="the-button-wrapper mt-auto pt-2">
                   <button
                     onClick={() => setSelectedWork(work)}

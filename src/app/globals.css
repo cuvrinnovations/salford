@@ -90,7 +90,7 @@
 }
 
 /* ==========================================================================
-   BLACKEX SIGNATURE DESIGN SYSTEM (WITH #ff264a CRIMSON ACCENT)
+   SALFORD SIGNATURE ARCHITECTURAL DESIGN SYSTEM (WITH #ff264a CRIMSON ACCENT)
    ========================================================================== */
 
 /* 1. Header & Navigation */
@@ -373,7 +373,7 @@ h2.section-subtitle {
   }
 }
 
-/* 6. Facts Section Counter (Exact Blackex Replication) */
+/* 6. Facts Section Counter Architecture */
 .inner-divider-large {
   position: relative;
   width: 100%;
@@ -677,8 +677,8 @@ h2.section-subtitle {
 }
 
 /* 9. Minimalist Form Underlines with Theme Focus/Hover */
-.blackex-form input,
-.blackex-form textarea {
+.salford-form input,
+.salford-form textarea {
   width: 100%;
   background: transparent;
   border-top: none;
@@ -695,18 +695,18 @@ h2.section-subtitle {
   outline: none;
 }
 
-.blackex-form input:hover,
-.blackex-form textarea:hover {
+.salford-form input:hover,
+.salford-form textarea:hover {
   border-bottom-color: rgba(255, 255, 255, 0.6);
 }
 
-.blackex-form input:focus,
-.blackex-form textarea:focus {
+.salford-form input:focus,
+.salford-form textarea:focus {
   border-bottom-color: var(--accent-color);
 }
 
-.blackex-form input::placeholder,
-.blackex-form textarea::placeholder {
+.salford-form input::placeholder,
+.salford-form textarea::placeholder {
   color: #666666;
   text-transform: uppercase;
   font-size: 11px;

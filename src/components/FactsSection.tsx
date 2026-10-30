@@ -26,7 +26,7 @@ export default function FactsSection() {
 
   return (
     <>
-      {/* Upper Large Divider matching Blackex */}
+      {/* Upper Large Section Divider */}
       <div className="inner-divider-large" />
 
       {/* Facts Parallax Section */}
@@ -73,7 +73,7 @@ export default function FactsSection() {
         </div>
       </section>
 
-      {/* Lower Large Divider matching Blackex */}
+      {/* Lower Large Section Divider */}
       <div className="inner-divider-large" />
     </>
   );

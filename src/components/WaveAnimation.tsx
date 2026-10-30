@@ -28,7 +28,7 @@ export default function WaveAnimation() {
       return Math.floor(Math.random() * (max - min + 1) + min);
     };
 
-    // Quadratic easing in/out from Blackex wave.js
+    // Quadratic easing in/out function for sine wave mesh
     const ease = (t: number, b: number, c: number, d: number) => {
       let time = t / (d / 2);
       if (time < 1) return (c / 2) * time * time + b;

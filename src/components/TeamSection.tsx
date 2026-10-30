@@ -157,7 +157,7 @@ export default function TeamSection() {
 
       {/* Profiles Interactive Container (Grid Cards + Slide-In Executive Profile Drawer) */}
       <div id="team-profiles-container" className="relative overflow-hidden w-full min-h-[720px]">
-        {/* Team Cards Grid (Matching Exact Previous Card Size and Blackex Editorial Style) */}
+        {/* Team Cards Grid (Editorial Architecture Style) */}
         <div className={`max-w-7xl mx-auto px-6 md:px-12 flex justify-center transition-opacity duration-300 ${
           isSlideOpen ? 'opacity-0 lg:opacity-100' : 'opacity-100'
         }`}>

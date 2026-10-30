@@ -51,7 +51,7 @@ export default function HeroSection() {
         />
       ))}
 
-      {/* Exact Blackex Overlay Linear Gradient */}
+      {/* Editorial Vignette Overlay Linear Gradient */}
       <div className="overlay-top-bottom-dark-85 absolute inset-0 z-0 pointer-events-none" />
 
       {/* Center Introduction Content */}

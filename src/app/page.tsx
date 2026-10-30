@@ -13,10 +13,10 @@ import FooterSection from '@/components/FooterSection';
 export default function Home() {
   return (
     <main className="min-h-screen bg-black text-white flex flex-col relative selection:bg-[#ff264a] selection:text-white">
-      {/* 1. Blackex Fixed Top Navigation */}
+      {/* 1. Salford Fixed Top Navigation */}
       <Navbar />
 
-      {/* 2. Blackex Fullscreen Hero with Exact Signature Wave Canvas */}
+      {/* 2. Salford Fullscreen Hero with Canvas Wave Grid */}
       <HeroSection />
 
       {/* 3. Section 01: About (Manifesto & Dual Flagship Projects) */}

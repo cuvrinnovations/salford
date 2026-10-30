@@ -61,7 +61,7 @@ export default function ContactSection() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="blackex-form space-y-8">
+            <form onSubmit={handleSubmit} className="salford-form space-y-8">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                   <input
