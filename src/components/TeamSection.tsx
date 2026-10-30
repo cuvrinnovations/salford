@@ -79,6 +79,7 @@ export default function TeamSection() {
         'Public Administration & Policy – Transparent governance and cooperative project delivery',
       ],
     },
+    /*
     {
       id: '04',
       name: 'Dr. Priyamvada Kurup',
@@ -98,6 +99,7 @@ export default function TeamSection() {
         'Constitutional Cooperative Governance – Direct citizen dividend under MSCS Act',
       ],
     },
+    */
   ];
 
   // Set default member for slide panel so transitions are seamless
@@ -162,7 +164,9 @@ export default function TeamSection() {
           <div className={`w-full ${
             team.length === 1 
               ? 'max-w-[280px] sm:max-w-xs' 
-              : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'
+              : team.length === 3
+                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl'
+                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'
           }`}>
             {team.map((member) => (
               <div
