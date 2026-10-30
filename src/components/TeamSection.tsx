@@ -118,8 +118,9 @@ export default function TeamSection() {
   }, [isSlideOpen]);
 
   return (
-    <section id="team" className="relative bg-black text-white pt-28 pb-24 border-t border-white/10 overflow-hidden min-h-[750px]">
-      <div className="max-w-6xl mx-auto px-6 md:px-12 mb-16 text-center">
+    <section id="team" className="relative bg-black text-white pt-24 pb-24 border-t border-white/10 overflow-hidden">
+      {/* Section Heading - Permanently Visible */}
+      <div className="max-w-6xl mx-auto px-6 md:px-12 mb-12 text-center">
         {/* Section Heading */}
         <h2 className="section-heading">
           <span>06.</span> Know Our Team
@@ -134,123 +135,127 @@ export default function TeamSection() {
         <div className="the-line my-12" />
       </div>
 
-      {/* Team Cards Grid (Matching Exact Previous Card Size and Blackex Editorial Style) */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-center">
-        <div className={`w-full ${
-          team.length === 1 
-            ? 'max-w-[280px] sm:max-w-xs' 
-            : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'
+      {/* Profiles Interactive Container (Grid Cards + Slide-In Executive Profile Drawer) */}
+      <div id="team-profiles-container" className="relative overflow-hidden w-full min-h-[720px]">
+        {/* Team Cards Grid (Matching Exact Previous Card Size and Blackex Editorial Style) */}
+        <div className={`max-w-7xl mx-auto px-6 md:px-12 flex justify-center transition-opacity duration-300 ${
+          isSlideOpen ? 'opacity-0 lg:opacity-100' : 'opacity-100'
         }`}>
-          {team.map((member) => (
-            <div
-              key={member.id}
-              className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
-            >
-              {/* Portrait Image Container - Symmetrical 3:4 Aspect Ratio */}
-              <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-900">
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
-              </div>
-
-              {/* Content Block */}
-              <div className="p-6 flex flex-col flex-grow text-center bg-[#121212]">
-                {/* Department / Badge */}
-                <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-2">
-                  {member.badge}
+          <div className={`w-full ${
+            team.length === 1 
+              ? 'max-w-[280px] sm:max-w-xs' 
+              : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'
+          }`}>
+            {team.map((member) => (
+              <div
+                key={member.id}
+                className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
+              >
+                {/* Portrait Image Container - Symmetrical 3:4 Aspect Ratio */}
+                <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-900">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
                 </div>
 
-                {/* Member Name */}
-                <h4 className="font-montserrat text-lg font-black text-white uppercase tracking-tight mb-1">
-                  {member.name}
-                </h4>
+                {/* Content Block */}
+                <div className="p-6 flex flex-col flex-grow text-center bg-[#121212]">
+                  {/* Department / Badge */}
+                  <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-2">
+                    {member.badge}
+                  </div>
 
-                {/* Role */}
-                <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3 min-h-[2.25rem] flex items-center justify-center">
-                  {member.role}
-                </h5>
+                  {/* Member Name */}
+                  <h4 className="font-montserrat text-lg font-black text-white uppercase tracking-tight mb-1">
+                    {member.name}
+                  </h4>
 
-                {/* Hairline Divider */}
-                <div className="w-12 h-[1px] bg-white/20 mx-auto mb-4" />
+                  {/* Role */}
+                  <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3 min-h-[2.25rem] flex items-center justify-center">
+                    {member.role}
+                  </h5>
 
-                {/* Bio Snippet */}
-                <p className="font-raleway text-neutral-400 text-xs leading-relaxed mb-6 flex-grow">
-                  {member.bio}
-                </p>
+                  {/* Hairline Divider */}
+                  <div className="w-12 h-[1px] bg-white/20 mx-auto mb-4" />
 
-                {/* Action Button */}
-                <div className="the-button-wrapper mt-auto pt-2">
-                  <button
-                    onClick={() => handleOpenProfile(member)}
-                    className="the-button"
-                  >
-                    <span>View Profile</span>
-                  </button>
+                  {/* Bio Snippet */}
+                  <p className="font-raleway text-neutral-400 text-xs leading-relaxed mb-6 flex-grow">
+                    {member.bio}
+                  </p>
+
+                  {/* Action Button */}
+                  <div className="the-button-wrapper mt-auto pt-2">
+                    <button
+                      onClick={() => handleOpenProfile(member)}
+                      className="the-button"
+                    >
+                      <span>View Profile</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Slide-In Executive Profile Panel (Slides from Right covering the Profile Section) */}
-      <div
-        className={`absolute inset-0 z-40 bg-[#0c0c0c] border-l border-white/10 transition-transform duration-500 ease-in-out flex flex-col overflow-y-auto ${
-          isSlideOpen ? 'translate-x-0 pointer-events-auto' : 'translate-x-full pointer-events-none'
-        }`}
-        aria-hidden={!isSlideOpen}
-      >
-        {/* Top Control Bar */}
-        <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-4 flex items-center justify-between">
-          <button
-            onClick={handleCloseProfile}
-            className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff264a] transition-colors group"
-          >
-            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            <span>Back to All Leaders</span>
-          </button>
-
-          {/* Center Department Tag */}
-          <div className="hidden sm:flex items-center space-x-2 text-[10px] font-montserrat uppercase tracking-[0.25em] text-[#ff264a] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] inline-block" />
-            <span>Executive Governance Profile</span>
+            ))}
           </div>
+        </div>
 
-          {/* Right Navigation & Close */}
-          <div className="flex items-center space-x-3">
-            <div className="hidden md:flex items-center space-x-1 border-r border-white/10 pr-3">
-              <button
-                onClick={handlePrevMember}
-                className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
-                title="Previous Profile"
-                aria-label="Previous Profile"
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                onClick={handleNextMember}
-                className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
-                title="Next Profile"
-                aria-label="Next Profile"
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-
+        {/* Slide-In Executive Profile Panel (Slides from Right covering ONLY the Profile Cards Area) */}
+        <div
+          className={`absolute inset-0 z-30 bg-[#0c0c0c] border-y border-white/10 transition-transform duration-500 ease-in-out flex flex-col overflow-y-auto ${
+            isSlideOpen ? 'translate-x-0 pointer-events-auto' : 'translate-x-full pointer-events-none'
+          }`}
+          aria-hidden={!isSlideOpen}
+        >
+          {/* Top Control Bar */}
+          <div className="sticky top-0 z-20 bg-black/95 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-3.5 flex items-center justify-between">
             <button
               onClick={handleCloseProfile}
-              className="flex items-center space-x-1.5 text-xs font-montserrat uppercase tracking-wider text-neutral-400 hover:text-white p-2 rounded hover:bg-white/10 transition-colors"
-              aria-label="Close profile panel"
+              className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff264a] transition-colors group"
             >
-              <X size={20} />
-              <span className="hidden sm:inline">Close</span>
+              <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+              <span>Back to All Leaders</span>
             </button>
+
+            {/* Center Department Tag */}
+            <div className="hidden sm:flex items-center space-x-2 text-[10px] font-montserrat uppercase tracking-[0.25em] text-[#ff264a] font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] inline-block" />
+              <span>Executive Governance Profile</span>
+            </div>
+
+            {/* Right Navigation & Close */}
+            <div className="flex items-center space-x-3">
+              <div className="hidden md:flex items-center space-x-1 border-r border-white/10 pr-3">
+                <button
+                  onClick={handlePrevMember}
+                  className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
+                  title="Previous Profile"
+                  aria-label="Previous Profile"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  onClick={handleNextMember}
+                  className="p-1.5 text-neutral-400 hover:text-white hover:bg-white/10 transition-colors rounded"
+                  title="Next Profile"
+                  aria-label="Next Profile"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+
+              <button
+                onClick={handleCloseProfile}
+                className="flex items-center space-x-1.5 text-xs font-montserrat uppercase tracking-wider text-neutral-400 hover:text-white p-2 rounded hover:bg-white/10 transition-colors"
+                aria-label="Close profile panel"
+              >
+                <X size={20} />
+                <span className="hidden sm:inline">Close</span>
+              </button>
+            </div>
           </div>
-        </div>
 
         {/* Profile Content Body */}
         <div className="max-w-6xl mx-auto px-6 md:px-12 py-10 w-full flex-grow flex flex-col justify-center">
@@ -337,6 +342,7 @@ export default function TeamSection() {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </div>
+  </section>
+);
 }
