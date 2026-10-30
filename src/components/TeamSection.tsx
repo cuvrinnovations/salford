@@ -53,7 +53,7 @@ export default function TeamSection() {
       role: 'Chief Architect & Head of Design',
       badge: 'Modular Architecture',
       department: 'Salford Smart Modular Homes Division',
-      image: '/assets/team_architect_bw.jpg',
+      image: '/assets/team_siddharth_nair.jpg',
       bio: 'Pioneers Salford’s robotic off-site prefabrication of precision galvanized steel capsule pods. Guarantees 30 to 60-day rapid delivery, zero on-site construction waste, and bioclimatic insulation tailored for tropical coastal climates.',
       credentials: [
         'Master of Architecture (AA London) • Prefabricated Systems',
