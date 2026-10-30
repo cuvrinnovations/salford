@@ -106,10 +106,6 @@ export default function TeamSection() {
   const handleOpenProfile = (member: TeamMember) => {
     setSelectedMember(member);
     setIsSlideOpen(true);
-    const teamEl = document.getElementById('team');
-    if (teamEl) {
-      teamEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
   };
 
   const handleCloseProfile = () => {
