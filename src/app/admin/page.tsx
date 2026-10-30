@@ -24,9 +24,23 @@ import {
   Shield,
   Layers,
   Database,
-  Cloud
+  Cloud,
+  FileText,
+  Target,
+  Sparkles,
+  HeartHandshake
 } from 'lucide-react';
-import type { CMSTeamMember, CMSProject, CMSFact, CMSContactInquiry, CMSSiteSettings } from '@/lib/cms-store';
+import type {
+  CMSTeamMember,
+  CMSProject,
+  CMSFact,
+  CMSContactInquiry,
+  CMSSiteSettings,
+  CMSAboutData,
+  CMSMissionVisionData,
+  CMSDivision,
+  CMSImpact,
+} from '@/lib/cms-store';
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -37,38 +51,79 @@ export default function AdminDashboardPage() {
     hasDatabaseUrl: false,
     isS3Configured: false,
   });
-  const [activeTab, setActiveTab] = useState<'overview' | 'team' | 'projects' | 'facts' | 'inquiries' | 'settings'>('overview');
+
+  type TabType =
+    | 'overview'
+    | 'about'
+    | 'missionVision'
+    | 'divisions'
+    | 'projects'
+    | 'impact'
+    | 'team'
+    | 'facts'
+    | 'inquiries'
+    | 'settings';
+
+  const [activeTab, setActiveTab] = useState<TabType>('overview');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   // Content Data
-  const [team, setTeam] = useState<CMSTeamMember[]>([]);
-  const [projects, setProjects] = useState<CMSProject[]>([]);
-  const [facts, setFacts] = useState<CMSFact[]>([]);
-  const [inquiries, setInquiries] = useState<CMSContactInquiry[]>([]);
-  const [settings, setSettings] = useState<CMSSiteSettings>({
-    regNumber: 'MSCS/CR/1691/2026',
-    corporateHQ: 'Kannur, Kerala',
-    address: 'Salford Multi-State Housing and Construction Cooperative Society Limited, Kannur, Kerala',
-    email: 'secretariat@salfordcooperative.com',
-    phone: '+91 497 270 0000',
-    statusNotice: '',
+  const [about, setAbout] = useState<CMSAboutData>({
+    headingNumber: '01.',
+    subtitle: 'National Cooperative Enterprise • Reg: MSCS/CR/1691/2026',
+    quote: '',
+    quoteAuthor: '',
+    project1Title: '',
+    project1Desc: '',
+    project1LinkText: 'Explore Highway Plazas →',
+    project1LinkHref: '#services',
+    project2Title: '',
+    project2Desc: '',
+    project2LinkText: 'Explore Modular Architecture →',
+    project2LinkHref: '#services',
   });
 
-  // Modals & Forms
+  const [missionVision, setMissionVision] = useState<CMSMissionVisionData>({
+    headingNumber: '02.',
+    subtitle: 'Sovereign Purpose • Horizon 2035',
+    intro: '',
+    missionBadge: 'Statutory Mandate • MSCS ACT 2002',
+    missionTitle: 'Our Mission',
+    missionStatement: '',
+    missionPillars: [],
+    visionBadge: 'Horizon 2035 • National Scale',
+    visionTitle: 'Our Vision',
+    visionStatement: '',
+    visionMilestones: [],
+  });
+
+  const [divisions, setDivisions] = useState<CMSDivision[]>([]);
+  const [projects, setProjects] = useState<CMSProject[]>([]);
+  const [impacts, setImpacts] = useState<CMSImpact[]>([]);
+  const [team, setTeam] = useState<CMSTeamMember[]>([]);
+  const [facts, setFacts] = useState<CMSFact[]>([]);
+  const [inquiries, setInquiries] = useState<CMSContactInquiry[]>([]);
+
+  // Modals & Active Edit States
   const [editingMember, setEditingMember] = useState<CMSTeamMember | null>(null);
   const [isMemberModalOpen, setIsMemberModalOpen] = useState(false);
 
   const [editingProject, setEditingProject] = useState<CMSProject | null>(null);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
 
+  const [editingDivision, setEditingDivision] = useState<CMSDivision | null>(null);
+  const [isDivisionModalOpen, setIsDivisionModalOpen] = useState(false);
+
+  const [editingImpact, setEditingImpact] = useState<CMSImpact | null>(null);
+  const [isImpactModalOpen, setIsImpactModalOpen] = useState(false);
+
   const [selectedInquiry, setSelectedInquiry] = useState<CMSContactInquiry | null>(null);
 
   // File Upload State
   const [uploadingImage, setUploadingImage] = useState(false);
 
-  // Helper notification
   const showNotification = (type: 'success' | 'error', text: string) => {
     setStatusMessage({ type, text });
     setTimeout(() => setStatusMessage(null), 4000);
@@ -87,20 +142,21 @@ export default function AdminDashboardPage() {
         setCurrentUser(meData.user);
         setInfraStatus(meData.infrastructure);
 
-        // Fetch Team
+        // Fetch all sections in parallel via the unified /api/content endpoint
+        const contentRes = await fetch('/api/content');
+        const contentData = await contentRes.json();
+
+        if (contentData.about) setAbout(contentData.about);
+        if (contentData.missionVision) setMissionVision(contentData.missionVision);
+        if (contentData.divisions) setDivisions(contentData.divisions);
+        if (contentData.projects) setProjects(contentData.projects);
+        if (contentData.impacts) setImpacts(contentData.impacts);
+        if (contentData.facts) setFacts(contentData.facts);
+
+        // Fetch team (including hidden profiles)
         const teamRes = await fetch('/api/admin/team');
         const teamData = await teamRes.json();
         if (teamData.members) setTeam(teamData.members);
-
-        // Fetch Projects
-        const projRes = await fetch('/api/admin/projects');
-        const projData = await projRes.json();
-        if (projData.projects) setProjects(projData.projects);
-
-        // Fetch Facts
-        const factsRes = await fetch('/api/admin/facts');
-        const factsData = await factsRes.json();
-        if (factsData.facts) setFacts(factsData.facts);
 
         // Fetch Inquiries
         const inqRes = await fetch('/api/admin/inquiries');
@@ -146,6 +202,124 @@ export default function AdminDashboardPage() {
     }
   };
 
+  // ------------------ SAVE ABOUT SECTION ------------------
+  const handleSaveAbout = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch('/api/admin/about', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(about),
+      });
+      if (!res.ok) throw new Error('Failed to save');
+      showNotification('success', 'About section updated successfully.');
+    } catch {
+      showNotification('error', 'Failed to update about section');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // ------------------ SAVE MISSION & VISION ------------------
+  const handleSaveMissionVision = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const res = await fetch('/api/admin/mission-vision', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(missionVision),
+      });
+      if (!res.ok) throw new Error('Failed to save');
+      showNotification('success', 'Mission & Vision section updated successfully.');
+    } catch {
+      showNotification('error', 'Failed to update mission & vision');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // ------------------ DIVISION ACTIONS ------------------
+  const handleSaveDivision = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingDivision) return;
+    setSaving(true);
+    try {
+      const res = await fetch('/api/admin/divisions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingDivision),
+      });
+      if (!res.ok) throw new Error('Failed to save');
+      const idx = divisions.findIndex((d) => d.id === editingDivision.id);
+      if (idx >= 0) {
+        setDivisions(divisions.map((d) => (d.id === editingDivision.id ? editingDivision : d)));
+      } else {
+        setDivisions([...divisions, editingDivision]);
+      }
+      setIsDivisionModalOpen(false);
+      setEditingDivision(null);
+      showNotification('success', `Division "${editingDivision.title}" saved.`);
+    } catch {
+      showNotification('error', 'Failed to save division');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDeleteDivision = async (id: string, title: string) => {
+    if (!confirm(`Delete division: ${title}?`)) return;
+    try {
+      const res = await fetch(`/api/admin/divisions?id=${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Delete failed');
+      setDivisions(divisions.filter((d) => d.id !== id));
+      showNotification('success', `Division "${title}" removed.`);
+    } catch {
+      showNotification('error', 'Failed to delete division');
+    }
+  };
+
+  // ------------------ IMPACT ACTIONS ------------------
+  const handleSaveImpact = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingImpact) return;
+    setSaving(true);
+    try {
+      const res = await fetch('/api/admin/impact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(editingImpact),
+      });
+      if (!res.ok) throw new Error('Failed to save');
+      const idx = impacts.findIndex((i) => i.id === editingImpact.id);
+      if (idx >= 0) {
+        setImpacts(impacts.map((i) => (i.id === editingImpact.id ? editingImpact : i)));
+      } else {
+        setImpacts([...impacts, editingImpact]);
+      }
+      setIsImpactModalOpen(false);
+      setEditingImpact(null);
+      showNotification('success', `Impact pillar "${editingImpact.title}" saved.`);
+    } catch {
+      showNotification('error', 'Failed to save impact pillar');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDeleteImpact = async (id: string, title: string) => {
+    if (!confirm(`Delete impact pillar: ${title}?`)) return;
+    try {
+      const res = await fetch(`/api/admin/impact?id=${id}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Delete failed');
+      setImpacts(impacts.filter((i) => i.id !== id));
+      showNotification('success', `Impact pillar "${title}" removed.`);
+    } catch {
+      showNotification('error', 'Failed to delete impact pillar');
+    }
+  };
+
   // ------------------ TEAM ACTIONS ------------------
   const handleSaveMember = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -174,7 +348,7 @@ export default function AdminDashboardPage() {
       setIsMemberModalOpen(false);
       setEditingMember(null);
       showNotification('success', `${editingMember.name} saved successfully.`);
-    } catch (err) {
+    } catch {
       showNotification('error', 'Error saving team member');
     } finally {
       setSaving(false);
@@ -237,7 +411,7 @@ export default function AdminDashboardPage() {
       setIsProjectModalOpen(false);
       setEditingProject(null);
       showNotification('success', `Project "${editingProject.title}" saved.`);
-    } catch (err) {
+    } catch {
       showNotification('error', 'Error saving project');
     } finally {
       setSaving(false);
@@ -349,12 +523,18 @@ export default function AdminDashboardPage() {
     <div className="min-h-screen bg-black text-white flex flex-col md:flex-row selection:bg-[#ff264a] selection:text-white">
       {/* Toast Notification */}
       {statusMessage && (
-        <div className={`fixed top-5 right-5 z-50 p-4 border flex items-center gap-3 shadow-2xl backdrop-blur-md transition-all ${
-          statusMessage.type === 'success'
-            ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-200'
-            : 'bg-red-950/90 border-red-500/60 text-red-200'
-        }`}>
-          {statusMessage.type === 'success' ? <CheckCircle2 size={18} className="text-emerald-400" /> : <AlertCircle size={18} className="text-[#ff264a]" />}
+        <div
+          className={`fixed top-5 right-5 z-50 p-4 border flex items-center gap-3 shadow-2xl backdrop-blur-md transition-all ${
+            statusMessage.type === 'success'
+              ? 'bg-emerald-950/90 border-emerald-500/60 text-emerald-200'
+              : 'bg-red-950/90 border-red-500/60 text-red-200'
+          }`}
+        >
+          {statusMessage.type === 'success' ? (
+            <CheckCircle2 size={18} className="text-emerald-400" />
+          ) : (
+            <AlertCircle size={18} className="text-[#ff264a]" />
+          )}
           <span className="text-xs font-raleway font-semibold">{statusMessage.text}</span>
         </div>
       )}
@@ -385,75 +565,141 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Navigation Items */}
-        <nav className="p-4 space-y-1 flex-1">
+        <nav className="p-4 space-y-1 flex-1 overflow-y-auto">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+            className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'overview'
                 ? 'bg-[#ff264a] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            <BarChart3 size={16} />
+            <BarChart3 size={15} />
             <span>Overview</span>
           </button>
 
+          <div className="pt-2 pb-1 px-3 text-[10px] font-mono uppercase text-neutral-600 font-bold tracking-widest">
+            Homepage Sections
+          </div>
+
           <button
-            onClick={() => setActiveTab('team')}
-            className={`w-full flex items-center justify-between px-3 py-2.5 text-xs font-montserrat uppercase tracking-wider transition-colors ${
-              activeTab === 'team'
+            onClick={() => setActiveTab('about')}
+            className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+              activeTab === 'about'
+                ? 'bg-[#ff264a] text-white font-bold'
+                : 'text-neutral-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <FileText size={15} />
+            <span>01. About &amp; Manifesto</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('missionVision')}
+            className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+              activeTab === 'missionVision'
+                ? 'bg-[#ff264a] text-white font-bold'
+                : 'text-neutral-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <Target size={15} />
+            <span>02. Mission &amp; Vision</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('divisions')}
+            className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+              activeTab === 'divisions'
                 ? 'bg-[#ff264a] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
             <div className="flex items-center gap-3">
-              <Users size={16} />
-              <span>Leadership Team</span>
+              <Layers size={15} />
+              <span>03. Divisions</span>
             </div>
-            <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded text-white font-mono">
-              {team.length}
+            <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white font-mono">
+              {divisions.length}
             </span>
           </button>
 
           <button
             onClick={() => setActiveTab('projects')}
-            className={`w-full flex items-center justify-between px-3 py-2.5 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+            className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'projects'
                 ? 'bg-[#ff264a] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
             <div className="flex items-center gap-3">
-              <Briefcase size={16} />
-              <span>Projects & Works</span>
+              <Briefcase size={15} />
+              <span>04. Projects &amp; Works</span>
             </div>
-            <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded text-white font-mono">
+            <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white font-mono">
               {projects.length}
             </span>
           </button>
 
           <button
+            onClick={() => setActiveTab('impact')}
+            className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+              activeTab === 'impact'
+                ? 'bg-[#ff264a] text-white font-bold'
+                : 'text-neutral-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <HeartHandshake size={15} />
+              <span>05. Social Impact</span>
+            </div>
+            <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white font-mono">
+              {impacts.length}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('team')}
+            className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+              activeTab === 'team'
+                ? 'bg-[#ff264a] text-white font-bold'
+                : 'text-neutral-400 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <Users size={15} />
+              <span>06. Leadership Team</span>
+            </div>
+            <span className="text-[10px] bg-white/10 px-1.5 py-0.5 rounded text-white font-mono">
+              {team.length}
+            </span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('facts')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+            className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'facts'
                 ? 'bg-[#ff264a] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            <Layers size={16} />
-            <span>Facts & Counters</span>
+            <Sparkles size={15} />
+            <span>07. Facts &amp; Counters</span>
           </button>
+
+          <div className="pt-2 pb-1 px-3 text-[10px] font-mono uppercase text-neutral-600 font-bold tracking-widest">
+            Administration
+          </div>
 
           <button
             onClick={() => setActiveTab('inquiries')}
-            className={`w-full flex items-center justify-between px-3 py-2.5 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+            className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'inquiries'
                 ? 'bg-[#ff264a] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
             <div className="flex items-center gap-3">
-              <Mail size={16} />
+              <Mail size={15} />
               <span>Contact Leads</span>
             </div>
             {unreadInquiriesCount > 0 && (
@@ -465,14 +711,14 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={() => setActiveTab('settings')}
-            className={`w-full flex items-center gap-3 px-3 py-2.5 text-xs font-montserrat uppercase tracking-wider transition-colors ${
+            className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'settings'
                 ? 'bg-[#ff264a] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            <Settings size={16} />
-            <span>Infrastructure & AWS</span>
+            <Settings size={15} />
+            <span>AWS Infrastructure</span>
           </button>
         </nav>
 
@@ -505,9 +751,13 @@ export default function AdminDashboardPage() {
           <div>
             <h1 className="font-montserrat text-2xl font-black uppercase tracking-tight text-white">
               {activeTab === 'overview' && 'Cooperative Command Overview'}
-              {activeTab === 'team' && 'Executive Leadership Profiles'}
-              {activeTab === 'projects' && 'Architectural & Corridor Works'}
-              {activeTab === 'facts' && 'Core Metrics & Fact Counters'}
+              {activeTab === 'about' && '01. About & Manifesto'}
+              {activeTab === 'missionVision' && '02. Mission & Vision Statement'}
+              {activeTab === 'divisions' && '03. Operational Divisions'}
+              {activeTab === 'projects' && '04. Architectural & Corridor Works'}
+              {activeTab === 'impact' && '05. Social Impact & Workforce'}
+              {activeTab === 'team' && '06. Executive Leadership Profiles'}
+              {activeTab === 'facts' && '07. Core Metrics & Fact Counters'}
               {activeTab === 'inquiries' && 'Public Transmissions & Leads'}
               {activeTab === 'settings' && 'AWS Infrastructure & Variables'}
             </h1>
@@ -517,6 +767,72 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex items-center gap-3">
+            {activeTab === 'divisions' && (
+              <button
+                onClick={() => {
+                  setEditingDivision({
+                    id: `div-${Date.now()}`,
+                    title: '',
+                    subtitle: 'Division Initiative',
+                    description: '',
+                    image: '/assets/ev_charging_hub.jpg',
+                    linkText: 'Explore Infrastructure',
+                    linkHref: '#works',
+                    order: divisions.length + 1,
+                  });
+                  setIsDivisionModalOpen(true);
+                }}
+                className="px-4 py-2 bg-[#ff264a] hover:bg-[#d61b3c] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <Plus size={14} />
+                <span>Add Division</span>
+              </button>
+            )}
+
+            {activeTab === 'projects' && (
+              <button
+                onClick={() => {
+                  setEditingProject({
+                    id: `proj-${Date.now()}`,
+                    title: '',
+                    subtitle: '',
+                    tag: 'Highway City • Phase 01',
+                    category: 'highway',
+                    description: '',
+                    specs: ['Specification Point 01', 'Specification Point 02'],
+                    image: '/assets/salford_smart_modular_home.jpg',
+                    order: projects.length + 1,
+                    isFeatured: true,
+                  });
+                  setIsProjectModalOpen(true);
+                }}
+                className="px-4 py-2 bg-[#ff264a] hover:bg-[#d61b3c] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <Plus size={14} />
+                <span>Add Project Spec</span>
+              </button>
+            )}
+
+            {activeTab === 'impact' && (
+              <button
+                onClick={() => {
+                  setEditingImpact({
+                    id: `imp-${Date.now()}`,
+                    badge: 'Social Impact',
+                    title: '',
+                    description: '',
+                    image: '/assets/campus_clean.jpg',
+                    order: impacts.length + 1,
+                  });
+                  setIsImpactModalOpen(true);
+                }}
+                className="px-4 py-2 bg-[#ff264a] hover:bg-[#d61b3c] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+              >
+                <Plus size={14} />
+                <span>Add Impact Pillar</span>
+              </button>
+            )}
+
             {activeTab === 'team' && (
               <button
                 onClick={() => {
@@ -545,30 +861,6 @@ export default function AdminDashboardPage() {
               </button>
             )}
 
-            {activeTab === 'projects' && (
-              <button
-                onClick={() => {
-                  setEditingProject({
-                    id: `proj-${Date.now()}`,
-                    title: '',
-                    subtitle: '',
-                    tag: 'Highway City • Phase 01',
-                    category: 'highway',
-                    description: '',
-                    specs: ['Specification Point 01', 'Specification Point 02'],
-                    image: '/assets/salford_smart_modular_home.jpg',
-                    order: projects.length + 1,
-                    isFeatured: true,
-                  });
-                  setIsProjectModalOpen(true);
-                }}
-                className="px-4 py-2 bg-[#ff264a] hover:bg-[#d61b3c] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
-              >
-                <Plus size={14} />
-                <span>Add Project Spec</span>
-              </button>
-            )}
-
             {activeTab === 'inquiries' && inquiries.length > 0 && (
               <button
                 onClick={handleExportInquiriesCSV}
@@ -581,20 +873,19 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        {/* ================= TAB 1: OVERVIEW ================= */}
+        {/* ================= TAB: OVERVIEW ================= */}
         {activeTab === 'overview' && (
           <div className="space-y-8">
-            {/* KPI Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="p-6 bg-[#121212] border border-white/10 relative">
                 <div className="text-neutral-500 text-[10px] font-montserrat uppercase tracking-widest font-bold">
                   Active Leadership
                 </div>
                 <div className="text-3xl font-montserrat font-black text-white mt-2">
-                  {activeMembersCount} <span className="text-xs text-neutral-500 font-normal">/ {team.length} total</span>
+                  {activeMembersCount} <span className="text-xs text-neutral-500 font-normal">/ {team.length}</span>
                 </div>
                 <div className="text-[11px] font-raleway text-neutral-400 mt-2">
-                  Chairman, NBDO & CEO listed
+                  Chairman, NBDO &amp; CEO listed
                 </div>
                 <div className="absolute top-4 right-4 text-[#ff264a]/80">
                   <Users size={20} />
@@ -609,10 +900,25 @@ export default function AdminDashboardPage() {
                   {projects.length}
                 </div>
                 <div className="text-[11px] font-raleway text-neutral-400 mt-2">
-                  Highway Plazas & Modular Pods
+                  Highway Plazas &amp; Modular Pods
                 </div>
                 <div className="absolute top-4 right-4 text-[#ff264a]/80">
                   <Briefcase size={20} />
+                </div>
+              </div>
+
+              <div className="p-6 bg-[#121212] border border-white/10 relative">
+                <div className="text-neutral-500 text-[10px] font-montserrat uppercase tracking-widest font-bold">
+                  Divisions &amp; Impact
+                </div>
+                <div className="text-3xl font-montserrat font-black text-white mt-2">
+                  {divisions.length + impacts.length}
+                </div>
+                <div className="text-[11px] font-raleway text-neutral-400 mt-2">
+                  {divisions.length} Divisions • {impacts.length} Impact Pillars
+                </div>
+                <div className="absolute top-4 right-4 text-[#ff264a]/80">
+                  <Layers size={20} />
                 </div>
               </div>
 
@@ -627,137 +933,637 @@ export default function AdminDashboardPage() {
                   )}
                 </div>
                 <div className="text-[11px] font-raleway text-neutral-400 mt-2">
-                  Received via website form
+                  Transmissions received
                 </div>
                 <div className="absolute top-4 right-4 text-[#ff264a]/80">
                   <Mail size={20} />
                 </div>
               </div>
-
-              <div className="p-6 bg-[#121212] border border-white/10 relative">
-                <div className="text-neutral-500 text-[10px] font-montserrat uppercase tracking-widest font-bold">
-                  Database & Cloud
-                </div>
-                <div className="text-sm font-montserrat font-black text-white mt-3 flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${infraStatus.hasDatabaseUrl ? 'bg-emerald-400' : 'bg-amber-400'}`} />
-                  {infraStatus.hasDatabaseUrl ? 'AWS PostgreSQL' : 'Local Fallback'}
-                </div>
-                <div className="text-[11px] font-raleway text-neutral-400 mt-2">
-                  Media: {infraStatus.isS3Configured ? 'AWS S3 Active' : 'Local /public'}
-                </div>
-                <div className="absolute top-4 right-4 text-[#ff264a]/80">
-                  <Cloud size={20} />
-                </div>
-              </div>
             </div>
 
-            {/* Quick Actions & Recent Activity */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Quick Jump */}
-              <div className="p-6 bg-[#121212] border border-white/10">
-                <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white mb-4">
-                  Quick Content Management
-                </h3>
-                <div className="space-y-3">
-                  <button
-                    onClick={() => setActiveTab('team')}
-                    className="w-full p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left flex items-center justify-between transition-colors cursor-pointer"
-                  >
-                    <div>
-                      <div className="font-montserrat text-xs uppercase font-bold text-white">
-                        Edit Leadership & Bios
-                      </div>
-                      <div className="font-raleway text-[11px] text-neutral-400 mt-0.5">
-                        Manage Chairman Sushanthlal Krishnan, Dr. K U Shaji Sharma, CEO Ajayakumar
-                      </div>
-                    </div>
-                    <span className="text-[#ff264a] text-sm">&rarr;</span>
-                  </button>
-
-                  <button
-                    onClick={() => setActiveTab('projects')}
-                    className="w-full p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left flex items-center justify-between transition-colors cursor-pointer"
-                  >
-                    <div>
-                      <div className="font-montserrat text-xs uppercase font-bold text-white">
-                        Manage Projects & Specifications
-                      </div>
-                      <div className="font-raleway text-[11px] text-neutral-400 mt-0.5">
-                        Update 4-Acre Highway City Plazas, 350kW EV Supergrids, Modular Living
-                      </div>
-                    </div>
-                    <span className="text-[#ff264a] text-sm">&rarr;</span>
-                  </button>
-
-                  <button
-                    onClick={() => setActiveTab('facts')}
-                    className="w-full p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left flex items-center justify-between transition-colors cursor-pointer"
-                  >
-                    <div>
-                      <div className="font-montserrat text-xs uppercase font-bold text-white">
-                        Update Key Metrics & Facts
-                      </div>
-                      <div className="font-raleway text-[11px] text-neutral-400 mt-0.5">
-                        Change 350 kW, 4.0 Acres, 30–60 Days, 80% Women Workforce
-                      </div>
-                    </div>
-                    <span className="text-[#ff264a] text-sm">&rarr;</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Recent Inquiries Preview */}
-              <div className="p-6 bg-[#121212] border border-white/10">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
-                    Recent Contact Inquiries
-                  </h3>
-                  <button
-                    onClick={() => setActiveTab('inquiries')}
-                    className="text-[11px] font-montserrat uppercase text-[#ff264a] hover:underline"
-                  >
-                    View All &rarr;
-                  </button>
-                </div>
-
-                {inquiries.length === 0 ? (
-                  <p className="text-neutral-500 text-xs font-raleway py-8 text-center">
-                    No inquiries received yet.
-                  </p>
-                ) : (
-                  <div className="space-y-3">
-                    {inquiries.slice(0, 3).map((inq) => (
-                      <div
-                        key={inq.id}
-                        onClick={() => {
-                          setSelectedInquiry(inq);
-                          setActiveTab('inquiries');
-                        }}
-                        className="p-3 bg-black/60 border border-white/10 hover:border-[#ff264a] cursor-pointer transition-colors"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-montserrat text-xs font-bold text-white">
-                            {inq.name}
-                          </span>
-                          <span className={`text-[9px] uppercase px-2 py-0.5 font-bold ${
-                            inq.status === 'UNREAD' ? 'bg-[#ff264a] text-white' : 'bg-white/10 text-neutral-400'
-                          }`}>
-                            {inq.status}
-                          </span>
-                        </div>
-                        <p className="font-raleway text-[11px] text-neutral-400 truncate mt-1">
-                          {inq.message}
-                        </p>
-                      </div>
-                    ))}
+            {/* Quick Section Shortcuts */}
+            <div className="p-6 bg-[#121212] border border-white/10">
+              <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white mb-4">
+                Full Website Section Editor Index
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button
+                  onClick={() => setActiveTab('about')}
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left transition-colors cursor-pointer"
+                >
+                  <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
+                    <span>01. About &amp; Manifesto</span>
+                    <span className="text-[#ff264a]">&rarr;</span>
                   </div>
-                )}
+                  <p className="font-raleway text-[11px] text-neutral-400 mt-1">
+                    Edit central manifesto quote, authority citation, and dual flagship projects.
+                  </p>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('missionVision')}
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left transition-colors cursor-pointer"
+                >
+                  <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
+                    <span>02. Mission &amp; Vision</span>
+                    <span className="text-[#ff264a]">&rarr;</span>
+                  </div>
+                  <p className="font-raleway text-[11px] text-neutral-400 mt-1">
+                    Manage Mission statement, 3 Mission pillars, Vision statement, and 3 Vision milestones.
+                  </p>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('divisions')}
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left transition-colors cursor-pointer"
+                >
+                  <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
+                    <span>03. Divisions</span>
+                    <span className="text-[#ff264a]">&rarr;</span>
+                  </div>
+                  <p className="font-raleway text-[11px] text-neutral-400 mt-1">
+                    Manage Highway Supergrids, Smart Modular Homes, and NexMile Platform split blocks.
+                  </p>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('projects')}
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left transition-colors cursor-pointer"
+                >
+                  <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
+                    <span>04. Projects &amp; Works</span>
+                    <span className="text-[#ff264a]">&rarr;</span>
+                  </div>
+                  <p className="font-raleway text-[11px] text-neutral-400 mt-1">
+                    Edit specifications, image galleries, and filter tags for all works.
+                  </p>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('impact')}
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left transition-colors cursor-pointer"
+                >
+                  <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
+                    <span>05. Social Impact</span>
+                    <span className="text-[#ff264a]">&rarr;</span>
+                  </div>
+                  <p className="font-raleway text-[11px] text-neutral-400 mt-1">
+                    Manage 80% Women Workforce, 5,000 Green Jobs, and Zero Waste Construction pillars.
+                  </p>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('team')}
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff264a] text-left transition-colors cursor-pointer"
+                >
+                  <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
+                    <span>06. Leadership Team</span>
+                    <span className="text-[#ff264a]">&rarr;</span>
+                  </div>
+                  <p className="font-raleway text-[11px] text-neutral-400 mt-1">
+                    Edit Chairman Sushanthlal, Dr. Shaji Sharma, CEO Ajayakumar, Malayalam bios &amp; portraits.
+                  </p>
+                </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* ================= TAB 2: TEAM ================= */}
+        {/* ================= TAB 01: ABOUT ================= */}
+        {activeTab === 'about' && (
+          <form onSubmit={handleSaveAbout} className="max-w-4xl space-y-6">
+            <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
+              <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
+                About Section Header &amp; Manifesto
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Section Number
+                  </label>
+                  <input
+                    type="text"
+                    value={about.headingNumber}
+                    onChange={(e) => setAbout({ ...about, headingNumber: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-mono"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Section Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={about.subtitle}
+                    onChange={(e) => setAbout({ ...about, subtitle: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                  Central Manifesto Quote
+                </label>
+                <textarea
+                  rows={3}
+                  value={about.quote}
+                  onChange={(e) => setAbout({ ...about, quote: e.target.value })}
+                  className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway leading-relaxed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                  Quote Author / Citation Line
+                </label>
+                <input
+                  type="text"
+                  value={about.quoteAuthor}
+                  onChange={(e) => setAbout({ ...about, quoteAuthor: e.target.value })}
+                  className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-montserrat font-bold text-[#ff264a]"
+                />
+              </div>
+            </div>
+
+            <div className="p-6 bg-[#121212] border border-white/10 space-y-6">
+              <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
+                Dual Flagship Undertakings Preview
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Project 1 */}
+                <div className="p-4 bg-black/60 border border-white/10 space-y-3">
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-[#ff264a]">
+                    Flagship 01 Title
+                  </label>
+                  <input
+                    type="text"
+                    value={about.project1Title}
+                    onChange={(e) => setAbout({ ...about, project1Title: e.target.value })}
+                    className="w-full bg-[#161616] border border-white/15 px-3 py-1.5 text-white text-xs font-montserrat font-bold"
+                  />
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold">
+                    Description
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={about.project1Desc}
+                    onChange={(e) => setAbout({ ...about, project1Desc: e.target.value })}
+                    className="w-full bg-[#161616] border border-white/15 p-2 text-white text-xs font-raleway leading-relaxed"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={about.project1LinkText}
+                      onChange={(e) => setAbout({ ...about, project1LinkText: e.target.value })}
+                      placeholder="Link Text"
+                      className="bg-[#161616] border border-white/15 px-2 py-1 text-white text-[11px]"
+                    />
+                    <input
+                      type="text"
+                      value={about.project1LinkHref}
+                      onChange={(e) => setAbout({ ...about, project1LinkHref: e.target.value })}
+                      placeholder="Link Href (#services)"
+                      className="bg-[#161616] border border-white/15 px-2 py-1 text-white text-[11px]"
+                    />
+                  </div>
+                </div>
+
+                {/* Project 2 */}
+                <div className="p-4 bg-black/60 border border-white/10 space-y-3">
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-[#ff264a]">
+                    Flagship 02 Title
+                  </label>
+                  <input
+                    type="text"
+                    value={about.project2Title}
+                    onChange={(e) => setAbout({ ...about, project2Title: e.target.value })}
+                    className="w-full bg-[#161616] border border-white/15 px-3 py-1.5 text-white text-xs font-montserrat font-bold"
+                  />
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold">
+                    Description
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={about.project2Desc}
+                    onChange={(e) => setAbout({ ...about, project2Desc: e.target.value })}
+                    className="w-full bg-[#161616] border border-white/15 p-2 text-white text-xs font-raleway leading-relaxed"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={about.project2LinkText}
+                      onChange={(e) => setAbout({ ...about, project2LinkText: e.target.value })}
+                      placeholder="Link Text"
+                      className="bg-[#161616] border border-white/15 px-2 py-1 text-white text-[11px]"
+                    />
+                    <input
+                      type="text"
+                      value={about.project2LinkHref}
+                      onChange={(e) => setAbout({ ...about, project2LinkHref: e.target.value })}
+                      placeholder="Link Href (#services)"
+                      className="bg-[#161616] border border-white/15 px-2 py-1 text-white text-[11px]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-6 py-2.5 bg-[#ff264a] hover:bg-[#d61b3c] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              {saving && <Loader2 size={14} className="animate-spin" />}
+              <span>Save About Section</span>
+            </button>
+          </form>
+        )}
+
+        {/* ================= TAB 02: MISSION & VISION ================= */}
+        {activeTab === 'missionVision' && (
+          <form onSubmit={handleSaveMissionVision} className="max-w-4xl space-y-6">
+            <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
+              <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
+                Section Subtitle &amp; Introductory Statement
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Section Number
+                  </label>
+                  <input
+                    type="text"
+                    value={missionVision.headingNumber}
+                    onChange={(e) => setMissionVision({ ...missionVision, headingNumber: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-mono"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Section Subtitle
+                  </label>
+                  <input
+                    type="text"
+                    value={missionVision.subtitle}
+                    onChange={(e) => setMissionVision({ ...missionVision, subtitle: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                  Intro Paragraph
+                </label>
+                <textarea
+                  rows={2}
+                  value={missionVision.intro}
+                  onChange={(e) => setMissionVision({ ...missionVision, intro: e.target.value })}
+                  className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Mission Card */}
+              <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
+                <div className="flex items-center gap-2 text-[#ff264a] font-montserrat text-xs uppercase font-bold">
+                  <Target size={16} />
+                  <span>Mission Card</span>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Badge Text
+                  </label>
+                  <input
+                    type="text"
+                    value={missionVision.missionBadge}
+                    onChange={(e) => setMissionVision({ ...missionVision, missionBadge: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Card Title
+                  </label>
+                  <input
+                    type="text"
+                    value={missionVision.missionTitle}
+                    onChange={(e) => setMissionVision({ ...missionVision, missionTitle: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Mission Statement
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={missionVision.missionStatement}
+                    onChange={(e) => setMissionVision({ ...missionVision, missionStatement: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 p-2 text-white text-xs"
+                  />
+                </div>
+
+                {/* Mission Pillars */}
+                <div className="space-y-3 pt-2 border-t border-white/10">
+                  <label className="block text-[10px] font-montserrat uppercase text-[#ff264a] font-bold">
+                    3 Mission Pillars
+                  </label>
+                  {missionVision.missionPillars.map((pillar, idx) => (
+                    <div key={idx} className="p-3 bg-black/60 border border-white/10 space-y-1.5">
+                      <input
+                        type="text"
+                        value={pillar.title}
+                        onChange={(e) => {
+                          const updated = [...missionVision.missionPillars];
+                          updated[idx].title = e.target.value;
+                          setMissionVision({ ...missionVision, missionPillars: updated });
+                        }}
+                        className="w-full bg-[#161616] border border-white/15 px-2 py-1 text-white text-xs font-bold"
+                      />
+                      <textarea
+                        rows={2}
+                        value={pillar.desc}
+                        onChange={(e) => {
+                          const updated = [...missionVision.missionPillars];
+                          updated[idx].desc = e.target.value;
+                          setMissionVision({ ...missionVision, missionPillars: updated });
+                        }}
+                        className="w-full bg-[#161616] border border-white/15 p-1.5 text-white text-[11px]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Vision Card */}
+              <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
+                <div className="flex items-center gap-2 text-[#ff264a] font-montserrat text-xs uppercase font-bold">
+                  <Target size={16} />
+                  <span>Vision Card</span>
+                </div>
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Badge Text
+                  </label>
+                  <input
+                    type="text"
+                    value={missionVision.visionBadge}
+                    onChange={(e) => setMissionVision({ ...missionVision, visionBadge: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Card Title
+                  </label>
+                  <input
+                    type="text"
+                    value={missionVision.visionTitle}
+                    onChange={(e) => setMissionVision({ ...missionVision, visionTitle: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-montserrat uppercase text-neutral-400 font-bold mb-1">
+                    Vision Statement
+                  </label>
+                  <textarea
+                    rows={4}
+                    value={missionVision.visionStatement}
+                    onChange={(e) => setMissionVision({ ...missionVision, visionStatement: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 p-2 text-white text-xs"
+                  />
+                </div>
+
+                {/* Vision Milestones */}
+                <div className="space-y-3 pt-2 border-t border-white/10">
+                  <label className="block text-[10px] font-montserrat uppercase text-[#ff264a] font-bold">
+                    3 Vision Milestones
+                  </label>
+                  {missionVision.visionMilestones.map((milestone, idx) => (
+                    <div key={idx} className="p-3 bg-black/60 border border-white/10 space-y-1.5">
+                      <input
+                        type="text"
+                        value={milestone.title}
+                        onChange={(e) => {
+                          const updated = [...missionVision.visionMilestones];
+                          updated[idx].title = e.target.value;
+                          setMissionVision({ ...missionVision, visionMilestones: updated });
+                        }}
+                        className="w-full bg-[#161616] border border-white/15 px-2 py-1 text-white text-xs font-bold"
+                      />
+                      <textarea
+                        rows={2}
+                        value={milestone.desc}
+                        onChange={(e) => {
+                          const updated = [...missionVision.visionMilestones];
+                          updated[idx].desc = e.target.value;
+                          setMissionVision({ ...missionVision, visionMilestones: updated });
+                        }}
+                        className="w-full bg-[#161616] border border-white/15 p-1.5 text-white text-[11px]"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-6 py-2.5 bg-[#ff264a] hover:bg-[#d61b3c] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              {saving && <Loader2 size={14} className="animate-spin" />}
+              <span>Save Mission &amp; Vision</span>
+            </button>
+          </form>
+        )}
+
+        {/* ================= TAB 03: DIVISIONS ================= */}
+        {activeTab === 'divisions' && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {divisions.map((div) => (
+                <div key={div.id} className="border border-white/10 bg-[#121212] flex flex-col justify-between overflow-hidden">
+                  <div>
+                    <div className="relative w-full h-44 bg-neutral-900 border-b border-white/10">
+                      <Image src={div.image} alt={div.title} fill className="object-cover" />
+                    </div>
+                    <div className="p-6">
+                      <div
+                        className="text-[10px] font-montserrat uppercase tracking-wider text-[#ff264a] font-bold mb-1"
+                        dangerouslySetInnerHTML={{ __html: div.subtitle }}
+                      />
+                      <h3 className="font-montserrat text-lg font-bold text-white uppercase tracking-tight mb-2">
+                        {div.title}
+                      </h3>
+                      <p className="font-raleway text-neutral-400 text-xs line-clamp-3 mb-4">
+                        {div.description}
+                      </p>
+                      <div className="text-[10px] font-mono text-neutral-500">
+                        Link: {div.linkText} &rarr; ({div.linkHref})
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between">
+                    <span className="text-[10px] font-mono text-neutral-500">Order: {div.order}</span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          setEditingDivision({ ...div });
+                          setIsDivisionModalOpen(true);
+                        }}
+                        className="px-3 py-1.5 bg-white/10 hover:bg-[#ff264a] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 cursor-pointer"
+                      >
+                        <Edit size={12} />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        onClick={() => handleDeleteDivision(div.id, div.title)}
+                        className="p-1.5 text-neutral-500 hover:text-red-400 cursor-pointer"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 04: PROJECTS ================= */}
+        {activeTab === 'projects' && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((proj) => (
+                <div
+                  key={proj.id}
+                  className="border border-white/10 bg-[#121212] flex flex-col justify-between overflow-hidden hover:border-[#ff264a]/50 transition-colors"
+                >
+                  <div>
+                    <div className="relative w-full h-44 bg-neutral-900 border-b border-white/10">
+                      <Image
+                        src={proj.image || '/assets/salford_smart_modular_home.jpg'}
+                        alt={proj.title}
+                        fill
+                        className="object-cover grayscale hover:grayscale-0 transition-all"
+                      />
+                      <span className="absolute top-3 left-3 bg-black/80 border border-[#ff264a]/50 px-2 py-0.5 text-[9px] uppercase font-mono text-[#ff264a] font-bold">
+                        {proj.category}
+                      </span>
+                    </div>
+
+                    <div className="p-6">
+                      <h3 className="font-montserrat text-base font-extrabold text-[#ff264a] uppercase tracking-tight mb-1">
+                        {proj.title}
+                      </h3>
+                      <div className="text-xs font-montserrat uppercase text-white tracking-wider mb-3">
+                        {proj.subtitle}
+                      </div>
+                      <p className="font-raleway text-neutral-400 text-xs line-clamp-3 mb-4">
+                        {proj.description}
+                      </p>
+
+                      <div className="border-t border-white/10 pt-3">
+                        <div className="text-[10px] font-montserrat uppercase text-neutral-500 font-bold mb-1">
+                          Specifications ({proj.specs.length})
+                        </div>
+                        <ul className="text-[11px] text-neutral-400 space-y-1 font-raleway">
+                          {proj.specs.slice(0, 3).map((s, idx) => (
+                            <li key={idx} className="truncate">• {s}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between">
+                    <span className="text-[10px] font-mono text-neutral-500">
+                      Order: {proj.order}
+                    </span>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          setEditingProject({ ...proj });
+                          setIsProjectModalOpen(true);
+                        }}
+                        className="px-3 py-1.5 bg-white/10 hover:bg-[#ff264a] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                      >
+                        <Edit size={12} />
+                        <span>Edit</span>
+                      </button>
+
+                      <button
+                        onClick={() => handleDeleteProject(proj.id, proj.title)}
+                        className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
+                        title="Delete"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 05: IMPACT ================= */}
+        {activeTab === 'impact' && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {impacts.map((imp) => (
+                <div key={imp.id} className="border border-white/10 bg-[#121212] flex flex-col justify-between overflow-hidden">
+                  <div>
+                    <div className="relative w-full h-44 bg-neutral-900 border-b border-white/10">
+                      <Image src={imp.image} alt={imp.title} fill className="object-cover" />
+                    </div>
+                    <div className="p-6">
+                      <div className="text-[10px] font-montserrat uppercase tracking-wider text-[#ff264a] font-bold mb-1">
+                        {imp.badge}
+                      </div>
+                      <h3 className="font-montserrat text-lg font-bold text-white uppercase tracking-tight mb-2">
+                        {imp.title}
+                      </h3>
+                      <p className="font-raleway text-neutral-400 text-xs line-clamp-3 mb-4">
+                        {imp.description}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between">
+                    <span className="text-[10px] font-mono text-neutral-500">Order: {imp.order}</span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => {
+                          setEditingImpact({ ...imp });
+                          setIsImpactModalOpen(true);
+                        }}
+                        className="px-3 py-1.5 bg-white/10 hover:bg-[#ff264a] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 cursor-pointer"
+                      >
+                        <Edit size={12} />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        onClick={() => handleDeleteImpact(imp.id, imp.title)}
+                        className="p-1.5 text-neutral-500 hover:text-red-400 cursor-pointer"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ================= TAB 06: TEAM ================= */}
         {activeTab === 'team' && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -769,7 +1575,6 @@ export default function AdminDashboardPage() {
                   }`}
                 >
                   <div>
-                    {/* Header with portrait and status */}
                     <div className="flex items-start gap-4 mb-4">
                       <div className="relative w-16 h-20 bg-neutral-900 border border-white/15 overflow-hidden shrink-0">
                         <Image
@@ -799,7 +1604,6 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
 
-                    {/* Bio Preview */}
                     <p className="font-raleway text-neutral-400 text-xs line-clamp-3 mb-4">
                       {member.bio}
                     </p>
@@ -810,7 +1614,6 @@ export default function AdminDashboardPage() {
                       </div>
                     )}
 
-                    {/* Credentials Preview */}
                     <div className="border-t border-white/10 pt-3 mb-4">
                       <div className="text-[10px] font-montserrat uppercase tracking-wider text-neutral-500 font-bold mb-1">
                         Credentials ({member.credentials.length})
@@ -823,7 +1626,6 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
 
-                  {/* Actions */}
                   <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
                     <button
                       onClick={() => handleToggleHideMember(member)}
@@ -861,87 +1663,7 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* ================= TAB 3: PROJECTS ================= */}
-        {activeTab === 'projects' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {projects.map((proj) => (
-                <div
-                  key={proj.id}
-                  className="border border-white/10 bg-[#121212] flex flex-col justify-between overflow-hidden hover:border-[#ff264a]/50 transition-colors"
-                >
-                  <div>
-                    {/* Project Image */}
-                    <div className="relative w-full h-44 bg-neutral-900 border-b border-white/10">
-                      <Image
-                        src={proj.image || '/assets/salford_smart_modular_home.jpg'}
-                        alt={proj.title}
-                        fill
-                        className="object-cover grayscale hover:grayscale-0 transition-all"
-                      />
-                      <span className="absolute top-3 left-3 bg-black/80 border border-[#ff264a]/50 px-2 py-0.5 text-[9px] uppercase font-mono text-[#ff264a] font-bold">
-                        {proj.category}
-                      </span>
-                    </div>
-
-                    <div className="p-6">
-                      <h3 className="font-montserrat text-base font-extrabold text-[#ff264a] uppercase tracking-tight mb-1">
-                        {proj.title}
-                      </h3>
-                      <div className="text-xs font-montserrat uppercase text-white tracking-wider mb-3">
-                        {proj.subtitle}
-                      </div>
-                      <p className="font-raleway text-neutral-400 text-xs line-clamp-3 mb-4">
-                        {proj.description}
-                      </p>
-
-                      <div className="border-t border-white/10 pt-3">
-                        <div className="text-[10px] font-montserrat uppercase text-neutral-500 font-bold mb-1">
-                          Specifications ({proj.specs.length})
-                        </div>
-                        <ul className="text-[11px] text-neutral-400 space-y-1 font-raleway">
-                          {proj.specs.slice(0, 3).map((s, idx) => (
-                            <li key={idx} className="truncate">• {s}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="p-4 border-t border-white/10 bg-black/40 flex items-center justify-between">
-                    <span className="text-[10px] font-mono text-neutral-500">
-                      Order: {proj.order}
-                    </span>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => {
-                          setEditingProject({ ...proj });
-                          setIsProjectModalOpen(true);
-                        }}
-                        className="px-3 py-1.5 bg-white/10 hover:bg-[#ff264a] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
-                      >
-                        <Edit size={12} />
-                        <span>Edit</span>
-                      </button>
-
-                      <button
-                        onClick={() => handleDeleteProject(proj.id, proj.title)}
-                        className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
-                        title="Delete"
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ================= TAB 4: FACTS & METRICS ================= */}
+        {/* ================= TAB 07: FACTS ================= */}
         {activeTab === 'facts' && (
           <div className="max-w-2xl bg-[#121212] border border-white/10 p-8 space-y-6">
             <div>
@@ -994,7 +1716,7 @@ export default function AdminDashboardPage() {
             <button
               onClick={handleSaveFacts}
               disabled={saving}
-              className="px-6 py-2.5 bg-[#ff264a] hover:bg-[#d61b3c] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 bg-[#ff264a] hover:bg-[#d61b3c] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
               <span>Save Facts Changes</span>
@@ -1002,7 +1724,7 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* ================= TAB 5: CONTACT INQUIRIES ================= */}
+        {/* ================= TAB: INQUIRIES ================= */}
         {activeTab === 'inquiries' && (
           <div className="space-y-6">
             {inquiries.length === 0 ? (
@@ -1011,9 +1733,6 @@ export default function AdminDashboardPage() {
                 <h3 className="font-montserrat text-sm uppercase font-bold text-neutral-400">
                   No Inquiries Received
                 </h3>
-                <p className="font-raleway text-xs text-neutral-500 mt-1">
-                  When visitors submit the contact form on your website, their messages will appear here.
-                </p>
               </div>
             ) : (
               <div className="border border-white/10 bg-[#121212] overflow-x-auto">
@@ -1084,7 +1803,6 @@ export default function AdminDashboardPage() {
                             <button
                               onClick={() => handleDeleteInquiry(inq.id)}
                               className="text-neutral-500 hover:text-red-400 p-1"
-                              title="Delete"
                             >
                               <Trash2 size={13} />
                             </button>
@@ -1099,10 +1817,9 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* ================= TAB 6: SETTINGS & AWS ================= */}
+        {/* ================= TAB: SETTINGS & AWS ================= */}
         {activeTab === 'settings' && (
           <div className="max-w-3xl space-y-8">
-            {/* Status Checklist */}
             <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
               <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
                 AWS Amplify Architecture Status
@@ -1143,7 +1860,6 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            {/* AWS Amplify Environment Variable Quick Guide */}
             <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
               <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
                 AWS Amplify Environment Variables
@@ -1165,6 +1881,198 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
+        {/* ================= MODAL: EDIT DIVISION ================= */}
+        {isDivisionModalOpen && editingDivision && (
+          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-[#121212] border border-white/20 w-full max-w-xl p-6 md:p-8 relative">
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                <h3 className="font-montserrat text-base font-bold uppercase text-white">
+                  {editingDivision.title ? `Edit: ${editingDivision.title}` : 'New Division'}
+                </h3>
+                <button onClick={() => setIsDivisionModalOpen(false)} className="text-neutral-400 hover:text-white text-lg font-mono">&times;</button>
+              </div>
+
+              <form onSubmit={handleSaveDivision} className="space-y-4">
+                <div>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Division Title *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingDivision.title}
+                    onChange={(e) => setEditingDivision({ ...editingDivision, title: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-montserrat font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Subtitle / Badge</label>
+                  <input
+                    type="text"
+                    value={editingDivision.subtitle}
+                    onChange={(e) => setEditingDivision({ ...editingDivision, subtitle: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-montserrat"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Division Image</label>
+                  <div className="flex items-center gap-4">
+                    <div className="relative w-20 h-14 bg-neutral-900 border border-white/20 shrink-0 overflow-hidden">
+                      {editingDivision.image && <Image src={editingDivision.image} alt="Preview" fill className="object-cover" />}
+                    </div>
+                    <div className="flex-1 space-y-1">
+                      <input
+                        type="text"
+                        value={editingDivision.image}
+                        onChange={(e) => setEditingDivision({ ...editingDivision, image: e.target.value })}
+                        className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-mono"
+                      />
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff264a] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
+                        <Upload size={12} />
+                        <span>Upload Photo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleFileUpload(e, (url) => setEditingDivision({ ...editingDivision, image: url }))}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Description</label>
+                  <textarea
+                    rows={4}
+                    value={editingDivision.description}
+                    onChange={(e) => setEditingDivision({ ...editingDivision, description: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway leading-relaxed"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Button Text</label>
+                    <input
+                      type="text"
+                      value={editingDivision.linkText}
+                      onChange={(e) => setEditingDivision({ ...editingDivision, linkText: e.target.value })}
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Link Target (#works)</label>
+                    <input
+                      type="text"
+                      value={editingDivision.linkHref}
+                      onChange={(e) => setEditingDivision({ ...editingDivision, linkHref: e.target.value })}
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
+                  <button type="button" onClick={() => setIsDivisionModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff264a] text-white text-xs font-montserrat font-bold uppercase">Save Division</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {/* ================= MODAL: EDIT IMPACT ================= */}
+        {isImpactModalOpen && editingImpact && (
+          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div className="bg-[#121212] border border-white/20 w-full max-w-xl p-6 md:p-8 relative">
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                <h3 className="font-montserrat text-base font-bold uppercase text-white">
+                  {editingImpact.title ? `Edit: ${editingImpact.title}` : 'New Impact Pillar'}
+                </h3>
+                <button onClick={() => setIsImpactModalOpen(false)} className="text-neutral-400 hover:text-white text-lg font-mono">&times;</button>
+              </div>
+
+              <form onSubmit={handleSaveImpact} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Badge Text</label>
+                    <input
+                      type="text"
+                      value={editingImpact.badge}
+                      onChange={(e) => setEditingImpact({ ...editingImpact, badge: e.target.value })}
+                      placeholder="e.g. Workforce Inclusion"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Display Order</label>
+                    <input
+                      type="number"
+                      value={editingImpact.order}
+                      onChange={(e) => setEditingImpact({ ...editingImpact, order: Number(e.target.value) })}
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Pillar Headline *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingImpact.title}
+                    onChange={(e) => setEditingImpact({ ...editingImpact, title: e.target.value })}
+                    placeholder="e.g. 80% Women Engineering Workforce"
+                    className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Image Photo</label>
+                  <div className="flex items-center gap-4">
+                    <div className="relative w-20 h-14 bg-neutral-900 border border-white/20 shrink-0 overflow-hidden">
+                      {editingImpact.image && <Image src={editingImpact.image} alt="Preview" fill className="object-cover" />}
+                    </div>
+                    <div className="flex-1 space-y-1">
+                      <input
+                        type="text"
+                        value={editingImpact.image}
+                        onChange={(e) => setEditingImpact({ ...editingImpact, image: e.target.value })}
+                        className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-mono"
+                      />
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff264a] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
+                        <Upload size={12} />
+                        <span>Upload Photo</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleFileUpload(e, (url) => setEditingImpact({ ...editingImpact, image: url }))}
+                        />
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Narrative Description</label>
+                  <textarea
+                    rows={4}
+                    value={editingImpact.description}
+                    onChange={(e) => setEditingImpact({ ...editingImpact, description: e.target.value })}
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs leading-relaxed"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
+                  <button type="button" onClick={() => setIsImpactModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff264a] text-white text-xs font-montserrat font-bold uppercase">Save Pillar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
         {/* ================= MODAL: EDIT TEAM MEMBER ================= */}
         {isMemberModalOpen && editingMember && (
           <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -1173,20 +2081,13 @@ export default function AdminDashboardPage() {
                 <h3 className="font-montserrat text-base font-bold uppercase tracking-tight text-white">
                   {editingMember.name ? `Edit: ${editingMember.name}` : 'New Leadership Profile'}
                 </h3>
-                <button
-                  onClick={() => setIsMemberModalOpen(false)}
-                  className="text-neutral-400 hover:text-white text-lg font-mono"
-                >
-                  &times;
-                </button>
+                <button onClick={() => setIsMemberModalOpen(false)} className="text-neutral-400 hover:text-white text-lg font-mono">&times;</button>
               </div>
 
               <form onSubmit={handleSaveMember} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Full Name *
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
@@ -1198,9 +2099,7 @@ export default function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Designation / Role *
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Designation / Role *</label>
                     <input
                       type="text"
                       required
@@ -1214,9 +2113,7 @@ export default function AdminDashboardPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Badge Text
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Badge Text</label>
                     <input
                       type="text"
                       value={editingMember.badge || ''}
@@ -1227,9 +2124,7 @@ export default function AdminDashboardPage() {
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Display Order (Sort)
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Display Order</label>
                     <input
                       type="number"
                       value={editingMember.order}
@@ -1239,38 +2134,26 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
-                {/* Portrait Image Uploader */}
                 <div>
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                    Portrait Photo
-                  </label>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Portrait Photo</label>
                   <div className="flex items-center gap-4">
                     <div className="relative w-14 h-16 bg-neutral-900 border border-white/20 shrink-0 overflow-hidden">
-                      {editingMember.image && (
-                        <Image
-                          src={editingMember.image}
-                          alt="Preview"
-                          fill
-                          className="object-cover"
-                        />
-                      )}
+                      {editingMember.image && <Image src={editingMember.image} alt="Preview" fill className="object-cover" />}
                     </div>
                     <div className="flex-1 space-y-1">
                       <input
                         type="text"
                         value={editingMember.image}
                         onChange={(e) => setEditingMember({ ...editingMember, image: e.target.value })}
-                        placeholder="/assets/team_founder_bw.jpg or https://..."
-                        className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                        className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-raleway"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff264a] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer transition-colors">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff264a] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
                         <Upload size={12} />
-                        <span>{uploadingImage ? 'Uploading...' : 'Upload New Photo'}</span>
+                        <span>Upload Photo</span>
                         <input
                           type="file"
                           accept="image/*"
                           className="hidden"
-                          disabled={uploadingImage}
                           onChange={(e) => handleFileUpload(e, (url) => setEditingMember({ ...editingMember, image: url }))}
                         />
                       </label>
@@ -1278,39 +2161,28 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
-                {/* English Bio */}
                 <div>
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                    Executive Biography (English)
-                  </label>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Executive Biography (English)</label>
                   <textarea
                     rows={3}
                     value={editingMember.bio}
                     onChange={(e) => setEditingMember({ ...editingMember, bio: e.target.value })}
-                    placeholder="Brief professional profile..."
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway"
                   />
                 </div>
 
-                {/* Malayalam Bio */}
                 <div>
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                    Malayalam Profile (മലയാളം വിവരണം - Optional)
-                  </label>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Malayalam Profile (മലയാളം വിവരണം)</label>
                   <textarea
                     rows={2}
                     value={editingMember.malayalamBio || ''}
                     onChange={(e) => setEditingMember({ ...editingMember, malayalamBio: e.target.value })}
-                    placeholder="പ്രവർത്തന മേഖലകൾ, സംഘടനകൾ..."
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-sans focus:outline-none focus:border-[#ff264a]"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-sans"
                   />
                 </div>
 
-                {/* Credentials */}
                 <div>
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                    Credentials & Affiliations (One bullet per line)
-                  </label>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Credentials (One per line)</label>
                   <textarea
                     rows={4}
                     value={editingMember.credentials.join('\n')}
@@ -1318,12 +2190,10 @@ export default function AdminDashboardPage() {
                       ...editingMember,
                       credentials: e.target.value.split('\n').filter((l) => l.trim().length > 0)
                     })}
-                    placeholder="Point 1&#10;Point 2&#10;Point 3"
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway"
                   />
                 </div>
 
-                {/* Visibility Toggle */}
                 <div className="flex items-center gap-2 pt-2">
                   <input
                     type="checkbox"
@@ -1338,21 +2208,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => setIsMemberModalOpen(false)}
-                    className="px-4 py-2 border border-white/20 text-neutral-300 text-xs font-montserrat uppercase"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={saving}
-                    className="px-6 py-2 bg-[#ff264a] hover:bg-[#d61b3c] text-white text-xs font-montserrat font-bold uppercase flex items-center gap-2"
-                  >
-                    {saving && <Loader2 size={14} className="animate-spin" />}
-                    <span>Save Profile</span>
-                  </button>
+                  <button type="button" onClick={() => setIsMemberModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff264a] text-white text-xs font-montserrat font-bold uppercase">Save Profile</button>
                 </div>
               </form>
             </div>
@@ -1367,66 +2224,48 @@ export default function AdminDashboardPage() {
                 <h3 className="font-montserrat text-base font-bold uppercase tracking-tight text-white">
                   {editingProject.title ? `Edit: ${editingProject.title}` : 'New Project Initiative'}
                 </h3>
-                <button
-                  onClick={() => setIsProjectModalOpen(false)}
-                  className="text-neutral-400 hover:text-white text-lg font-mono"
-                >
-                  &times;
-                </button>
+                <button onClick={() => setIsProjectModalOpen(false)} className="text-neutral-400 hover:text-white text-lg font-mono">&times;</button>
               </div>
 
               <form onSubmit={handleSaveProject} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Project Title *
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Project Title *</label>
                     <input
                       type="text"
                       required
                       value={editingProject.title}
                       onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
-                      placeholder="e.g. Capsule Modular Pod"
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Subtitle / Headline
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Subtitle</label>
                     <input
                       type="text"
                       value={editingProject.subtitle}
                       onChange={(e) => setEditingProject({ ...editingProject, subtitle: e.target.value })}
-                      placeholder="e.g. Precision Galvanized Steel • 30–60 Days"
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Category Tag
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Category Tag</label>
                     <input
                       type="text"
                       value={editingProject.tag}
                       onChange={(e) => setEditingProject({ ...editingProject, tag: e.target.value })}
-                      placeholder="Modular Homes &bull; Factory Build"
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                      Filter Category
-                    </label>
+                    <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Filter</label>
                     <select
                       value={editingProject.category}
                       onChange={(e) => setEditingProject({ ...editingProject, category: e.target.value as 'all' | 'highway' | 'modular' })}
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs"
                     >
                       <option value="modular">Modular Homes</option>
                       <option value="highway">Highway City Corridor</option>
@@ -1434,38 +2273,26 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
 
-                {/* Project Image */}
                 <div>
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                    Project Rendering Photo
-                  </label>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Photo</label>
                   <div className="flex items-center gap-4">
                     <div className="relative w-20 h-14 bg-neutral-900 border border-white/20 shrink-0 overflow-hidden">
-                      {editingProject.image && (
-                        <Image
-                          src={editingProject.image}
-                          alt="Preview"
-                          fill
-                          className="object-cover"
-                        />
-                      )}
+                      {editingProject.image && <Image src={editingProject.image} alt="Preview" fill className="object-cover" />}
                     </div>
                     <div className="flex-1 space-y-1">
                       <input
                         type="text"
                         value={editingProject.image}
                         onChange={(e) => setEditingProject({ ...editingProject, image: e.target.value })}
-                        placeholder="/assets/salford_smart_modular_home.jpg"
-                        className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                        className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-mono"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff264a] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer transition-colors">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff264a] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
                         <Upload size={12} />
-                        <span>{uploadingImage ? 'Uploading...' : 'Upload Project Image'}</span>
+                        <span>Upload Photo</span>
                         <input
                           type="file"
                           accept="image/*"
                           className="hidden"
-                          disabled={uploadingImage}
                           onChange={(e) => handleFileUpload(e, (url) => setEditingProject({ ...editingProject, image: url }))}
                         />
                       </label>
@@ -1474,21 +2301,17 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                    Project Narrative Description
-                  </label>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Narrative Description</label>
                   <textarea
                     rows={3}
                     value={editingProject.description}
                     onChange={(e) => setEditingProject({ ...editingProject, description: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">
-                    Technical Specifications (One specification per line)
-                  </label>
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-neutral-300 mb-1">Technical Specs (One per line)</label>
                   <textarea
                     rows={4}
                     value={editingProject.specs.join('\n')}
@@ -1496,27 +2319,13 @@ export default function AdminDashboardPage() {
                       ...editingProject,
                       specs: e.target.value.split('\n').filter((l) => l.trim().length > 0)
                     })}
-                    placeholder="Galvanized High-Tensile Steel&#10;350kW Fast Charging&#10;80% Women Workforce"
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway focus:outline-none focus:border-[#ff264a]"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs"
                   />
                 </div>
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
-                  <button
-                    type="button"
-                    onClick={() => setIsProjectModalOpen(false)}
-                    className="px-4 py-2 border border-white/20 text-neutral-300 text-xs font-montserrat uppercase"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={saving}
-                    className="px-6 py-2 bg-[#ff264a] hover:bg-[#d61b3c] text-white text-xs font-montserrat font-bold uppercase flex items-center gap-2"
-                  >
-                    {saving && <Loader2 size={14} className="animate-spin" />}
-                    <span>Save Project</span>
-                  </button>
+                  <button type="button" onClick={() => setIsProjectModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff264a] text-white text-xs font-montserrat font-bold uppercase">Save Project</button>
                 </div>
               </form>
             </div>
@@ -1533,18 +2342,11 @@ export default function AdminDashboardPage() {
                 }`}>
                   {selectedInquiry.status} Transmission
                 </span>
-                <button
-                  onClick={() => setSelectedInquiry(null)}
-                  className="text-neutral-400 hover:text-white text-lg font-mono"
-                >
-                  &times;
-                </button>
+                <button onClick={() => setSelectedInquiry(null)} className="text-neutral-400 hover:text-white text-lg font-mono">&times;</button>
               </div>
 
               <div>
-                <div className="text-sm font-montserrat font-bold text-white uppercase">
-                  {selectedInquiry.name}
-                </div>
+                <div className="text-sm font-montserrat font-bold text-white uppercase">{selectedInquiry.name}</div>
                 <div className="text-xs font-raleway text-neutral-400 mt-1">
                   Email: <a href={`mailto:${selectedInquiry.email}`} className="text-[#ff264a] hover:underline">{selectedInquiry.email}</a>
                 </div>
@@ -1563,36 +2365,18 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="flex justify-between items-center pt-2">
-                <button
-                  onClick={() => handleDeleteInquiry(selectedInquiry.id)}
-                  className="text-xs text-red-400 hover:underline flex items-center gap-1"
-                >
+                <button onClick={() => handleDeleteInquiry(selectedInquiry.id)} className="text-xs text-red-400 hover:underline flex items-center gap-1">
                   <Trash2 size={13} />
                   <span>Delete</span>
                 </button>
 
                 <div className="flex gap-2">
                   {selectedInquiry.status === 'UNREAD' ? (
-                    <button
-                      onClick={() => handleUpdateInquiryStatus(selectedInquiry.id, 'READ')}
-                      className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-montserrat uppercase font-bold"
-                    >
-                      Mark as Read
-                    </button>
+                    <button onClick={() => handleUpdateInquiryStatus(selectedInquiry.id, 'READ')} className="px-4 py-1.5 bg-emerald-600 text-white text-xs font-montserrat uppercase font-bold">Mark Read</button>
                   ) : (
-                    <button
-                      onClick={() => handleUpdateInquiryStatus(selectedInquiry.id, 'UNREAD')}
-                      className="px-4 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-montserrat uppercase font-bold"
-                    >
-                      Mark as Unread
-                    </button>
+                    <button onClick={() => handleUpdateInquiryStatus(selectedInquiry.id, 'UNREAD')} className="px-4 py-1.5 bg-white/10 text-white text-xs font-montserrat uppercase font-bold">Mark Unread</button>
                   )}
-                  <button
-                    onClick={() => setSelectedInquiry(null)}
-                    className="px-4 py-1.5 border border-white/20 text-white text-xs font-montserrat uppercase"
-                  >
-                    Close
-                  </button>
+                  <button onClick={() => setSelectedInquiry(null)} className="px-4 py-1.5 border border-white/20 text-white text-xs font-montserrat uppercase">Close</button>
                 </div>
               </div>
             </div>

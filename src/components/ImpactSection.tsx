@@ -1,34 +1,52 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import type { CMSImpact } from '@/lib/cms-store';
+
+const INITIAL_IMPACTS: CMSImpact[] = [
+  {
+    id: '01',
+    badge: 'Workforce Inclusion',
+    title: '80% Women Engineering Workforce',
+    description:
+      'Pioneering inclusive advanced manufacturing by placing certified women technicians and engineers at the helm of CNC robotic cutting, automated frame assembly, and quality assurance.',
+    image: '/assets/salford_smart_modular_home.jpg',
+    order: 1,
+  },
+  {
+    id: '02',
+    badge: 'Vision 2035',
+    title: '5,000 Certified Green Jobs',
+    description:
+      'Building long-term employment corridors across Kerala through technical modular fabrication, renewable supergrid management, and standardized hospitality operations.',
+    image: '/assets/twilight_campus.jpg',
+    order: 2,
+  },
+  {
+    id: '03',
+    badge: 'Circular Ecology',
+    title: 'Zero On-Site Construction Waste',
+    description:
+      'Factory-controlled steel prefabrication eradicates wet concrete runoff, limits neighborhood disruption, and reduces lifecycle building carbon emissions by over 45%.',
+    image: '/assets/campus_clean.jpg',
+    order: 3,
+  },
+];
 
 export default function ImpactSection() {
-  const impacts = [
-    {
-      id: '01',
-      badge: 'Workforce Inclusion',
-      title: '80% Women Engineering Workforce',
-      description:
-        'Pioneering inclusive advanced manufacturing by placing certified women technicians and engineers at the helm of CNC robotic cutting, automated frame assembly, and quality assurance.',
-      image: '/assets/salford_smart_modular_home.jpg',
-    },
-    {
-      id: '02',
-      badge: 'Vision 2035',
-      title: '5,000 Certified Green Jobs',
-      description:
-        'Building long-term employment corridors across Kerala through technical modular fabrication, renewable supergrid management, and standardized hospitality operations.',
-      image: '/assets/twilight_campus.jpg',
-    },
-    {
-      id: '03',
-      badge: 'Circular Ecology',
-      title: 'Zero On-Site Construction Waste',
-      description:
-        'Factory-controlled steel prefabrication eradicates wet concrete runoff, limits neighborhood disruption, and reduces lifecycle building carbon emissions by over 45%.',
-      image: '/assets/campus_clean.jpg',
-    },
-  ];
+  const [impacts, setImpacts] = useState<CMSImpact[]>(INITIAL_IMPACTS);
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.impacts && Array.isArray(data.impacts) && data.impacts.length > 0) {
+          setImpacts(data.impacts);
+        }
+      })
+      .catch((err) => console.debug('Impact CMS fetch fallback:', err));
+  }, []);
 
   return (
     <section id="impact" className="relative bg-black text-white pt-28 pb-24 border-t border-white/10">

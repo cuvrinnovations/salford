@@ -1,9 +1,17 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { Target, Compass, CheckCircle2 } from 'lucide-react';
+import type { CMSMissionVisionData } from '@/lib/cms-store';
 
-export default function MissionVisionSection() {
-  const missionPillars = [
+const INITIAL_MV: CMSMissionVisionData = {
+  headingNumber: '02.',
+  subtitle: 'Sovereign Purpose • Horizon 2035',
+  intro: 'Salford operates at the intersection of heavy civil infrastructure and automated architectural manufacturing—driven by constitutional cooperative principles.',
+  missionBadge: 'Statutory Mandate • MSCS ACT 2002',
+  missionTitle: 'Our Mission',
+  missionStatement: 'To engineer transformative sovereign-scale infrastructure by uniting ultra-fast 350kW highway city supergrids with precision robotic factory-built modular housing—democratizing access, eliminating travel fatigue, and nurturing an empowering 80% women engineering workforce.',
+  missionPillars: [
     {
       title: 'Decarbonized Corridors',
       desc: 'Deploying standardized 4-acre 350kW EV supergrids along national highway corridors to eliminate transit fatigue and transport emissions.',
@@ -16,12 +24,14 @@ export default function MissionVisionSection() {
       title: 'Cooperative Wealth',
       desc: 'Operating transparently under the Ministry of Cooperation (MSCS Act 2002) to distribute economic dividend directly to citizen members.',
     },
-  ];
-
-  const visionMilestones = [
+  ],
+  visionBadge: 'Horizon 2035 • National Scale',
+  visionTitle: 'Our Vision',
+  visionStatement: "To build a self-sustaining sovereign cooperative ecosystem connecting India's national highway arteries with clean power, rapid turn-key habitat, and broad-based democratic economic dividends by 2035.",
+  visionMilestones: [
     {
       title: '50+ Highway Plazas',
-      desc: 'Interconnecting India’s key transit arteries with standardized emergency medical vertiports, snooze pods, and supercharging hubs.',
+      desc: "Interconnecting India's key transit arteries with standardized emergency medical vertiports, snooze pods, and supercharging hubs.",
     },
     {
       title: '25,000+ Modular Units',
@@ -31,7 +41,22 @@ export default function MissionVisionSection() {
       title: '80% Women Workforce',
       desc: 'Empowering 5,000+ certified women technicians and engineers in precision CNC cutting, robotic welding, and automated assembly by 2035.',
     },
-  ];
+  ],
+};
+
+export default function MissionVisionSection() {
+  const [data, setData] = useState<CMSMissionVisionData>(INITIAL_MV);
+
+  useEffect(() => {
+    fetch('/api/content')
+      .then((res) => res.json())
+      .then((resData) => {
+        if (resData.missionVision) {
+          setData(resData.missionVision);
+        }
+      })
+      .catch((err) => console.debug('Mission/Vision CMS fetch fallback:', err));
+  }, []);
 
   return (
     <section id="vision" className="relative bg-black text-white pt-28 pb-20 border-t border-white/10">
@@ -39,13 +64,13 @@ export default function MissionVisionSection() {
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="section-heading">
-            <span>02.</span> Mission &amp; Vision
+            <span>{data.headingNumber || '02.'}</span> Mission &amp; Vision
           </h2>
           <h3 className="section-subtitle">
-            Sovereign Purpose &bull; Horizon 2035
+            {data.subtitle}
           </h3>
           <p className="font-raleway text-neutral-400 text-sm md:text-base max-w-2xl mx-auto mt-6 text-center leading-relaxed">
-            Salford operates at the intersection of heavy civil infrastructure and automated architectural manufacturing—driven by constitutional cooperative principles.
+            {data.intro}
           </p>
         </div>
 
@@ -59,21 +84,21 @@ export default function MissionVisionSection() {
               <div className="flex items-center space-x-3 mb-6">
                 <Target size={28} className="text-[#ff264a]" />
                 <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
-                  Statutory Mandate &bull; MSCS ACT 2002
+                  {data.missionBadge}
                 </span>
               </div>
 
               <h3 className="font-montserrat text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-4">
-                Our Mission
+                {data.missionTitle}
               </h3>
 
               <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
-                To engineer transformative sovereign-scale infrastructure by uniting ultra-fast 350kW highway city supergrids with precision robotic factory-built modular housing—democratizing access, eliminating travel fatigue, and nurturing an empowering 80% women engineering workforce.
+                {data.missionStatement}
               </p>
 
               {/* Mission Pillars */}
               <div className="space-y-4 border-t border-white/10 pt-6">
-                {missionPillars.map((pillar, index) => (
+                {data.missionPillars.map((pillar, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
                     <div>
@@ -102,21 +127,21 @@ export default function MissionVisionSection() {
               <div className="flex items-center space-x-3 mb-6">
                 <Compass size={28} className="text-[#ff264a]" />
                 <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
-                  National Horizon &bull; Vision 2035
+                  {data.visionBadge}
                 </span>
               </div>
 
               <h3 className="font-montserrat text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-4">
-                Our Vision
+                {data.visionTitle}
               </h3>
 
               <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
-                To establish India&apos;s gold standard for sustainable cooperative urbanism—operating 50+ standardized smart highway city plazas and delivering 25,000+ precision modular dwellings, generating 5,000+ green-collar jobs while achieving net-zero operational status across our entire corridor network.
+                {data.visionStatement}
               </p>
 
               {/* Vision Milestones */}
               <div className="space-y-4 border-t border-white/10 pt-6">
-                {visionMilestones.map((milestone, index) => (
+                {data.visionMilestones.map((milestone, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
                     <div>
@@ -133,8 +158,8 @@ export default function MissionVisionSection() {
             </div>
 
             <div className="the-button-wrapper mt-10 text-center">
-              <a href="#contact" className="the-button">
-                <span>Partner With Us</span>
+              <a href="#impact" className="the-button">
+                <span>Social Impact</span>
               </a>
             </div>
           </div>

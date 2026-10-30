@@ -59,12 +59,65 @@ export interface CMSSiteSettings {
   statusNotice: string;
 }
 
+export interface CMSAboutData {
+  headingNumber: string;
+  subtitle: string;
+  quote: string;
+  quoteAuthor: string;
+  project1Title: string;
+  project1Desc: string;
+  project1LinkText: string;
+  project1LinkHref: string;
+  project2Title: string;
+  project2Desc: string;
+  project2LinkText: string;
+  project2LinkHref: string;
+}
+
+export interface CMSMissionVisionData {
+  headingNumber: string;
+  subtitle: string;
+  intro: string;
+  missionBadge: string;
+  missionTitle: string;
+  missionStatement: string;
+  missionPillars: { title: string; desc: string }[];
+  visionBadge: string;
+  visionTitle: string;
+  visionStatement: string;
+  visionMilestones: { title: string; desc: string }[];
+}
+
+export interface CMSDivision {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  linkText: string;
+  linkHref: string;
+  order: number;
+}
+
+export interface CMSImpact {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  image: string;
+  order: number;
+}
+
 export interface LocalCmsData {
   team: CMSTeamMember[];
   projects: CMSProject[];
   facts: CMSFact[];
   inquiries: CMSContactInquiry[];
   settings: CMSSiteSettings;
+  about: CMSAboutData;
+  missionVision: CMSMissionVisionData;
+  divisions: CMSDivision[];
+  impacts: CMSImpact[];
 }
 
 // Initial fallback dataset
@@ -318,6 +371,117 @@ const INITIAL_DATA: LocalCmsData = {
     phone: '+91 497 270 0000',
     statusNotice: 'Statutory Multi-State Cooperative Society registered under MSCS Act 2002 by the Ministry of Cooperation, Government of India.',
   },
+  about: {
+    headingNumber: '01.',
+    subtitle: 'National Cooperative Enterprise • Reg: MSCS/CR/1691/2026',
+    quote: "Salford Multi-State Housing and Construction Cooperative Society Limited engineers India's next-generation infrastructure—pioneering ultra-fast highway supergrids and precision factory-built modular architecture.",
+    quoteAuthor: '— Salford Central Command • Ministry of Cooperation, Govt. of India',
+    project1Title: 'Project 01 • Highway City',
+    project1Desc: "Standardized 4-acre highway wayside cities engineered along Kerala's National Highway 66 corridor. Providing heavy 350kW DC EV supercharging, executive business boardrooms, rest suites, snooze pods, and rooftop vertiports.",
+    project1LinkText: 'Explore Highway Plazas →',
+    project1LinkHref: '#services',
+    project2Title: 'Project 02 • Modular Homes',
+    project2Desc: 'Next-generation precision steel capsule homes fabricated in climate-controlled robotic factories. Move-in ready in 30 to 60 days with zero on-site waste, engineered by a pioneering 80% women technical workforce.',
+    project2LinkText: 'Explore Modular Architecture →',
+    project2LinkHref: '#services',
+  },
+  missionVision: {
+    headingNumber: '02.',
+    subtitle: 'Sovereign Purpose • Horizon 2035',
+    intro: 'Salford operates at the intersection of heavy civil infrastructure and automated architectural manufacturing—driven by constitutional cooperative principles.',
+    missionBadge: 'Statutory Mandate • MSCS ACT 2002',
+    missionTitle: 'Our Mission',
+    missionStatement: 'To engineer transformative sovereign-scale infrastructure by uniting ultra-fast 350kW highway city supergrids with precision robotic factory-built modular housing—democratizing access, eliminating travel fatigue, and nurturing an empowering 80% women engineering workforce.',
+    missionPillars: [
+      {
+        title: 'Decarbonized Corridors',
+        desc: 'Deploying standardized 4-acre 350kW EV supergrids along national highway corridors to eliminate transit fatigue and transport emissions.',
+      },
+      {
+        title: 'Rapid Precision Living',
+        desc: 'Delivering precision steel capsule homes within 30 to 60 days with zero on-site construction waste and maximum thermal efficiency.',
+      },
+      {
+        title: 'Cooperative Wealth',
+        desc: 'Operating transparently under the Ministry of Cooperation (MSCS Act 2002) to distribute economic dividend directly to citizen members.',
+      },
+    ],
+    visionBadge: 'Horizon 2035 • National Scale',
+    visionTitle: 'Our Vision',
+    visionStatement: "To build a self-sustaining sovereign cooperative ecosystem connecting India's national highway arteries with clean power, rapid turn-key habitat, and broad-based democratic economic dividends by 2035.",
+    visionMilestones: [
+      {
+        title: '50+ Highway Plazas',
+        desc: "Interconnecting India's key transit arteries with standardized emergency medical vertiports, snooze pods, and supercharging hubs.",
+      },
+      {
+        title: '25,000+ Modular Units',
+        desc: 'Scaling industrial prefabrication to provide turn-key, climate-resilient, precision-engineered residential habitat across South Asia.',
+      },
+      {
+        title: '80% Women Workforce',
+        desc: 'Empowering 5,000+ certified women technicians and engineers in precision CNC cutting, robotic welding, and automated assembly by 2035.',
+      },
+    ],
+  },
+  divisions: [
+    {
+      id: '01',
+      title: 'Highway Supergrid Plazas',
+      subtitle: 'Project 01 &bull; 4-Acre Corridor Hubs',
+      description: 'Standardized 4-acre smart wayside cities along the National Highway 66 spine. Delivering 350kW DC ultra-fast electric vehicle supergrids, executive suites, snooze pods, family transit diners, and emergency aerial vertiports.',
+      image: '/assets/ev_charging_hub.jpg',
+      linkText: 'View Infrastructure',
+      linkHref: '#works',
+      order: 1,
+    },
+    {
+      id: '02',
+      title: 'Smart Modular Homes',
+      subtitle: 'Project 02 &bull; Factory Precision Architecture',
+      description: 'Precision-engineered steel capsule homes constructed inside state-of-the-art robotic manufacturing plants. 30 to 60-day rapid delivery, zero on-site construction waste, fully insulated, earthquake resistant, led by an 80% women engineering workforce.',
+      image: '/assets/salford_smart_modular_home.jpg',
+      linkText: 'Explore Modular Models',
+      linkHref: '#works',
+      order: 2,
+    },
+    {
+      id: '03',
+      title: 'NexMile Transit Platform',
+      subtitle: 'Digital Mobility Super-App Ecosystem',
+      description: 'Integrated digital mobility application powering real-time EV charger queuing, snooze pod access, meeting room booking, food pre-ordering, and transparent cooperative member equity verification across all highway nodes.',
+      image: '/assets/meeting_room.jpg',
+      linkText: 'Learn About NexMile',
+      linkHref: '#contact',
+      order: 3,
+    },
+  ],
+  impacts: [
+    {
+      id: '01',
+      badge: 'Workforce Inclusion',
+      title: '80% Women Engineering Workforce',
+      description: 'Pioneering inclusive advanced manufacturing by placing certified women technicians and engineers at the helm of CNC robotic cutting, automated frame assembly, and quality assurance.',
+      image: '/assets/salford_smart_modular_home.jpg',
+      order: 1,
+    },
+    {
+      id: '02',
+      badge: 'Vision 2035',
+      title: '5,000 Certified Green Jobs',
+      description: 'Building long-term employment corridors across Kerala through technical modular fabrication, renewable supergrid management, and standardized hospitality operations.',
+      image: '/assets/twilight_campus.jpg',
+      order: 2,
+    },
+    {
+      id: '03',
+      badge: 'Circular Ecology',
+      title: 'Zero On-Site Construction Waste',
+      description: 'Factory-controlled steel prefabrication eradicates wet concrete runoff, limits neighborhood disruption, and reduces lifecycle building carbon emissions by over 45%.',
+      image: '/assets/campus_clean.jpg',
+      order: 3,
+    },
+  ],
 };
 
 const DATA_FILE_PATH = path.join(process.cwd(), 'data', 'cms-data.json');
@@ -336,7 +500,15 @@ function readLocalData(): LocalCmsData {
   ensureDataFile();
   try {
     const raw = fs.readFileSync(DATA_FILE_PATH, 'utf-8');
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    return {
+      ...INITIAL_DATA,
+      ...parsed,
+      about: parsed.about || INITIAL_DATA.about,
+      missionVision: parsed.missionVision || INITIAL_DATA.missionVision,
+      divisions: parsed.divisions || INITIAL_DATA.divisions,
+      impacts: parsed.impacts || INITIAL_DATA.impacts,
+    };
   } catch {
     return INITIAL_DATA;
   }
@@ -715,4 +887,80 @@ export async function saveSiteSettings(settings: Partial<CMSSiteSettings>): Prom
   data.settings = { ...data.settings, ...settings };
   writeLocalData(data);
   return data.settings;
+}
+
+// ----------------- ABOUT SECTION -----------------
+export async function getAboutData(): Promise<CMSAboutData> {
+  const data = readLocalData();
+  return data.about;
+}
+
+export async function saveAboutData(about: Partial<CMSAboutData>): Promise<CMSAboutData> {
+  const data = readLocalData();
+  data.about = { ...data.about, ...about };
+  writeLocalData(data);
+  return data.about;
+}
+
+// ----------------- MISSION & VISION -----------------
+export async function getMissionVisionData(): Promise<CMSMissionVisionData> {
+  const data = readLocalData();
+  return data.missionVision;
+}
+
+export async function saveMissionVisionData(mv: Partial<CMSMissionVisionData>): Promise<CMSMissionVisionData> {
+  const data = readLocalData();
+  data.missionVision = { ...data.missionVision, ...mv };
+  writeLocalData(data);
+  return data.missionVision;
+}
+
+// ----------------- DIVISIONS -----------------
+export async function getDivisions(): Promise<CMSDivision[]> {
+  const data = readLocalData();
+  return data.divisions.sort((a, b) => a.order - b.order);
+}
+
+export async function saveDivision(division: CMSDivision): Promise<CMSDivision> {
+  const data = readLocalData();
+  const idx = data.divisions.findIndex((d) => d.id === division.id);
+  if (idx >= 0) {
+    data.divisions[idx] = division;
+  } else {
+    data.divisions.push(division);
+  }
+  writeLocalData(data);
+  return division;
+}
+
+export async function deleteDivision(id: string): Promise<boolean> {
+  const data = readLocalData();
+  data.divisions = data.divisions.filter((d) => d.id !== id);
+  writeLocalData(data);
+  return true;
+}
+
+// ----------------- IMPACT SECTION -----------------
+export async function getImpacts(): Promise<CMSImpact[]> {
+  const data = readLocalData();
+  return data.impacts.sort((a, b) => a.order - b.order);
+}
+
+export async function saveImpact(impact: CMSImpact): Promise<CMSImpact> {
+  const data = readLocalData();
+  const idx = data.impacts.findIndex((i) => i.id === impact.id);
+  if (idx >= 0) {
+    data.impacts[idx] = impact;
+  } else {
+    data.impacts.push(impact);
+  }
+  writeLocalData(data);
+  return impact;
+}
+
+export async function deleteImpact(id: string): Promise<boolean> {
+  const data = readLocalData();
+  data.impacts = data.impacts.filter((i) => i.id !== id);
+  writeLocalData(data);
+  return true;
 }
