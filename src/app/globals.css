@@ -850,6 +850,30 @@ h2.section-subtitle {
   background: #ff4d6d;
 }
 
+/* Custom Chat Scrollbar */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #ff264a rgba(255, 255, 255, 0.1);
+  overscroll-behavior: contain;
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #ff264a;
+  border-radius: 4px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ff4d6d;
+}
+
 /* ==========================================================================
    UNIVERSAL INTERACTIVE ANCHOR & BUTTON HOVER STYLING
    ========================================================================== */

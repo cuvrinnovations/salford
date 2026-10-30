@@ -42,15 +42,27 @@ export default function ChatBot() {
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom
+  // Auto-scroll to bottom inside the chat container
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTo({
+        top: messagesContainerRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    } else {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   useEffect(() => {
     if (isOpen) {
-      scrollToBottom();
+      // Small timeout to ensure DOM layout has rendered
+      const timer = setTimeout(() => {
+        scrollToBottom();
+      }, 50);
+      return () => clearTimeout(timer);
     }
   }, [messages, isOpen]);
 
@@ -137,12 +149,15 @@ export default function ChatBot() {
 
       {/* Floating Chat Drawer */}
       {isOpen && (
-        <div className="fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[410px] h-[580px] max-h-[85vh] bg-[#0c0c0c] border border-white/20 shadow-2xl shadow-black flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-300">
+        <div
+          data-lenis-prevent
+          className="fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[410px] h-[580px] max-h-[85vh] bg-[#0c0c0c] border border-white/20 shadow-2xl shadow-black flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-300"
+        >
           {/* Top Decorative Border Accent */}
           <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#ff264a] to-transparent" />
 
           {/* Chat Window Header */}
-          <div className="p-4 bg-black/90 border-b border-white/10 flex items-center justify-between">
+          <div className="p-4 bg-black/90 border-b border-white/10 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               <div className="relative w-8 h-8 rounded-full border border-white/20 p-1 bg-[#141414] flex items-center justify-center shrink-0">
                 <Image
@@ -175,8 +190,14 @@ export default function ChatBot() {
             </button>
           </div>
 
-          {/* Chat Messages Area */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-4 font-raleway text-xs text-neutral-200">
+          {/* Chat Messages Area (Isolated smooth scrolling with Lenis bypass) */}
+          <div
+            ref={messagesContainerRef}
+            data-lenis-prevent
+            onWheel={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            className="flex-1 min-h-0 p-4 overflow-y-auto space-y-4 font-raleway text-xs text-neutral-200 chat-scroll overscroll-contain select-text"
+          >
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -209,7 +230,11 @@ export default function ChatBot() {
           </div>
 
           {/* Quick Starter Chips */}
-          <div className="px-4 py-2 bg-black/60 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar">
+          <div
+            data-lenis-prevent
+            onWheel={(e) => e.stopPropagation()}
+            className="px-4 py-2 bg-black/60 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0"
+          >
             {STARTER_PROMPTS.map((prompt, idx) => (
               <button
                 key={idx}
@@ -223,7 +248,7 @@ export default function ChatBot() {
           </div>
 
           {/* Message Input Box */}
-          <div className="p-3 bg-black border-t border-white/10">
+          <div className="p-3 bg-black border-t border-white/10 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
