@@ -124,34 +124,37 @@ export default function ChatBot() {
 
   return (
     <>
-      {/* Floating Launcher Button */}
+      {/* Floating Launcher Button (High Visibility with 44px Mascot Avatar) */}
       <div className="fixed bottom-6 right-6 z-40">
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-2.5 bg-black/90 backdrop-blur-md border border-[#ff264a] text-white shadow-2xl hover:bg-[#ff264a] transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
+            className="group relative flex items-center gap-3 pl-2 pr-5 py-2 bg-[#0c0c0c]/95 backdrop-blur-md border-2 border-[#ff264a] text-white shadow-[0_4px_25px_rgba(255,38,74,0.4)] hover:shadow-[0_8px_35px_rgba(255,38,74,0.65)] hover:border-white transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
             aria-label="Open Salford AI Assistant"
           >
-            {/* Pulsing ring indicator */}
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff264a] group-hover:bg-white opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff264a] group-hover:bg-white" />
-            </span>
-
-            {/* Option 3 Mascot Badge */}
-            <div className="relative w-6 h-6 rounded-full overflow-hidden border border-[#ff264a]/60 group-hover:border-white shadow-sm shrink-0">
+            {/* High-Visibility Mascot Avatar */}
+            <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#ff264a] group-hover:border-white shadow-md shadow-[#ff264a]/30 shrink-0 bg-[#161616]">
               <Image
                 src="/assets/salford_icon_badge.jpg"
-                alt="Salford AI Mascot Badge"
-                width={24}
-                height={24}
+                alt="Salford AI Assistant"
+                width={44}
+                height={44}
+                priority
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
               />
+              {/* Online Green Indicator Dot */}
+              <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-black" />
             </div>
 
-            <span className="font-montserrat text-xs uppercase tracking-widest font-bold hidden sm:inline">
-              Salford AI
-            </span>
+            {/* Label Text */}
+            <div className="flex flex-col text-left">
+              <span className="font-montserrat text-xs uppercase tracking-widest font-extrabold text-white">
+                Salford AI
+              </span>
+              <span className="text-[9px] font-mono text-[#ff264a] tracking-wider font-semibold">
+                Online • സഹായത്തിന്
+              </span>
+            </div>
           </button>
         )}
       </div>
@@ -165,26 +168,27 @@ export default function ChatBot() {
           {/* Top Decorative Border Accent */}
           <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#ff264a] to-transparent" />
 
-          {/* Chat Window Header */}
-          <div className="p-4 bg-black/90 border-b border-white/10 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="relative w-9 h-9 rounded-xl border border-[#ff264a]/50 p-0.5 bg-[#141414] shadow-md shadow-[#ff264a]/20 flex items-center justify-center shrink-0 overflow-hidden">
+          {/* Chat Window Header (Prominent 48px Mascot Squircle) */}
+          <div className="p-4 bg-black/95 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div className="flex items-center gap-3.5">
+              <div className="relative w-12 h-12 rounded-2xl border-2 border-[#ff264a] p-0.5 bg-[#141414] shadow-lg shadow-[#ff264a]/30 flex items-center justify-center shrink-0 overflow-hidden">
                 <Image
                   src="/assets/salford_icon_badge.jpg"
                   alt="Salford AI Assistant"
-                  width={36}
-                  height={36}
-                  className="w-full h-full object-cover rounded-lg"
+                  width={48}
+                  height={48}
+                  priority
+                  className="w-full h-full object-cover rounded-xl"
                 />
               </div>
               <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-montserrat text-xs font-black uppercase tracking-tight text-white">
+                <div className="flex items-center gap-2">
+                  <span className="font-montserrat text-sm font-black uppercase tracking-tight text-white">
                     Salford AI Assistant
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 </div>
-                <div className="text-[9px] font-mono text-[#ff264a] uppercase tracking-wider">
+                <div className="text-[10px] font-mono text-[#ff264a] uppercase tracking-wider font-semibold">
                   Govt. of India • MSCS/CR/1691/2026
                 </div>
               </div>
@@ -213,12 +217,12 @@ export default function ChatBot() {
                 className={`flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start items-start'}`}
               >
                 {msg.role === 'assistant' && (
-                  <div className="w-6 h-6 rounded-md overflow-hidden border border-[#ff264a]/40 bg-[#161616] shrink-0 mt-0.5 shadow-sm">
+                  <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff264a]/70 bg-[#161616] shrink-0 mt-0.5 shadow-md shadow-[#ff264a]/20">
                     <Image
                       src="/assets/salford_icon_badge.jpg"
                       alt="Salford AI"
-                      width={24}
-                      height={24}
+                      width={32}
+                      height={32}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -242,12 +246,12 @@ export default function ChatBot() {
 
             {isTyping && (
               <div className="flex gap-2.5 items-center">
-                <div className="w-6 h-6 rounded-md overflow-hidden border border-[#ff264a]/40 bg-[#161616] shrink-0 shadow-sm">
+                <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff264a]/70 bg-[#161616] shrink-0 shadow-md shadow-[#ff264a]/20">
                   <Image
                     src="/assets/salford_icon_badge.jpg"
                     alt="Salford AI"
-                    width={24}
-                    height={24}
+                    width={32}
+                    height={32}
                     className="w-full h-full object-cover"
                   />
                 </div>
