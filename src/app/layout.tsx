@@ -28,7 +28,8 @@ export const metadata: Metadata = {
     '80% Women Engineering Workforce',
     'Zero Waste Construction India',
     'Kerala EV Corridor Supergrid',
-    'Kochi Multi-State Cooperative'
+    'Kochi Multi-State Cooperative',
+    'Kannur Multi-State Cooperative'
   ],
   authors: [{ name: 'Salford Multi-State Housing & Construction Cooperative Society Limited' }],
   creator: 'Salford Multi-State Cooperative Society Limited',
@@ -82,9 +83,9 @@ export const metadata: Metadata = {
   },
   other: {
     'geo.region': 'IN-KL',
-    'geo.placename': 'Kochi, Kerala, India',
-    'geo.position': '9.9312;76.2673',
-    'ICBM': '9.9312, 76.2673',
+    'geo.placename': 'Kannur, Kerala, India',
+    'geo.position': '11.8745;75.3704',
+    'ICBM': '11.8745, 75.3704',
   },
 };
 
@@ -109,14 +110,14 @@ export default function RootLayout({
           'A statutory national multi-state cooperative society registered under the MSCS Act 2002 by the Ministry of Cooperation, Government of India. Engineering standardized 4-acre highway city supergrids on NH-66 and robotic factory-built smart modular homes.',
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Kochi',
+          addressLocality: 'Kannur',
           addressRegion: 'Kerala',
           addressCountry: 'IN',
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 9.9312,
-          longitude: 76.2673,
+          latitude: 11.8745,
+          longitude: 75.3704,
         },
         department: [
           {

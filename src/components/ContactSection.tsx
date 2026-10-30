@@ -32,7 +32,7 @@ export default function ContactSection() {
             Reg. No: MSCS/CR/1691/2026 &bull; Ministry of Cooperation, Govt. of India
           </p>
           <p className="text-neutral-400 text-xs">
-            Corporate HQ: New Delhi &bull; Southern Operations Command: Kochi, Kerala
+            Kannur, Kerala
           </p>
         </div>
 
