@@ -129,16 +129,25 @@ export default function ChatBot() {
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-2.5 px-4 py-3 bg-black border border-[#ff264a] text-white shadow-2xl hover:bg-[#ff264a] transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
+            className="group relative flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-2.5 bg-black/90 backdrop-blur-md border border-[#ff264a] text-white shadow-2xl hover:bg-[#ff264a] transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
             aria-label="Open Salford AI Assistant"
           >
             {/* Pulsing ring indicator */}
-            <span className="relative flex h-2.5 w-2.5">
+            <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff264a] group-hover:bg-white opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff264a] group-hover:bg-white" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff264a] group-hover:bg-white" />
             </span>
 
-            <MessageSquare size={18} className="text-[#ff264a] group-hover:text-white transition-colors" />
+            {/* Option 3 Mascot Badge */}
+            <div className="relative w-6 h-6 rounded-full overflow-hidden border border-[#ff264a]/60 group-hover:border-white shadow-sm shrink-0">
+              <Image
+                src="/assets/salford_icon_badge.jpg"
+                alt="Salford AI Mascot Badge"
+                width={24}
+                height={24}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              />
+            </div>
 
             <span className="font-montserrat text-xs uppercase tracking-widest font-bold hidden sm:inline">
               Salford AI
@@ -159,13 +168,13 @@ export default function ChatBot() {
           {/* Chat Window Header */}
           <div className="p-4 bg-black/90 border-b border-white/10 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
-              <div className="relative w-8 h-8 rounded-full border border-white/20 p-1 bg-[#141414] flex items-center justify-center shrink-0">
+              <div className="relative w-9 h-9 rounded-xl border border-[#ff264a]/50 p-0.5 bg-[#141414] shadow-md shadow-[#ff264a]/20 flex items-center justify-center shrink-0 overflow-hidden">
                 <Image
-                  src="/assets/salford_logo_official_seal.png"
-                  alt="Salford Seal"
-                  width={24}
-                  height={24}
-                  className="object-contain"
+                  src="/assets/salford_icon_badge.jpg"
+                  alt="Salford AI Assistant"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-cover rounded-lg"
                 />
               </div>
               <div>
@@ -201,28 +210,52 @@ export default function ChatBot() {
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
+                className={`flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start items-start'}`}
               >
-                <div
-                  className={`max-w-[85%] p-3.5 leading-relaxed rounded ${
-                    msg.role === 'user'
-                      ? 'bg-[#ff264a] text-white font-medium'
-                      : 'bg-[#161616] border border-white/10 text-neutral-200 shadow-md whitespace-pre-wrap'
-                  }`}
-                >
-                  {msg.content}
+                {msg.role === 'assistant' && (
+                  <div className="w-6 h-6 rounded-md overflow-hidden border border-[#ff264a]/40 bg-[#161616] shrink-0 mt-0.5 shadow-sm">
+                    <Image
+                      src="/assets/salford_icon_badge.jpg"
+                      alt="Salford AI"
+                      width={24}
+                      height={24}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                <div className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
+                  <div
+                    className={`max-w-[85%] p-3.5 leading-relaxed rounded ${
+                      msg.role === 'user'
+                        ? 'bg-[#ff264a] text-white font-medium'
+                        : 'bg-[#161616] border border-white/10 text-neutral-200 shadow-md whitespace-pre-wrap'
+                    }`}
+                  >
+                    {msg.content}
+                  </div>
+                  <span className="text-[9px] text-neutral-500 font-mono mt-1 px-1">
+                    {msg.timestamp}
+                  </span>
                 </div>
-                <span className="text-[9px] text-neutral-500 font-mono mt-1 px-1">
-                  {msg.timestamp}
-                </span>
               </div>
             ))}
 
             {isTyping && (
-              <div className="flex items-center gap-2 p-3 bg-[#161616] border border-white/10 w-24 rounded">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.2s]" />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.4s]" />
+              <div className="flex gap-2.5 items-center">
+                <div className="w-6 h-6 rounded-md overflow-hidden border border-[#ff264a]/40 bg-[#161616] shrink-0 shadow-sm">
+                  <Image
+                    src="/assets/salford_icon_badge.jpg"
+                    alt="Salford AI"
+                    width={24}
+                    height={24}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex items-center gap-1.5 p-3 bg-[#161616] border border-white/10 w-20 rounded">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.4s]" />
+                </div>
               </div>
             )}
 
