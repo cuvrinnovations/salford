@@ -23,8 +23,6 @@ import {
   Loader2,
   Shield,
   Layers,
-  Database,
-  Cloud,
   FileText,
   Target,
   Sparkles,
@@ -47,10 +45,6 @@ export default function AdminDashboardPage() {
 
   // Authentication State
   const [currentUser, setCurrentUser] = useState<{ name: string; email: string } | null>(null);
-  const [infraStatus, setInfraStatus] = useState<{ hasDatabaseUrl: boolean; isS3Configured: boolean }>({
-    hasDatabaseUrl: false,
-    isS3Configured: false,
-  });
 
   type TabType =
     | 'overview'
@@ -61,8 +55,7 @@ export default function AdminDashboardPage() {
     | 'impact'
     | 'team'
     | 'facts'
-    | 'inquiries'
-    | 'settings';
+    | 'inquiries';
 
   const [activeTab, setActiveTab] = useState<TabType>('overview');
   const [loading, setLoading] = useState(true);
@@ -140,7 +133,6 @@ export default function AdminDashboardPage() {
         }
         const meData = await meRes.json();
         setCurrentUser(meData.user);
-        setInfraStatus(meData.infrastructure);
 
         // Fetch all sections in parallel via the unified /api/content endpoint
         const contentRes = await fetch('/api/content');
@@ -544,12 +536,13 @@ export default function AdminDashboardPage() {
         {/* Brand Banner */}
         <div className="p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="relative w-9 h-9 rounded-full border border-white/20 p-1 bg-[#161616] flex items-center justify-center shrink-0">
+            <div className="relative w-10 h-10 rounded-full border border-white/20 p-1 bg-black flex items-center justify-center shrink-0 shadow-sm shadow-[#ff264a]/30">
               <Image
-                src="/assets/salford_logo_official_seal.png"
-                alt="Salford Seal"
-                width={28}
-                height={28}
+                src="/assets/salford_logo_emblem.png"
+                alt="Salford Logo"
+                width={32}
+                height={32}
+                priority
                 className="object-contain"
               />
             </div>
@@ -557,8 +550,8 @@ export default function AdminDashboardPage() {
               <div className="font-montserrat text-sm font-black uppercase tracking-tight text-white">
                 Salford Admin
               </div>
-              <div className="text-[9px] font-mono text-[#ff264a] tracking-wider uppercase">
-                MSCS Act 2002
+              <div className="text-[9px] font-mono text-[#ff264a] tracking-wider uppercase font-semibold">
+                MSCS / CR / 1691 / 2026
               </div>
             </div>
           </div>
@@ -709,17 +702,6 @@ export default function AdminDashboardPage() {
             )}
           </button>
 
-          <button
-            onClick={() => setActiveTab('settings')}
-            className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
-              activeTab === 'settings'
-                ? 'bg-[#ff264a] text-white font-bold'
-                : 'text-neutral-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <Settings size={15} />
-            <span>AWS Infrastructure</span>
-          </button>
         </nav>
 
         {/* Footer Actions */}
@@ -759,7 +741,6 @@ export default function AdminDashboardPage() {
               {activeTab === 'team' && '06. Executive Leadership Profiles'}
               {activeTab === 'facts' && '07. Core Metrics & Fact Counters'}
               {activeTab === 'inquiries' && 'Public Transmissions & Leads'}
-              {activeTab === 'settings' && 'AWS Infrastructure & Variables'}
             </h1>
             <p className="font-raleway text-neutral-400 text-xs mt-1">
               Active Administrator: <span className="text-white font-medium">{currentUser?.name || 'Salford Secretariat'}</span> ({currentUser?.email})
@@ -1814,70 +1795,6 @@ export default function AdminDashboardPage() {
                 </table>
               </div>
             )}
-          </div>
-        )}
-
-        {/* ================= TAB: SETTINGS & AWS ================= */}
-        {activeTab === 'settings' && (
-          <div className="max-w-3xl space-y-8">
-            <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
-              <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
-                AWS Amplify Architecture Status
-              </h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 bg-black/60 border border-white/10 flex items-start gap-3">
-                  <Database size={20} className={infraStatus.hasDatabaseUrl ? 'text-emerald-400' : 'text-amber-400'} />
-                  <div>
-                    <div className="font-montserrat text-xs font-bold uppercase text-white">
-                      PostgreSQL Connection
-                    </div>
-                    <div className="text-[11px] font-raleway text-neutral-400 mt-1">
-                      {infraStatus.hasDatabaseUrl ? (
-                        <span className="text-emerald-400">Connected via DATABASE_URL</span>
-                      ) : (
-                        <span className="text-amber-400">Local JSON Store (Add DATABASE_URL to AWS Amplify)</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="p-4 bg-black/60 border border-white/10 flex items-start gap-3">
-                  <Cloud size={20} className={infraStatus.isS3Configured ? 'text-emerald-400' : 'text-neutral-500'} />
-                  <div>
-                    <div className="font-montserrat text-xs font-bold uppercase text-white">
-                      Amazon S3 Media Storage
-                    </div>
-                    <div className="text-[11px] font-raleway text-neutral-400 mt-1">
-                      {infraStatus.isS3Configured ? (
-                        <span className="text-emerald-400">S3 Bucket Configured</span>
-                      ) : (
-                        <span className="text-neutral-400">Local Uploads (/public/uploads)</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
-              <h3 className="font-montserrat text-sm font-bold uppercase tracking-wider text-white">
-                AWS Amplify Environment Variables
-              </h3>
-              <p className="font-raleway text-xs text-neutral-400 leading-relaxed">
-                To connect your PostgreSQL database and Amazon S3 bucket on AWS Amplify, add these variables in your <strong>AWS Amplify Console &rarr; Hosting &rarr; Environment Variables</strong>:
-              </p>
-
-              <div className="bg-black/80 border border-white/10 p-4 font-mono text-xs text-neutral-300 space-y-2 overflow-x-auto">
-                <p><span className="text-[#ff264a]">DATABASE_URL</span>=&quot;postgresql://user:pass@ep-xyz.ap-south-1.aws.neon.tech/salford?sslmode=require&quot;</p>
-                <p><span className="text-[#ff264a]">AWS_S3_BUCKET</span>=&quot;salford-cooperative-media&quot;</p>
-                <p><span className="text-[#ff264a]">AWS_REGION</span>=&quot;ap-south-1&quot;</p>
-                <p><span className="text-[#ff264a]">AWS_ACCESS_KEY_ID</span>=&quot;AKIA...&quot;</p>
-                <p><span className="text-[#ff264a]">AWS_SECRET_ACCESS_KEY</span>=&quot;...&quot;</p>
-                <p><span className="text-[#ff264a]">ADMIN_EMAIL</span>=&quot;admin@salfordcooperative.com&quot;</p>
-                <p><span className="text-[#ff264a]">ADMIN_PASSWORD</span>=&quot;YourCustomPasswordHere&quot;</p>
-              </div>
-            </div>
           </div>
         )}
 

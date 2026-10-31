@@ -7,8 +7,8 @@ import { ShieldCheck, Lock, Mail, ArrowRight, AlertCircle, Loader2 } from 'lucid
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@salfordcooperative.com');
-  const [password, setPassword] = useState('Salford@2026!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,12 +49,13 @@ export default function AdminLoginPage() {
         {/* Header Branding */}
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
-            <div className="relative w-16 h-16 rounded-full border border-white/20 p-2 bg-[#121212] flex items-center justify-center shadow-lg shadow-black">
+            <div className="relative w-20 h-20 rounded-full border border-white/20 p-2 bg-[#121212] flex items-center justify-center shadow-lg shadow-black">
               <Image
-                src="/assets/salford_logo_official_seal.png"
+                src="/assets/salford_logo_emblem.png"
                 alt="Salford Crest"
-                width={48}
-                height={48}
+                width={64}
+                height={64}
+                priority
                 className="object-contain"
               />
             </div>
@@ -99,7 +100,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder="admin@salfordcooperative.com"
+                  placeholder="Enter administrator email"
                   className="w-full bg-black/60 border border-white/15 pl-10 pr-3 py-2.5 text-white text-sm font-raleway focus:outline-none focus:border-[#ff264a] transition-colors"
                 />
               </div>
@@ -118,7 +119,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  placeholder="••••••••••••"
+                  placeholder="Enter master password"
                   className="w-full bg-black/60 border border-white/15 pl-10 pr-3 py-2.5 text-white text-sm font-raleway focus:outline-none focus:border-[#ff264a] transition-colors"
                 />
               </div>
