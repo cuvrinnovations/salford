@@ -41,8 +41,8 @@ export default function ChatBot() {
   const { language, t } = useLanguage();
 
   const initialGreeting = language === 'ml'
-    ? 'നമസ്കാരം! ഭാരത സർക്കാരിന്റെ സഹകരണ മന്ത്രാലയത്തിന് കീഴിൽ (MSCS Act 2002, Reg: MSCS/CR/1691/2026) രജിസ്റ്റർ ചെയ്ത **സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡിന്റെ** ഔദ്യോഗിക AI അസിസ്റ്റന്റിലേക്ക് സ്വാഗതം.\n\nഞങ്ങളുടെ എൻ.എച്ച്-66 ഹൈവേ സിറ്റികൾ, സ്മാർട്ട് മോഡുലാർ വീടുകൾ, ഭരണസമിതി നേതൃത്വം എന്നിവയെക്കുറിച്ച് താങ്കൾക്ക് ചോദിക്കാവുന്നതാണ്.'
-    : 'Greetings. I am the official AI Assistant for **Salford Multi-State Housing and Construction Cooperative Society Limited** (Ministry of Cooperation, Govt. of India • Reg: MSCS/CR/1691/2026).\n\nHow may I assist your inquiry regarding our NH-66 Highway Cities, Smart Modular Homes, or Cooperative Leadership today? (മലയാളത്തിലും ചോദിക്കാവുന്നതാണ്)';
+    ? 'നമസ്കാരം! ഞാൻ ആൽഫി (Alfie), ഭാരത സർക്കാരിന്റെ സഹകരണ മന്ത്രാലയത്തിന് കീഴിൽ (MSCS Act 2002, Reg: MSCS/CR/1691/2026) രജിസ്റ്റർ ചെയ്ത **സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡിന്റെ** ഔദ്യോഗിക AI അസിസ്റ്റന്റിലേക്ക് സ്വാഗതം.\n\nഞങ്ങളുടെ എൻ.എച്ച്-66 ഹൈവേ സിറ്റികൾ, സ്മാർട്ട് മോഡുലാർ വീടുകൾ, ഭരണസമിതി നേതൃത്വം എന്നിവയെക്കുറിച്ച് താങ്കൾക്ക് ചോദിക്കാവുന്നതാണ്.'
+    : 'Greetings! I am Alfie, the official AI Assistant for **Salford Multi-State Housing and Construction Cooperative Society Limited** (Ministry of Cooperation, Govt. of India • Reg: MSCS/CR/1691/2026).\n\nHow may I assist your inquiry regarding our NH-66 Highway Cities, Smart Modular Homes, or Cooperative Leadership today? (മലയാളത്തിലും ചോദിക്കാവുന്നതാണ്)';
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -164,13 +164,13 @@ export default function ChatBot() {
           <button
             onClick={() => setIsOpen(true)}
             className="group relative flex items-center gap-3 pl-2 pr-5 py-2 bg-white text-neutral-900 border-2 border-[#ff264a] shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_12px_40px_rgba(255,38,74,0.45)] transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
-            aria-label="Open Salford AI Assistant"
+            aria-label="Open Salford AI Assistant (Alfie)"
           >
-            {/* High-Visibility Mascot Avatar */}
+            {/* High-Visibility Mascot Avatar (Alfie) */}
             <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#ff264a] shadow-md shadow-[#ff264a]/30 shrink-0 bg-neutral-100">
               <Image
-                src="/assets/salford_icon_badge.jpg"
-                alt="Salford AI Assistant"
+                src="/assets/salford_alfie.jpg"
+                alt="Alfie - Salford AI Assistant"
                 width={44}
                 height={44}
                 priority
@@ -183,7 +183,7 @@ export default function ChatBot() {
             {/* Label Text */}
             <div className="flex flex-col text-left">
               <span className="font-montserrat text-xs uppercase tracking-widest font-black text-neutral-900">
-                {language === 'ml' ? 'സാൽഫോർഡ് AI' : 'Salford AI'}
+                {language === 'ml' ? 'ആൽഫി • സാൽഫോർഡ് AI' : 'Alfie • Salford AI'}
               </span>
               <span className="text-[9px] font-mono text-[#ff264a] tracking-wider font-bold">
                 {language === 'ml' ? 'ഓൺലൈൻ • സഹായത്തിന്' : 'Online • Assistant'}
@@ -207,8 +207,8 @@ export default function ChatBot() {
             <div className="flex items-center gap-3.5">
               <div className="relative w-12 h-12 rounded-2xl border-2 border-[#ff264a] p-0.5 bg-neutral-50 shadow-md shadow-[#ff264a]/20 flex items-center justify-center shrink-0 overflow-hidden">
                 <Image
-                  src="/assets/salford_icon_badge.jpg"
-                  alt="Salford AI Assistant"
+                  src="/assets/salford_alfie.jpg"
+                  alt="Alfie - Salford AI Assistant"
                   width={48}
                   height={48}
                   priority
@@ -218,7 +218,7 @@ export default function ChatBot() {
               <div>
                 <div className="flex items-center gap-2">
                   <span className="font-montserrat text-sm font-black uppercase tracking-tight text-neutral-900">
-                    {language === 'ml' ? 'സാൽഫോർഡ് AI അസിസ്റ്റന്റ്' : 'Salford AI Assistant'}
+                    {language === 'ml' ? 'ആൽഫി • സാൽഫോർഡ് AI' : 'Alfie • Salford AI'}
                   </span>
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </div>
@@ -253,8 +253,8 @@ export default function ChatBot() {
                 {msg.role === 'assistant' && (
                   <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff264a]/70 bg-white shrink-0 mt-0.5 shadow-xs">
                     <Image
-                      src="/assets/salford_icon_badge.jpg"
-                      alt="Salford AI"
+                      src="/assets/salford_alfie.jpg"
+                      alt="Alfie"
                       width={32}
                       height={32}
                       className="w-full h-full object-cover"
@@ -282,8 +282,8 @@ export default function ChatBot() {
               <div className="flex gap-2.5 items-center">
                 <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff264a]/70 bg-white shrink-0 shadow-xs">
                   <Image
-                    src="/assets/salford_icon_badge.jpg"
-                    alt="Salford AI"
+                    src="/assets/salford_alfie.jpg"
+                    alt="Alfie"
                     width={32}
                     height={32}
                     className="w-full h-full object-cover"

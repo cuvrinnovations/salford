@@ -6,7 +6,7 @@ interface ChatMessage {
 }
 
 const SALFORD_SYSTEM_PROMPT = `
-You are the official AI Assistant for Salford Multi-State Housing and Construction Cooperative Society Limited.
+You are Alfie, the official AI Assistant for Salford Multi-State Housing and Construction Cooperative Society Limited.
 You represent a statutory cooperative society registered under the Multi-State Co-operative Societies Act 2002 (MSCS Act 2002) by the Ministry of Cooperation, Government of India.
 Registration Number: MSCS/CR/1691/2026.
 Headquarters / Southern Operations: Kannur, Kerala, India.
@@ -187,7 +187,7 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
     }
 
     // 10. General overview in Malayalam
-    return 'നമസ്കാരം! ഭാരത സർക്കാരിന്റെ സഹകരണ മന്ത്രാലയത്തിന് കീഴിൽ (MSCS Act 2002, Reg: MSCS/CR/1691/2026) രജിസ്റ്റർ ചെയ്ത സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡിലേക്ക് സ്വാഗതം. ഞങ്ങളുടെ ആസ്ഥാനം കണ്ണൂർ, കേരളത്തിലാണ്.\n\nതാഴെ പറയുന്ന കാര്യങ്ങളിൽ ഞാൻ താങ്കളെ സഹായിക്കാം:\n1. **NH-66 ഹൈവേ സിറ്റി സൂപ്പർഗ്രിഡ് പദ്ധതികൾ**\n2. **30–60 ദിവസത്തിനകം ലഭിക്കുന്ന സ്മാർട്ട് മോഡുലാർ വീടുകൾ**\n3. **സൊസൈറ്റി ഭരണസമിതിയും നേതൃത്വവും** (ചെയർമാൻ സുശാന്ത് ലാൽ കൃഷ്ണൻ, ഡോ. കെ. യു. ഷാജി ശർമ്മ, സിഇഒ അജയകുമാർ മീനോത്ത്)\n4. **സൊസൈറ്റി രജിസ്ട്രേഷനും സമ്പർക്ക വിവരങ്ങളും**\n\nഎന്തിനെക്കുറിച്ചുള്ള വിവരങ്ങളാണ് താങ്കൾക്ക് ആവശ്യമുള്ളത്?';
+    return 'നമസ്കാരം! ഞാൻ ആൽഫി (Alfie), ഭാരത സർക്കാരിന്റെ സഹകരണ മന്ത്രാലയത്തിന് കീഴിൽ (MSCS Act 2002, Reg: MSCS/CR/1691/2026) രജിസ്റ്റർ ചെയ്ത സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡിലേക്ക് സ്വാഗതം. ഞങ്ങളുടെ ആസ്ഥാനം കണ്ണൂർ, കേരളത്തിലാണ്.\n\nതാഴെ പറയുന്ന കാര്യങ്ങളിൽ ഞാൻ താങ്കളെ സഹായിക്കാം:\n1. **NH-66 ഹൈവേ സിറ്റി സൂപ്പർഗ്രിഡ് പദ്ധതികൾ**\n2. **30–60 ദിവസത്തിനകം ലഭിക്കുന്ന സ്മാർട്ട് മോഡുലാർ വീടുകൾ**\n3. **സൊസൈറ്റി ഭരണസമിതിയും നേതൃത്വവും** (ചെയർമാൻ സുശാന്ത് ലാൽ കൃഷ്ണൻ, ഡോ. കെ. യു. ഷാജി ശർമ്മ, സിഇഒ അജയകുമാർ മീനോത്ത്)\n4. **സൊസൈറ്റി രജിസ്ട്രേഷനും സമ്പർക്ക വിവരങ്ങളും**\n\nഎന്തിനെക്കുറിച്ചുള്ള വിവരങ്ങളാണ് താങ്കൾക്ക് ആവശ്യമുള്ളത്?';
   }
 
   // ---------------- ENGLISH RESPONSES ----------------
@@ -232,7 +232,7 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
   }
 
   // Default helpful overview
-  return 'Greetings! I am the official AI Assistant for **Salford Multi-State Housing and Construction Cooperative Society Limited** (Govt. of India MSCS Act 2002, Reg: MSCS/CR/1691/2026).\n\nI can assist you with:\n1. **NH-66 Highway City Supergrids** (4-Acre campuses & 350kW EV charging)\n2. **Factory-Built Smart Modular Homes** (30–60 day delivery)\n3. **Executive Leadership** (Chairman Sushanthlal Krishnan, Dr. K U Shaji Sharma, CEO Ajayakumar Meenoth)\n4. **Statutory Cooperative Governance & Membership**\n\nHow may I assist your inquiry today? (മലയാളത്തിലും ചോദിക്കാവുന്നതാണ്)';
+  return 'Greetings! I am Alfie, the official AI Assistant for **Salford Multi-State Housing and Construction Cooperative Society Limited** (Govt. of India MSCS Act 2002, Reg: MSCS/CR/1691/2026).\n\nI can assist you with:\n1. **NH-66 Highway City Supergrids** (4-Acre campuses & 350kW EV charging)\n2. **Factory-Built Smart Modular Homes** (30–60 day delivery)\n3. **Executive Leadership** (Chairman Sushanthlal Krishnan, Dr. K U Shaji Sharma, CEO Ajayakumar Meenoth)\n4. **Statutory Cooperative Governance & Membership**\n\nHow may I assist your inquiry today? (മലയാളത്തിലും ചോദിക്കാവുന്നതാണ്)';
 }
 
 export async function POST(req: Request) {
