@@ -63,11 +63,11 @@ export default function Navbar() {
           : 'bg-transparent py-6'
       }`}
     >
-      <nav className="relative max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-        {/* Mobile Brand: Logo Emblem + Font Text */}
+      <nav className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between">
+        {/* Mobile / Tablet Brand */}
         <Link
           href="#home"
-          className="md:hidden flex items-center space-x-2.5 transition-opacity hover:opacity-85"
+          className="lg:hidden flex items-center space-x-2.5 transition-opacity hover:opacity-85"
         >
           <div className="relative w-8 h-8 flex-shrink-0">
             <Image
@@ -83,45 +83,43 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Mobile Right Controls: Language & Theme Switcher & Hamburger */}
-        <div className="md:hidden flex items-center space-x-2">
+        {/* Mobile / Tablet Right Controls */}
+        <div className="lg:hidden flex items-center space-x-2">
           <LanguageToggle showIcon={false} />
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-white p-2 focus:outline-none hover:text-[#ff264a] transition-colors"
+            className="text-white p-2 focus:outline-none hover:text-[#ff264a] transition-colors cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
-        {/* Desktop Navigation Symmetrical Centered Layout */}
-        <div className="hidden md:flex items-center w-full relative">
-          {/* Left Navigation: Perfectly Centered in Left Wing */}
-          <div className="w-1/2 flex items-center justify-center">
-            <div className="flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
-              {navLinksLeft.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`link-underline-menu ${
-                    activeSection === link.id ? 'active' : ''
-                  }`}
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
+        {/* Desktop Navigation Layout (Flex-based: Zero Overlap Guaranteed) */}
+        <div className="hidden lg:flex items-center w-full justify-between">
+          {/* Left Navigation Wing */}
+          <div className="flex items-center space-x-5 xl:space-x-7">
+            {navLinksLeft.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`link-underline-menu text-xs tracking-wider ${
+                  activeSection === link.id ? 'active' : ''
+                }`}
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
 
-          {/* Center Brand: Mathematically Centered Logo Emblem + Font Text */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-10 pointer-events-auto">
+          {/* Center Brand: Logo Emblem + Font Text */}
+          <div className="flex items-center justify-center px-4">
             <Link
               href="#home"
-              className="flex items-center space-x-3 lg:space-x-3.5 transition-opacity hover:opacity-85 group"
+              className="flex items-center space-x-2.5 xl:space-x-3 transition-opacity hover:opacity-85 group"
             >
-              <div className="relative w-9 h-9 lg:w-10 lg:h-10 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <div className="relative w-8 h-8 xl:w-9 xl:h-9 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
                 <Image
                   src="/assets/salford_logo_emblem.png"
                   alt="Salford Logo"
@@ -130,40 +128,41 @@ export default function Navbar() {
                   priority
                 />
               </div>
-              <span className="font-montserrat text-xl lg:text-2xl font-black tracking-[0.25em] text-white uppercase leading-none select-none">
+              <span className="font-montserrat text-lg xl:text-xl font-black tracking-[0.2em] text-white uppercase leading-none select-none">
                 SALFORD
               </span>
             </Link>
           </div>
 
-          {/* Right Navigation: Perfectly Centered in Right Wing */}
-          <div className="w-1/2 flex items-center justify-center">
-            <div className="flex items-center space-x-6 lg:space-x-8 xl:space-x-10">
-              {navLinksRight.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`link-underline-menu ${
-                    activeSection === link.id ? 'active' : ''
-                  }`}
-                >
-                  {link.name}
-                </a>
-              ))}
+          {/* Right Navigation Wing + Seamless Controls */}
+          <div className="flex items-center space-x-5 xl:space-x-7">
+            {navLinksRight.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`link-underline-menu text-xs tracking-wider ${
+                  activeSection === link.id ? 'active' : ''
+                }`}
+              >
+                {link.name}
+              </a>
+            ))}
+
+            {/* Hairline Divider between Nav Links & Language/Theme Controls */}
+            <div className="h-4 w-[1px] bg-white/20" />
+
+            {/* Integrated Controls (Flex item - NEVER overlaps) */}
+            <div className="flex items-center space-x-2">
+              <LanguageToggle />
+              <ThemeToggle />
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Desktop Language & Theme Controls: Positioned at Extreme Right of Header */}
-      <div className="hidden md:flex absolute right-6 lg:right-8 xl:right-12 top-1/2 -translate-y-1/2 z-20 items-center space-x-2.5">
-        <LanguageToggle />
-        <ThemeToggle />
-      </div>
-
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-black/98 border-b border-white/10 px-8 py-8 transition-all">
+        <div className="lg:hidden bg-black/98 border-b border-white/10 px-8 py-8 transition-all">
           <ul className="flex flex-col space-y-5 text-center">
             {[...navLinksLeft, ...navLinksRight].map((link) => (
               <li key={link.name}>
