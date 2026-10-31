@@ -45,10 +45,10 @@ export default function Navbar() {
     { name: t('nav.about', 'About'), href: '#about', id: 'about' },
     { name: t('nav.vision', 'Vision'), href: '#vision', id: 'vision' },
     { name: t('nav.divisions', 'Divisions'), href: '#services', id: 'services' },
+    { name: t('nav.works', 'Works'), href: '#works', id: 'works' },
   ];
 
   const navLinksRight = [
-    { name: t('nav.works', 'Works'), href: '#works', id: 'works' },
     { name: t('nav.impact', 'Impact'), href: '#impact', id: 'impact' },
     { name: t('nav.team', 'Team'), href: '#team', id: 'team' },
     { name: t('nav.contact', 'Contact'), href: '#contact', id: 'contact' },
@@ -96,25 +96,27 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Desktop Navigation Layout (Flex-based: Zero Overlap Guaranteed) */}
-        <div className="hidden lg:flex items-center w-full justify-between">
-          {/* Left Navigation Wing */}
-          <div className="flex items-center space-x-5 xl:space-x-7">
-            {navLinksLeft.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`link-underline-menu text-xs tracking-wider ${
-                  activeSection === link.id ? 'active' : ''
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
+        {/* Desktop Navigation Layout (Mathematically Centered Brand & Perfectly Balanced Wings) */}
+        <div className="hidden lg:flex items-center w-full relative">
+          {/* Left Navigation Wing (5 items) */}
+          <div className="w-1/2 flex items-center justify-end pr-14 xl:pr-18">
+            <div className="flex items-center space-x-4 lg:space-x-5 xl:space-x-6">
+              {navLinksLeft.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`link-underline-menu text-xs tracking-wider ${
+                    activeSection === link.id ? 'active' : ''
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Center Brand: Logo Emblem + Font Text */}
-          <div className="flex items-center justify-center px-4">
+          {/* Center Brand: Mathematically Centered at Exact 50.00% */}
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center pointer-events-auto">
             <Link
               href="#home"
               className="flex items-center space-x-2.5 xl:space-x-3 transition-opacity hover:opacity-85 group"
@@ -134,27 +136,29 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Right Navigation Wing + Seamless Controls */}
-          <div className="flex items-center space-x-5 xl:space-x-7">
-            {navLinksRight.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className={`link-underline-menu text-xs tracking-wider ${
-                  activeSection === link.id ? 'active' : ''
-                }`}
-              >
-                {link.name}
-              </a>
-            ))}
+          {/* Right Navigation Wing (3 items + Divider + Controls) */}
+          <div className="w-1/2 flex items-center justify-start pl-14 xl:pl-18">
+            <div className="flex items-center space-x-4 lg:space-x-5 xl:space-x-6">
+              {navLinksRight.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className={`link-underline-menu text-xs tracking-wider ${
+                    activeSection === link.id ? 'active' : ''
+                  }`}
+                >
+                  {link.name}
+                </a>
+              ))}
 
-            {/* Hairline Divider between Nav Links & Language/Theme Controls */}
-            <div className="h-4 w-[1px] bg-white/20" />
+              {/* Hairline Divider between Nav Links & Language/Theme Controls */}
+              <div className="h-4 w-[1px] bg-white/20" />
 
-            {/* Integrated Controls (Flex item - NEVER overlaps) */}
-            <div className="flex items-center space-x-2">
-              <LanguageToggle />
-              <ThemeToggle />
+              {/* Integrated Controls (Flex item - NEVER overlaps) */}
+              <div className="flex items-center space-x-2">
+                <LanguageToggle />
+                <ThemeToggle />
+              </div>
             </div>
           </div>
         </div>
