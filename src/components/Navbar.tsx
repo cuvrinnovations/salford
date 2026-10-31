@@ -63,7 +63,7 @@ export default function Navbar() {
           : 'bg-transparent py-6'
       }`}
     >
-      <nav className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between">
+      <nav className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 flex items-center justify-between">
         {/* Mobile / Tablet Brand */}
         <Link
           href="#home"
@@ -96,27 +96,25 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Desktop Navigation Layout (Mathematically Centered Brand & Perfectly Balanced Wings) */}
-        <div className="hidden lg:flex items-center w-full relative">
+        {/* Desktop Navigation Layout (CSS Grid: 1fr - auto - 1fr guarantees mathematically centered brand and ZERO overlap) */}
+        <div className="hidden lg:grid grid-cols-[1fr_auto_1fr] items-center w-full flex-1 gap-x-4 xl:gap-x-8">
           {/* Left Navigation Wing (5 items) */}
-          <div className="w-1/2 flex items-center justify-end pr-14 xl:pr-18">
-            <div className="flex items-center space-x-4 lg:space-x-5 xl:space-x-6">
-              {navLinksLeft.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`link-underline-menu text-xs tracking-wider ${
-                    activeSection === link.id ? 'active' : ''
-                  }`}
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
+          <div className="flex items-center justify-end space-x-3 lg:space-x-4 xl:space-x-6 min-w-0">
+            {navLinksLeft.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`link-underline-menu whitespace-nowrap text-[11px] xl:text-xs tracking-wider ${
+                  activeSection === link.id ? 'active' : ''
+                }`}
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
 
-          {/* Center Brand: Mathematically Centered at Exact 50.00% */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center pointer-events-auto">
+          {/* Center Brand: In-Flow Grid Column (Centered at exact 50% midpoint, physical separation prevents overlap) */}
+          <div className="flex items-center justify-center shrink-0 px-2 xl:px-4">
             <Link
               href="#home"
               className="flex items-center space-x-2.5 xl:space-x-3 transition-opacity hover:opacity-85 group"
@@ -130,35 +128,33 @@ export default function Navbar() {
                   priority
                 />
               </div>
-              <span className="font-montserrat text-lg xl:text-xl font-black tracking-[0.2em] text-white uppercase leading-none select-none">
+              <span className="font-montserrat text-lg xl:text-xl font-black tracking-[0.2em] text-white uppercase leading-none select-none whitespace-nowrap">
                 SALFORD
               </span>
             </Link>
           </div>
 
           {/* Right Navigation Wing (3 items + Divider + Controls) */}
-          <div className="w-1/2 flex items-center justify-start pl-14 xl:pl-18">
-            <div className="flex items-center space-x-4 lg:space-x-5 xl:space-x-6">
-              {navLinksRight.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={`link-underline-menu text-xs tracking-wider ${
-                    activeSection === link.id ? 'active' : ''
-                  }`}
-                >
-                  {link.name}
-                </a>
-              ))}
+          <div className="flex items-center justify-start space-x-3 lg:space-x-4 xl:space-x-6 min-w-0">
+            {navLinksRight.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className={`link-underline-menu whitespace-nowrap text-[11px] xl:text-xs tracking-wider ${
+                  activeSection === link.id ? 'active' : ''
+                }`}
+              >
+                {link.name}
+              </a>
+            ))}
 
-              {/* Hairline Divider between Nav Links & Language/Theme Controls */}
-              <div className="h-4 w-[1px] bg-white/20" />
+            {/* Hairline Divider between Nav Links & Language/Theme Controls */}
+            <div className="h-4 w-[1px] bg-white/20 shrink-0" />
 
-              {/* Integrated Controls (Flex item - NEVER overlaps) */}
-              <div className="flex items-center space-x-2">
-                <LanguageToggle />
-                <ThemeToggle />
-              </div>
+            {/* Integrated Controls (Flex item - NEVER overlaps) */}
+            <div className="flex items-center space-x-2 shrink-0">
+              <LanguageToggle />
+              <ThemeToggle />
             </div>
           </div>
         </div>
