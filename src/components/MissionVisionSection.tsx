@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Target, Compass, CheckCircle2 } from 'lucide-react';
 import type { CMSMissionVisionData } from '@/lib/cms-store';
+import { useLanguage } from '@/context/LanguageContext';
 
 const INITIAL_MV: CMSMissionVisionData = {
   headingNumber: '02.',
@@ -46,6 +47,7 @@ const INITIAL_MV: CMSMissionVisionData = {
 
 export default function MissionVisionSection() {
   const [data, setData] = useState<CMSMissionVisionData>(INITIAL_MV);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     fetch('/api/content')
@@ -58,19 +60,32 @@ export default function MissionVisionSection() {
       .catch((err) => console.debug('Mission/Vision CMS fetch fallback:', err));
   }, []);
 
+  const isMalayalam = language === 'ml';
+
+  const headingNumber = data.headingNumber || '02.';
+  const headingTitle = isMalayalam ? t('vision.headingTitle', 'ദൗത്യവും കാഴ്ചപ്പാടും') : 'Mission & Vision';
+  const subtitle = isMalayalam ? t('vision.subtitle') : data.subtitle;
+  const intro = isMalayalam ? t('vision.intro') : data.intro;
+  const missionBadge = isMalayalam ? t('vision.missionBadge') : data.missionBadge;
+  const missionTitle = isMalayalam ? t('vision.missionTitle') : data.missionTitle;
+  const missionStatement = isMalayalam ? t('vision.missionStatement') : data.missionStatement;
+  const visionBadge = isMalayalam ? t('vision.visionBadge') : data.visionBadge;
+  const visionTitle = isMalayalam ? t('vision.visionTitle') : data.visionTitle;
+  const visionStatement = isMalayalam ? t('vision.visionStatement') : data.visionStatement;
+
   return (
     <section id="vision" className="relative bg-black text-white pt-28 pb-20 border-t border-white/10">
       <div className="max-w-6xl mx-auto px-6 md:px-12">
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="section-heading">
-            <span>{data.headingNumber || '02.'}</span> Mission &amp; Vision
+            <span>{headingNumber}</span> {headingTitle}
           </h2>
           <h3 className="section-subtitle">
-            {data.subtitle}
+            {subtitle}
           </h3>
           <p className="font-raleway text-neutral-400 text-sm md:text-base max-w-2xl mx-auto mt-6 text-center leading-relaxed">
-            {data.intro}
+            {intro}
           </p>
         </div>
 
@@ -84,39 +99,48 @@ export default function MissionVisionSection() {
               <div className="flex items-center space-x-3 mb-6">
                 <Target size={28} className="text-[#ff264a]" />
                 <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
-                  {data.missionBadge}
+                  {missionBadge}
                 </span>
               </div>
 
               <h3 className="font-montserrat text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-4">
-                {data.missionTitle}
+                {missionTitle}
               </h3>
 
               <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
-                {data.missionStatement}
+                {missionStatement}
               </p>
 
               {/* Mission Pillars */}
               <div className="space-y-4 border-t border-white/10 pt-6">
-                {data.missionPillars.map((pillar, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-montserrat text-xs font-bold uppercase tracking-wider text-white mb-1">
-                        {pillar.title}
-                      </h4>
-                      <p className="font-raleway text-xs text-neutral-400 leading-relaxed">
-                        {pillar.desc}
-                      </p>
+                {data.missionPillars.map((pillar, index) => {
+                  const pTitle = isMalayalam
+                    ? t(`vision.missionP${index + 1}Title`, pillar.title)
+                    : pillar.title;
+                  const pDesc = isMalayalam
+                    ? t(`vision.missionP${index + 1}Desc`, pillar.desc)
+                    : pillar.desc;
+
+                  return (
+                    <div key={index} className="flex items-start space-x-3">
+                      <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="font-montserrat text-xs font-bold uppercase tracking-wider text-white mb-1">
+                          {pTitle}
+                        </h4>
+                        <p className="font-raleway text-xs text-neutral-400 leading-relaxed">
+                          {pDesc}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div className="the-button-wrapper mt-10 text-center">
               <a href="#services" className="the-button">
-                <span>Explore Divisions</span>
+                <span>{isMalayalam ? 'ഡിവിഷനുകൾ കാണുക' : 'Explore Divisions'}</span>
               </a>
             </div>
           </div>
@@ -127,39 +151,48 @@ export default function MissionVisionSection() {
               <div className="flex items-center space-x-3 mb-6">
                 <Compass size={28} className="text-[#ff264a]" />
                 <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
-                  {data.visionBadge}
+                  {visionBadge}
                 </span>
               </div>
 
               <h3 className="font-montserrat text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-4">
-                {data.visionTitle}
+                {visionTitle}
               </h3>
 
               <p className="font-raleway text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
-                {data.visionStatement}
+                {visionStatement}
               </p>
 
               {/* Vision Milestones */}
               <div className="space-y-4 border-t border-white/10 pt-6">
-                {data.visionMilestones.map((milestone, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-montserrat text-xs font-bold uppercase tracking-wider text-white mb-1">
-                        {milestone.title}
-                      </h4>
-                      <p className="font-raleway text-xs text-neutral-400 leading-relaxed">
-                        {milestone.desc}
-                      </p>
+                {data.visionMilestones.map((milestone, index) => {
+                  const mTitle = isMalayalam
+                    ? t(`vision.milestone${index + 1}Title`, milestone.title)
+                    : milestone.title;
+                  const mDesc = isMalayalam
+                    ? t(`vision.milestone${index + 1}Desc`, milestone.desc)
+                    : milestone.desc;
+
+                  return (
+                    <div key={index} className="flex items-start space-x-3">
+                      <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="font-montserrat text-xs font-bold uppercase tracking-wider text-white mb-1">
+                          {mTitle}
+                        </h4>
+                        <p className="font-raleway text-xs text-neutral-400 leading-relaxed">
+                          {mDesc}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div className="the-button-wrapper mt-10 text-center">
               <a href="#impact" className="the-button">
-                <span>Social Impact</span>
+                <span>{isMalayalam ? 'സാമൂഹിക മുന്നേറ്റം' : 'Social Impact'}</span>
               </a>
             </div>
           </div>

@@ -520,7 +520,7 @@ export default function AdminDashboardPage() {
   const activeMembersCount = team.filter((m) => !m.isHidden).length;
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col md:flex-row selection:bg-[#ff264a] selection:text-white">
+    <div data-lenis-prevent className="min-h-screen bg-black text-white flex flex-col md:flex-row selection:bg-[#ff264a] selection:text-white">
       {/* Toast Notification */}
       {statusMessage && (
         <div
@@ -745,7 +745,7 @@ export default function AdminDashboardPage() {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 p-6 md:p-10 overflow-y-auto max-w-7xl">
+      <main data-lenis-prevent className="flex-1 p-6 md:p-10 overflow-y-auto max-w-7xl custom-drawer-scroll">
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10">
           <div>
@@ -1070,7 +1070,7 @@ export default function AdminDashboardPage() {
                   rows={3}
                   value={about.quote}
                   onChange={(e) => setAbout({ ...about, quote: e.target.value })}
-                  className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway leading-relaxed"
+                  className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway leading-relaxed custom-drawer-scroll resize-y"
                 />
               </div>
 
@@ -1111,7 +1111,7 @@ export default function AdminDashboardPage() {
                     rows={4}
                     value={about.project1Desc}
                     onChange={(e) => setAbout({ ...about, project1Desc: e.target.value })}
-                    className="w-full bg-[#161616] border border-white/15 p-2 text-white text-xs font-raleway leading-relaxed"
+                    className="w-full bg-[#161616] border border-white/15 p-2 text-white text-xs font-raleway leading-relaxed custom-drawer-scroll resize-y"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <input
@@ -1149,7 +1149,7 @@ export default function AdminDashboardPage() {
                     rows={4}
                     value={about.project2Desc}
                     onChange={(e) => setAbout({ ...about, project2Desc: e.target.value })}
-                    className="w-full bg-[#161616] border border-white/15 p-2 text-white text-xs font-raleway leading-relaxed"
+                    className="w-full bg-[#161616] border border-white/15 p-2 text-white text-xs font-raleway leading-relaxed custom-drawer-scroll resize-y"
                   />
                   <div className="grid grid-cols-2 gap-2">
                     <input
@@ -1221,7 +1221,7 @@ export default function AdminDashboardPage() {
                   rows={2}
                   value={missionVision.intro}
                   onChange={(e) => setMissionVision({ ...missionVision, intro: e.target.value })}
-                  className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs"
+                  className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs custom-drawer-scroll resize-y"
                 />
               </div>
             </div>
@@ -1263,7 +1263,7 @@ export default function AdminDashboardPage() {
                     rows={4}
                     value={missionVision.missionStatement}
                     onChange={(e) => setMissionVision({ ...missionVision, missionStatement: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-2 text-white text-xs"
+                    className="w-full bg-black/60 border border-white/15 p-2 text-white text-xs custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -1292,7 +1292,7 @@ export default function AdminDashboardPage() {
                           updated[idx].desc = e.target.value;
                           setMissionVision({ ...missionVision, missionPillars: updated });
                         }}
-                        className="w-full bg-[#161616] border border-white/15 p-1.5 text-white text-[11px]"
+                        className="w-full bg-[#161616] border border-white/15 p-1.5 text-white text-[11px] custom-drawer-scroll resize-y"
                       />
                     </div>
                   ))}
@@ -1335,7 +1335,7 @@ export default function AdminDashboardPage() {
                     rows={4}
                     value={missionVision.visionStatement}
                     onChange={(e) => setMissionVision({ ...missionVision, visionStatement: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-2 text-white text-xs"
+                    className="w-full bg-black/60 border border-white/15 p-2 text-white text-xs custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -1364,7 +1364,7 @@ export default function AdminDashboardPage() {
                           updated[idx].desc = e.target.value;
                           setMissionVision({ ...missionVision, visionMilestones: updated });
                         }}
-                        className="w-full bg-[#161616] border border-white/15 p-1.5 text-white text-[11px]"
+                        className="w-full bg-[#161616] border border-white/15 p-1.5 text-white text-[11px] custom-drawer-scroll resize-y"
                       />
                     </div>
                   ))}
@@ -1883,8 +1883,8 @@ export default function AdminDashboardPage() {
 
         {/* ================= MODAL: EDIT DIVISION ================= */}
         {isDivisionModalOpen && editingDivision && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-[#121212] border border-white/20 w-full max-w-xl p-6 md:p-8 relative">
+          <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div data-lenis-prevent className="bg-[#121212] border border-white/20 w-full max-w-xl max-h-[90vh] overflow-y-auto custom-drawer-scroll p-6 md:p-8 relative">
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                 <h3 className="font-montserrat text-base font-bold uppercase text-white">
                   {editingDivision.title ? `Edit: ${editingDivision.title}` : 'New Division'}
@@ -1947,7 +1947,7 @@ export default function AdminDashboardPage() {
                     rows={4}
                     value={editingDivision.description}
                     onChange={(e) => setEditingDivision({ ...editingDivision, description: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway leading-relaxed"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway leading-relaxed custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -1983,8 +1983,8 @@ export default function AdminDashboardPage() {
 
         {/* ================= MODAL: EDIT IMPACT ================= */}
         {isImpactModalOpen && editingImpact && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-[#121212] border border-white/20 w-full max-w-xl p-6 md:p-8 relative">
+          <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div data-lenis-prevent className="bg-[#121212] border border-white/20 w-full max-w-xl max-h-[90vh] overflow-y-auto custom-drawer-scroll p-6 md:p-8 relative">
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
                 <h3 className="font-montserrat text-base font-bold uppercase text-white">
                   {editingImpact.title ? `Edit: ${editingImpact.title}` : 'New Impact Pillar'}
@@ -2060,7 +2060,7 @@ export default function AdminDashboardPage() {
                     rows={4}
                     value={editingImpact.description}
                     onChange={(e) => setEditingImpact({ ...editingImpact, description: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs leading-relaxed"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs leading-relaxed custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -2075,8 +2075,8 @@ export default function AdminDashboardPage() {
 
         {/* ================= MODAL: EDIT TEAM MEMBER ================= */}
         {isMemberModalOpen && editingMember && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-[#121212] border border-white/20 w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 md:p-8 relative">
+          <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div data-lenis-prevent className="bg-[#121212] border border-white/20 w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-drawer-scroll p-6 md:p-8 relative">
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
                 <h3 className="font-montserrat text-base font-bold uppercase tracking-tight text-white">
                   {editingMember.name ? `Edit: ${editingMember.name}` : 'New Leadership Profile'}
@@ -2167,7 +2167,7 @@ export default function AdminDashboardPage() {
                     rows={3}
                     value={editingMember.bio}
                     onChange={(e) => setEditingMember({ ...editingMember, bio: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -2177,7 +2177,7 @@ export default function AdminDashboardPage() {
                     rows={2}
                     value={editingMember.malayalamBio || ''}
                     onChange={(e) => setEditingMember({ ...editingMember, malayalamBio: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-sans"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-sans custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -2190,7 +2190,7 @@ export default function AdminDashboardPage() {
                       ...editingMember,
                       credentials: e.target.value.split('\n').filter((l) => l.trim().length > 0)
                     })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs font-raleway custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -2218,8 +2218,8 @@ export default function AdminDashboardPage() {
 
         {/* ================= MODAL: EDIT PROJECT ================= */}
         {isProjectModalOpen && editingProject && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div className="bg-[#121212] border border-white/20 w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 md:p-8 relative">
+          <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div data-lenis-prevent className="bg-[#121212] border border-white/20 w-full max-w-2xl max-h-[90vh] overflow-y-auto custom-drawer-scroll p-6 md:p-8 relative">
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
                 <h3 className="font-montserrat text-base font-bold uppercase tracking-tight text-white">
                   {editingProject.title ? `Edit: ${editingProject.title}` : 'New Project Initiative'}
@@ -2306,7 +2306,7 @@ export default function AdminDashboardPage() {
                     rows={3}
                     value={editingProject.description}
                     onChange={(e) => setEditingProject({ ...editingProject, description: e.target.value })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -2319,7 +2319,7 @@ export default function AdminDashboardPage() {
                       ...editingProject,
                       specs: e.target.value.split('\n').filter((l) => l.trim().length > 0)
                     })}
-                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs"
+                    className="w-full bg-black/60 border border-white/15 p-3 text-white text-xs custom-drawer-scroll resize-y"
                   />
                 </div>
 
@@ -2334,8 +2334,8 @@ export default function AdminDashboardPage() {
 
         {/* ================= MODAL: VIEW INQUIRY ================= */}
         {selectedInquiry && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-[#121212] border border-white/20 w-full max-w-lg p-6 relative space-y-4">
+          <div data-lenis-prevent className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+            <div data-lenis-prevent className="bg-[#121212] border border-white/20 w-full max-w-lg max-h-[90vh] overflow-y-auto custom-drawer-scroll p-6 relative space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <span className={`text-[10px] font-mono px-2 py-0.5 uppercase font-bold ${
                   selectedInquiry.status === 'UNREAD' ? 'bg-[#ff264a] text-white' : 'bg-emerald-950 text-emerald-300'
@@ -2360,7 +2360,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="p-4 bg-black border border-white/10 font-raleway text-xs text-neutral-300 whitespace-pre-wrap leading-relaxed">
+              <div className="p-4 bg-black border border-white/10 font-raleway text-xs text-neutral-300 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto custom-drawer-scroll">
                 {selectedInquiry.message}
               </div>
 

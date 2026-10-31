@@ -1,13 +1,22 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
+
+    // Do not initialize Lenis smooth scroll on admin dashboard
+    // Admin panels contain interactive forms, long textareas, modals, and tables that require 100% native browser scrolling
+    if (pathname?.startsWith('/admin')) {
+      return;
+    }
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -34,7 +43,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       lenis.destroy();
       gsap.ticker.remove(updateTicker);
     };
-  }, []);
+  }, [pathname]);
 
   return <>{children}</>;
 }

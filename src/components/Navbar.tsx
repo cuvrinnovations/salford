@@ -5,11 +5,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import LanguageToggle from './LanguageToggle';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const { t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,17 +41,17 @@ export default function Navbar() {
   }, []);
 
   const navLinksLeft = [
-    { name: 'Home', href: '#home', id: 'home' },
-    { name: 'About', href: '#about', id: 'about' },
-    { name: 'Vision', href: '#vision', id: 'vision' },
-    { name: 'Divisions', href: '#services', id: 'services' },
+    { name: t('nav.home', 'Home'), href: '#home', id: 'home' },
+    { name: t('nav.about', 'About'), href: '#about', id: 'about' },
+    { name: t('nav.vision', 'Vision'), href: '#vision', id: 'vision' },
+    { name: t('nav.divisions', 'Divisions'), href: '#services', id: 'services' },
   ];
 
   const navLinksRight = [
-    { name: 'Works', href: '#works', id: 'works' },
-    { name: 'Impact', href: '#impact', id: 'impact' },
-    { name: 'Team', href: '#team', id: 'team' },
-    { name: 'Contact', href: '#contact', id: 'contact' },
+    { name: t('nav.works', 'Works'), href: '#works', id: 'works' },
+    { name: t('nav.impact', 'Impact'), href: '#impact', id: 'impact' },
+    { name: t('nav.team', 'Team'), href: '#team', id: 'team' },
+    { name: t('nav.contact', 'Contact'), href: '#contact', id: 'contact' },
   ];
 
   return (
@@ -80,8 +83,9 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* Mobile Right Controls: Theme Switcher & Hamburger */}
+        {/* Mobile Right Controls: Language & Theme Switcher & Hamburger */}
         <div className="md:hidden flex items-center space-x-2">
+          <LanguageToggle showIcon={false} />
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -151,8 +155,9 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Desktop Theme Switcher: Positioned at Extreme Right of Header */}
-      <div className="hidden md:flex absolute right-6 lg:right-8 xl:right-12 top-1/2 -translate-y-1/2 z-20 items-center">
+      {/* Desktop Language & Theme Controls: Positioned at Extreme Right of Header */}
+      <div className="hidden md:flex absolute right-6 lg:right-8 xl:right-12 top-1/2 -translate-y-1/2 z-20 items-center space-x-2.5">
+        <LanguageToggle />
         <ThemeToggle />
       </div>
 
@@ -175,7 +180,8 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
-            <li className="pt-4 flex justify-center border-t border-white/10">
+            <li className="pt-4 flex items-center justify-center space-x-3 border-t border-white/10">
+              <LanguageToggle />
               <ThemeToggle />
             </li>
           </ul>

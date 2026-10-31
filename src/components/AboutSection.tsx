@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Quote } from 'lucide-react';
 import type { CMSAboutData } from '@/lib/cms-store';
+import { useLanguage } from '@/context/LanguageContext';
 
 const INITIAL_ABOUT: CMSAboutData = {
   headingNumber: '01.',
@@ -21,6 +22,7 @@ const INITIAL_ABOUT: CMSAboutData = {
 
 export default function AboutSection() {
   const [about, setAbout] = useState<CMSAboutData>(INITIAL_ABOUT);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     fetch('/api/content')
@@ -33,16 +35,30 @@ export default function AboutSection() {
       .catch((err) => console.debug('About CMS fetch fallback:', err));
   }, []);
 
+  const isMalayalam = language === 'ml';
+
+  const headingNumber = about.headingNumber || '01.';
+  const headingTitle = isMalayalam ? t('about.headingTitle', 'ആമുഖം') : 'About';
+  const subtitle = isMalayalam ? t('about.subtitle') : about.subtitle;
+  const quote = isMalayalam ? t('about.quote') : about.quote;
+  const quoteAuthor = isMalayalam ? t('about.quoteAuthor') : about.quoteAuthor;
+  const p1Title = isMalayalam ? t('about.p1Title') : about.project1Title;
+  const p1Desc = isMalayalam ? t('about.p1Desc') : about.project1Desc;
+  const p1Link = isMalayalam ? t('about.p1Link') : about.project1LinkText;
+  const p2Title = isMalayalam ? t('about.p2Title') : about.project2Title;
+  const p2Desc = isMalayalam ? t('about.p2Desc') : about.project2Desc;
+  const p2Link = isMalayalam ? t('about.p2Link') : about.project2LinkText;
+
   return (
     <section id="about" className="relative bg-black text-white pt-28 pb-20 px-6 md:px-12 z-20">
       <div className="max-w-5xl mx-auto">
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="section-heading">
-            <span>{about.headingNumber || '01.'}</span> About
+            <span>{headingNumber}</span> {headingTitle}
           </h2>
           <h3 className="section-subtitle">
-            {about.subtitle}
+            {subtitle}
           </h3>
         </div>
 
@@ -53,11 +69,11 @@ export default function AboutSection() {
           </div>
 
           <p className="font-montserrat text-lg md:text-2xl font-light leading-relaxed text-neutral-200 tracking-wide mb-8">
-            {about.quote}
+            {quote}
           </p>
 
           <div className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
-            {about.quoteAuthor}
+            {quoteAuthor}
           </div>
         </div>
 
@@ -68,31 +84,31 @@ export default function AboutSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 max-w-4xl mx-auto text-neutral-300 font-raleway text-sm md:text-base leading-relaxed">
           <div>
             <h4 className="font-montserrat text-lg font-bold text-white tracking-wider uppercase mb-3 border-b border-white/20 pb-2">
-              {about.project1Title}
+              {p1Title}
             </h4>
             <p className="mb-4">
-              {about.project1Desc}
+              {p1Desc}
             </p>
             <a
               href={about.project1LinkHref || '#services'}
               className="font-montserrat text-xs uppercase tracking-widest text-[#ff264a] border-b border-[#ff264a] hover:text-white hover:border-white transition-colors inline-block"
             >
-              {about.project1LinkText}
+              {p1Link}
             </a>
           </div>
 
           <div>
             <h4 className="font-montserrat text-lg font-bold text-white tracking-wider uppercase mb-3 border-b border-white/20 pb-2">
-              {about.project2Title}
+              {p2Title}
             </h4>
             <p className="mb-4">
-              {about.project2Desc}
+              {p2Desc}
             </p>
             <a
               href={about.project2LinkHref || '#services'}
               className="font-montserrat text-xs uppercase tracking-widest text-[#ff264a] border-b border-[#ff264a] hover:text-white hover:border-white transition-colors inline-block"
             >
-              {about.project2LinkText}
+              {p2Link}
             </a>
           </div>
         </div>

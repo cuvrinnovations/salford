@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import SmoothScroll from '@/components/SmoothScroll';
 import { ThemeProvider } from '@/context/ThemeContext';
+import { LanguageProvider } from '@/context/LanguageContext';
 import './globals.css';
 
 export const viewport: Viewport = {
@@ -199,7 +200,9 @@ export default function RootLayout({
       </head>
       <body className="bg-black text-white min-h-screen flex flex-col relative overflow-x-hidden max-w-[100vw] w-full">
         <ThemeProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+          <LanguageProvider>
+            <SmoothScroll>{children}</SmoothScroll>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

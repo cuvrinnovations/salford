@@ -2,10 +2,12 @@
 
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function ContactSection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const { language, t } = useLanguage();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,22 +44,28 @@ export default function ContactSection() {
       <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
         {/* Section Heading */}
         <h2 className="section-heading">
-          <span>07.</span> Contact
+          <span>{t('contact.headingNumber', '07.')}</span> {t('contact.headingTitle', 'Contact')}
         </h2>
         <h3 className="section-subtitle">
-          Statutory Registry &bull; Institutional Partnerships
+          {language === 'ml'
+            ? 'നിയമാനുസൃത രജിസ്ട്രി • പങ്കാളിത്ത ശൃംഖല'
+            : 'Statutory Registry • Institutional Partnerships'}
         </h3>
 
         {/* Address and Cooperative Details */}
         <div className="mt-10 font-raleway text-sm md:text-base text-neutral-300 leading-relaxed max-w-xl mx-auto">
           <p className="font-semibold text-white uppercase tracking-wider mb-1">
-            Salford Multi-State Housing &amp; Construction Cooperative Society Limited
+            {language === 'ml'
+              ? 'സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് & കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്'
+              : 'Salford Multi-State Housing & Construction Cooperative Society Limited'}
           </p>
           <p className="text-xs uppercase tracking-widest text-[#ff264a] font-bold mb-2">
-            Reg. No: MSCS/CR/1691/2026 &bull; Ministry of Cooperation, Govt. of India
+            {language === 'ml'
+              ? 'രജി. നമ്പർ: MSCS/CR/1691/2026 • ഭാരത സർക്കാർ സഹകരണ മന്ത്രാലയം'
+              : 'Reg. No: MSCS/CR/1691/2026 • Ministry of Cooperation, Govt. of India'}
           </p>
           <p className="text-neutral-400 text-xs">
-            Kannur, Kerala
+            {language === 'ml' ? 'കണ്ണൂർ, കേരളം' : 'Kannur, Kerala'}
           </p>
         </div>
 
@@ -79,10 +87,12 @@ export default function ContactSection() {
             <div className="p-8 border border-[#ff264a]/50 bg-neutral-950 flex flex-col items-center justify-center space-y-3">
               <CheckCircle2 size={32} className="text-[#ff264a]" />
               <div className="font-montserrat text-sm uppercase tracking-widest text-white font-bold">
-                Transmission Received
+                {language === 'ml' ? 'സന്ദേശം ലഭിച്ചു' : 'Transmission Received'}
               </div>
               <p className="font-raleway text-xs text-neutral-400">
-                Our cooperative secretariat will respond within 24 hours.
+                {language === 'ml'
+                  ? 'ഞങ്ങളുടെ സെക്രട്ടേറിയറ്റിൽ നിന്നും 24 മണിക്കൂറിനകം ബന്ധപ്പെടുന്നതാണ്.'
+                  : 'Our cooperative secretariat will respond within 24 hours.'}
               </p>
             </div>
           ) : (
@@ -92,7 +102,7 @@ export default function ContactSection() {
                   <input
                     type="text"
                     name="name"
-                    placeholder="Name"
+                    placeholder={language === 'ml' ? 'പേര്' : 'Name'}
                     required
                   />
                 </div>
@@ -100,7 +110,7 @@ export default function ContactSection() {
                   <input
                     type="email"
                     name="email"
-                    placeholder="Email"
+                    placeholder={language === 'ml' ? 'ഇമെയിൽ' : 'Email'}
                     required
                   />
                 </div>
@@ -108,7 +118,7 @@ export default function ContactSection() {
                   <input
                     type="text"
                     name="subject"
-                    placeholder="Subject / Project"
+                    placeholder={language === 'ml' ? 'വിഷയം / പ്രൊജക്റ്റ്' : 'Subject / Project'}
                     required
                   />
                 </div>
@@ -118,14 +128,18 @@ export default function ContactSection() {
                 <textarea
                   name="message"
                   rows={4}
-                  placeholder="Your Enquiry / Message"
+                  placeholder={language === 'ml' ? 'താങ്കളുടെ സന്ദേശം / അന്വേഷണം ഇവിടെ നൽകുക...' : 'Your Enquiry / Message'}
                   required
                 />
               </div>
 
               <div className="the-button-wrapper pt-4">
-                <button type="submit" disabled={submitting} className="the-button disabled:opacity-50">
-                  <span>{submitting ? 'Transmitting...' : 'Submit Enquiry'}</span>
+                <button type="submit" disabled={submitting} className="the-button disabled:opacity-50 cursor-pointer">
+                  <span>
+                    {submitting
+                      ? (language === 'ml' ? 'അയക്കുന്നു...' : 'Transmitting...')
+                      : (language === 'ml' ? 'സന്ദേശം അയക്കുക' : 'Submit Enquiry')}
+                  </span>
                 </button>
               </div>
             </form>

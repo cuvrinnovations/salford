@@ -1,41 +1,49 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 const INITIAL_FACTS = [
   {
     number: '350 kW',
     title: 'EV Supergrids',
+    mlTitle: 'ഇവി സൂപ്പർഗ്രിഡ്',
     isPrimary: true,
   },
   {
     number: '4.0 Acres',
     title: 'Highway Plazas',
+    mlTitle: 'ഹൈവേ പ്ലാസകൾ',
     isPrimary: true,
   },
   {
     number: '30–60 Days',
     title: 'Factory Delivery',
+    mlTitle: 'ഫാക്ടറി ഡെലിവറി',
     isPrimary: false,
   },
   {
     number: '80%',
     title: 'Women Workforce',
+    mlTitle: 'വനിതാ തൊഴിൽശക്തി',
     isPrimary: false,
   },
 ];
 
 export default function FactsSection() {
   const [facts, setFacts] = useState(INITIAL_FACTS);
+  const { language } = useLanguage();
+  const isMalayalam = language === 'ml';
 
   useEffect(() => {
     fetch('/api/content')
       .then((res) => res.json())
       .then((data) => {
         if (data.facts && Array.isArray(data.facts) && data.facts.length > 0) {
-          setFacts(data.facts.map((f: { number: string; title: string; isPrimary: boolean }) => ({
+          setFacts(data.facts.map((f: { number: string; title: string; isPrimary: boolean }, idx: number) => ({
             number: f.number,
             title: f.title,
+            mlTitle: INITIAL_FACTS[idx]?.mlTitle || f.title,
             isPrimary: f.isPrimary,
           })));
         }
@@ -81,7 +89,9 @@ export default function FactsSection() {
                         <div className="inner-divider" />
                         <div className="the-line the-line-facts" />
                         <div className="inner-divider" />
-                        <span className="facts-counter-title">{fact.title}</span>
+                        <span className="facts-counter-title">
+                          {isMalayalam ? fact.mlTitle : fact.title}
+                        </span>
                       </div>
                     </div>
                   ))}

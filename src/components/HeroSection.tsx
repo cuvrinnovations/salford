@@ -2,9 +2,11 @@
 
 import { useState, useEffect } from 'react';
 import WaveAnimation from './WaveAnimation';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function HeroSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { t, language } = useLanguage();
 
   const heroImages = [
     {
@@ -57,18 +59,22 @@ export default function HeroSection() {
       {/* Center Introduction Content */}
       <div className="relative z-20 introduction text-center max-w-4xl px-6">
         <div className="mb-4 inline-block">
-          <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-[#ff264a] border border-[#ff264a]/50 px-3 py-1 bg-black/60">
-            MSCS / CR / 1691 / 2026 &bull; GOVT OF INDIA
+          <span className="text-[10px] uppercase tracking-[0.25em] font-bold text-[#ff264a] border border-[#ff264a]/50 px-3 py-1 bg-black/60">
+            {t('hero.badge', 'MSCS / CR / 1691 / 2026 • GOVT OF INDIA')}
           </span>
         </div>
 
         <h1 className="home-page-title font-montserrat text-5xl md:text-7xl lg:text-8xl font-black uppercase text-white tracking-tight mb-4">
-          SALFORD <span>SOCIETY</span>
+          {language === 'ml' ? (
+            <>സാൽഫോർഡ് <span>സൊസൈറ്റി</span></>
+          ) : (
+            <>SALFORD <span>SOCIETY</span></>
+          )}
         </h1>
 
         <div className="relative w-full max-w-2xl mx-auto overflow-hidden py-2">
           <h2 className="home-page-subtitle font-raleway font-semibold text-[11px] md:text-[13px] tracking-[0.25em] uppercase text-white px-8">
-            HIGHWAY CITY &bull; SMART MODULAR HOMES
+            {t('hero.subtitle', 'HIGHWAY CITY • SMART MODULAR HOMES')}
           </h2>
         </div>
       </div>
