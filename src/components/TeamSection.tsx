@@ -82,7 +82,7 @@ const INITIAL_TEAM: TeamMember[] = [
     role: 'Director and Women Entrepreneur',
     badge: 'Director & Entrepreneur',
     department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
-    image: '/assets/team_sudheena_vinod.jpg',
+    image: '/assets/team_sudheena_vinod_board.jpg',
     bio: 'Accomplished entrepreneur and board director directing women entrepreneurship, social enterprise initiatives, and cooperative empowerment programs.',
     philosophy: 'Enterprise • Equity • Empowerment',
     motto: 'Fostering Innovation. Empowering Women. Building Community Prosperity.',
@@ -184,7 +184,7 @@ export default function TeamSection() {
   const { language, t } = useLanguage();
 
   useEffect(() => {
-    fetch('/api/content')
+    fetch('/api/content', { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
         if (data.team && Array.isArray(data.team) && data.team.length > 0) {

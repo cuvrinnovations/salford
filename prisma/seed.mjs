@@ -69,7 +69,7 @@ async function main() {
       organization: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
       bio: 'Accomplished entrepreneur and board director directing women entrepreneurship, social enterprise initiatives, and cooperative empowerment programs.',
       malayalamBio: 'വനിതാ സംരംഭകത്വ വികസനം, സോഷ്യൽ എന്റർപ്രൈസ് സംരംഭങ്ങൾ, സഹകരണ ശാക്തീകരണ പദ്ധതികൾ എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന പ്രമുഖ സംരംഭകയും ബോർഡ് ഡയറക്ടറും.',
-      image: '/assets/team_sudheena_vinod.jpg',
+      image: '/assets/team_sudheena_vinod_board.jpg',
       order: 4,
       category: 'LEADERSHIP',
     },
