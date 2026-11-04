@@ -76,6 +76,25 @@ const INITIAL_TEAM: TeamMember[] = [
       'Public Administration & Policy – Transparent governance and cooperative project delivery',
     ],
   },
+  {
+    id: '04',
+    name: 'Sudheena Vinod',
+    role: 'Director and Women Entrepreneur',
+    badge: 'Director & Entrepreneur',
+    department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+    image: '/assets/team_sudheena_vinod.jpg',
+    bio: 'Accomplished entrepreneur and board director directing women entrepreneurship, social enterprise initiatives, and cooperative empowerment programs.',
+    philosophy: 'Enterprise • Equity • Empowerment',
+    motto: 'Fostering Innovation. Empowering Women. Building Community Prosperity.',
+    credentials: [
+      'Director – Salford Multi-State Housing and Construction Cooperative Society Limited',
+      'Women Entrepreneur – Pioneering community enterprise and commercial initiatives',
+      'Enterprise Development – Driving member-led cooperative business ecosystems',
+      'Women Empowerment – Promoting self-reliance, leadership, and financial independence for women',
+      'Social & Community Leadership – Fostering inclusive growth and cooperative stewardship',
+      'Cooperative Governance – Strategic board oversight and member-oriented value creation',
+    ],
+  },
 ];
 
 const ML_TEAM: Record<string, {
@@ -137,6 +156,23 @@ const ML_TEAM: Record<string, {
       'പബ്ലിക് ഓംബുഡ്സ്മാൻ & സമിതി അംഗം – വിവിധ സർക്കാർ, സ്റ്റാറ്റ്യൂട്ടറി ഭരണ സമിതികൾ',
       'അക്കാദമിക് ഭരണനിർവ്വഹണം – കണ്ണൂർ സർവ്വകലാശാലയുമായുള്ള ഭരണപരമായ പ്രവർത്തനങ്ങൾ',
       'പൊതുഭരണ നയങ്ങൾ – സുതാര്യ ഭരണവും സഹകരണ പദ്ധതികളുടെ സമയബന്ധിത നിർവ്വഹണവും',
+    ],
+  },
+  '04': {
+    name: 'സുധീന വിനോദ്',
+    role: 'ഡയറക്ടർ & വനിതാ സംരംഭക',
+    badge: 'ഡയറക്ടർ & സംരംഭക',
+    department: 'സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്',
+    bio: 'വനിതാ സംരംഭകത്വ വികസനം, സോഷ്യൽ എന്റർപ്രൈസ് സംരംഭങ്ങൾ, സഹകരണ ശാക്തീകരണ പദ്ധതികൾ എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന പ്രമുഖ സംരംഭകയും ബോർഡ് ഡയറക്ടറും.',
+    philosophy: 'സംരംഭകത്വം • തുല്യത • ശാക്തീകരണം',
+    motto: 'നവീകരണത്തെ പ്രോത്സാഹിപ്പിക്കുക. സ്ത്രീകളെ ശാക്തീകരിക്കുക. സമൂഹത്തിന്റെ പുരോഗതി ഉറപ്പാക്കുക.',
+    credentials: [
+      'ഡയറക്ടർ – സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്',
+      'വനിതാ സംരംഭക – വാണിജ്യ-സാമൂഹിക സംരംഭകത്വ രംഗത്തെ സജീവ സാന്നിധ്യം',
+      'സംരംഭകത്വ വികസനം – അംഗകേന്ദ്രീകൃത സഹകരണ ബിസിനസ് ശൃംഖലകളുടെ ഏകോപനം',
+      'സ്ത്രീ ശാക്തീകരണം – സ്ത്രീകളുടെ സ്വയംപര്യാപ്തത, നേതൃപാടവം, സാമ്പത്തിക സ്വാതന്ത്ര്യം എന്നിവ ഉറപ്പാക്കൽ',
+      'സാമൂഹിക നേതൃത്വം – സുസ്ഥിരമായ സാമൂഹിക പുരോഗതിയും സഹകരണ ഭരണനിർവ്വഹണവും',
+      'സഹകരണ ഭരണം – ബോർഡ് തല മേൽനോട്ടവും അംഗക്ഷേമ പദ്ധതികളും',
     ],
   },
 };

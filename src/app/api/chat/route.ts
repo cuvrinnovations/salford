@@ -24,6 +24,7 @@ Key Facts to Answer Accurately:
    - Chairman: Sushanthlal Krishnan (സുശാന്ത് ലാൽ കൃഷ്ണൻ) - Cooperative leader, entrepreneur, MD of Star City Advertisers Kannur, District Secretary of Akhil Bharatiya Grahak Panchayat ABGP Kannur. Philosophy: "Trust • Transparency • Transformation".
    - Director & National Business Development Officer: Dr. K U Shaji Sharma (ഡോ. കെ. യു. ഷാജി ശർമ്മ) - Ph.D. in Yoga, General Secretary of All India Nidhi Federation, Director of Suvarnakumbh Nidhi Ltd, author of 'The Four Vedas' and 'Nidhi Operational Blueprint'.
    - Chief Executive Officer (CEO): Ajayakumar Meenoth (അജയകുമാർ മീനോത്ത്) - Retired Government Official, Former District Planning Officer / DPO Kasaragod, Kannur University governance, public ombudsman.
+   - Director & Women Entrepreneur: Sudheena Vinod (സുധീന വിനോദ്) - Accomplished entrepreneur and board director directing women entrepreneurship, social enterprise initiatives, and cooperative empowerment programs.
 
 2. FLAGSHIP INITIATIVES:
    - NH-66 Highway City Supergrid: 4-acre standardized wayside transit hubs along the Kerala National Highway corridor (from Kasaragod to Thiruvananthapuram). Features 350kW ultra-fast EV charging hubs, executive co-working spaces with gigabit fiber, soundproofed rest dormitories, touchless contactless luxury sanitation, and landscaped family recreation parklands.
@@ -74,7 +75,8 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
       return 'സാൽഫോർഡ് കോ-ഓപ്പറേറ്റീവിന്റെ പ്രധാന ഭരണസമിതി നേതൃത്വം:\n\n' +
         '1. **ചെയർമാൻ:** **ശ്രീ സുശാന്ത് ലാൽ കൃഷ്ണൻ (Sushanthlal Krishnan)** — സംരംഭകൻ, സ്റ്റാർ സിറ്റി അഡ്വർടൈസേഴ്സ് എം.ഡി, അഖില ഭാരതീയ ഗ്രാഹക് പഞ്ചായത്ത് കണ്ണൂർ ജില്ലാ സെക്രട്ടറി. നേതൃത്വ തത്വം: *"വിശ്വാസം • സുതാര്യത • പരിവർത്തനം"*.\n\n' +
         '2. **ഡയറക്ടറും നാഷണൽ ബിസിനസ് ഡെവലപ്‌മെന്റ് ഓഫീസറും (NBDO):** **ഡോ. കെ. യു. ഷാജി ശർമ്മ (Dr. K U Shaji Sharma)** — യോഗയിൽ പി.എച്ച്.ഡി (Ph.D.), അഖിലേന്ത്യാ നിധി ഫെഡറേഷൻ ജനറൽ സെക്രട്ടറി, സുവർണ്ണകുംഭം നിധി ലിമിറ്റഡ് ഡയറക്ടർ.\n\n' +
-        '3. **ചീഫ് എക്സിക്യൂട്ടീവ് ഓഫീസർ (CEO):** **ശ്രീ അജയകുമാർ മീനോത്ത് (Ajayakumar Meenoth)** — മുൻ കാസർഗോഡ് ജില്ലാ പ്ലാനിംഗ് ഓഫീസർ (DPO), വിരമിച്ച മുതിർന്ന സർക്കാർ ഉദ്യോഗസ്ഥൻ.';
+        '3. **ചീഫ് എക്സിക്യൂട്ടീവ് ഓഫീസർ (CEO):** **ശ്രീ അജയകുമാർ മീനോത്ത് (Ajayakumar Meenoth)** — മുൻ കാസർഗോഡ് ജില്ലാ പ്ലാനിംഗ് ഓഫീസർ (DPO), വിരമിച്ച മുതിർന്ന സർക്കാർ ഉദ്യോഗസ്ഥൻ.\n\n' +
+        '4. **ഡയറക്ടർ & വനിതാ സംരംഭക:** **ശ്രീമതി സുധീന വിനോദ് (Sudheena Vinod)** — വനിതാ സംരംഭകത്വ വികസനം, സോഷ്യൽ എന്റർപ്രൈസ് സംരംഭങ്ങൾ, സഹകരണ ശാക്തീകരണ പദ്ധതികൾ എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന പ്രമുഖ സംരംഭക.';
     }
 
     // 2. Chairman specific
@@ -113,6 +115,17 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
       q.includes('meenoth')
     ) {
       return 'സാൽഫോർഡ് കോ-ഓപ്പറേറ്റീവിന്റെ ചീഫ് എക്സിക്യൂട്ടീവ് ഓഫീസർ (CEO) **ശ്രീ അജയകുമാർ മീനോത്ത് (Ajayakumar Meenoth)** ആണ്.\n\nകേരള സർക്കാർ സർവീസിൽ നിന്നും വിരമിച്ച മുതിർന്ന ഗവൺമെന്റ് ഉദ്യോഗസ്ഥനായ അദ്ദേഹം കാസർഗോഡ് ജില്ലാ പ്ലാനിംഗ് ഓഫീസറായി (DPO) ദീർഘകാലം സേവനമനുഷ്ഠിച്ചിട്ടുണ്ട്. പ്രാദേശിക വികസനം, അടിസ്ഥാന സൗകര്യ പ്ലാനിംഗ്, കണ്ണൂർ സർവ്വകലാശാലാ ഭരണം, ഓംബുഡ്സ്മാൻ ചുമതലകൾ എന്നിവയിൽ സമഗ്രമായ ഭരണപരിചയമുള്ള വ്യക്തിയാണ്.';
+    }
+
+    // 4b. Sudheena Vinod
+    if (
+      q.includes('സുധീന') ||
+      q.includes('വിനോദ്') ||
+      q.includes('sudheena') ||
+      q.includes('vinod') ||
+      q.includes('വനിതാ സംരംഭക')
+    ) {
+      return 'സാൽഫോർഡ് കോ-ഓപ്പറേറ്റീവിന്റെ ഡയറക്ടറും പ്രമുഖ വനിതാ സംരംഭകയുമാണ് **ശ്രീമതി സുധീന വിനോദ് (Sudheena Vinod)**.\n\nസാമൂഹിക-വാണിജ്യ സംരംഭകത്വ രംഗത്തെ സജീവ സാന്നിധ്യമായ അവർ, സഹകരണ പ്രസ്ഥാനത്തിലൂടെയുള്ള വനിതാ ശാക്തീകരണം, സ്ത്രീ സംരംഭകരുടെ കൂട്ടായ്മകൾ, മൈക്രോ-എന്റർപ്രൈസ് വികസനം എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്നു. നേതൃത്വ തത്വം: *"സംരംഭകത്വം • തുല്യത • ശാക്തീകരണം"*.';
     }
 
     // 5. NH-66 Highway City / ഹൈവേ
@@ -187,7 +200,7 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
     }
 
     // 10. General overview in Malayalam
-    return 'നമസ്കാരം! ഞാൻ ആൽഫി (Alfie), ഭാരത സർക്കാരിന്റെ സഹകരണ മന്ത്രാലയത്തിന് കീഴിൽ (MSCS Act 2002, Reg: MSCS/CR/1691/2026) രജിസ്റ്റർ ചെയ്ത സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡിലേക്ക് സ്വാഗതം. ഞങ്ങളുടെ ആസ്ഥാനം കണ്ണൂർ, കേരളത്തിലാണ്.\n\nതാഴെ പറയുന്ന കാര്യങ്ങളിൽ ഞാൻ താങ്കളെ സഹായിക്കാം:\n1. **NH-66 ഹൈവേ സിറ്റി സൂപ്പർഗ്രിഡ് പദ്ധതികൾ**\n2. **30–60 ദിവസത്തിനകം ലഭിക്കുന്ന സ്മാർട്ട് മോഡുലാർ വീടുകൾ**\n3. **സൊസൈറ്റി ഭരണസമിതിയും നേതൃത്വവും** (ചെയർമാൻ സുശാന്ത് ലാൽ കൃഷ്ണൻ, ഡോ. കെ. യു. ഷാജി ശർമ്മ, സിഇഒ അജയകുമാർ മീനോത്ത്)\n4. **സൊസൈറ്റി രജിസ്ട്രേഷനും സമ്പർക്ക വിവരങ്ങളും**\n\nഎന്തിനെക്കുറിച്ചുള്ള വിവരങ്ങളാണ് താങ്കൾക്ക് ആവശ്യമുള്ളത്?';
+    return 'നമസ്കാരം! ഞാൻ ആൽഫി (Alfie), ഭാരത സർക്കാരിന്റെ സഹകരണ മന്ത്രാലയത്തിന് കീഴിൽ (MSCS Act 2002, Reg: MSCS/CR/1691/2026) രജിസ്റ്റർ ചെയ്ത സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡിലേക്ക് സ്വാഗതം. ഞങ്ങളുടെ ആസ്ഥാനം കണ്ണൂർ, കേരളത്തിലാണ്.\n\nതാഴെ പറയുന്ന കാര്യങ്ങളിൽ ഞാൻ താങ്കളെ സഹായിക്കാം:\n1. **NH-66 ഹൈവേ സിറ്റി സൂപ്പർഗ്രിഡ് പദ്ധതികൾ**\n2. **30–60 ദിവസത്തിനകം ലഭിക്കുന്ന സ്മാർട്ട് മോഡുലാർ വീടുകൾ**\n3. **സൊസൈറ്റി ഭരണസമിതിയും നേതൃത്വവും** (ചെയർമാൻ സുശാന്ത് ലാൽ കൃഷ്ണൻ, ഡോ. കെ. യു. ഷാജി ശർമ്മ, സിഇഒ അജയകുമാർ മീനോത്ത്, സുധീന വിനോദ്)\n4. **സൊസൈറ്റി രജിസ്ട്രേഷനും സമ്പർക്ക വിവരങ്ങളും**\n\nഎന്തിനെക്കുറിച്ചുള്ള വിവരങ്ങളാണ് താങ്കൾക്ക് ആവശ്യമുള്ളത്?';
   }
 
   // ---------------- ENGLISH RESPONSES ----------------
@@ -204,6 +217,11 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
   // Ajayakumar Meenoth / CEO
   if (q.includes('ceo') || q.includes('ajayakumar') || q.includes('meenoth')) {
     return '**Ajayakumar Meenoth** is the **Chief Executive Officer (CEO)** of Salford Cooperative.\n\nHe is a retired senior government official from Kerala who notably served as the **District Planning Officer (DPO) for Kasaragod district**, bringing decades of executive experience in regional infrastructure, public fund allocation, and administrative governance.';
+  }
+
+  // Sudheena Vinod / Director & Women Entrepreneur
+  if (q.includes('sudheena') || q.includes('vinod') || q.includes('women entrepreneur')) {
+    return '**Sudheena Vinod** serves as **Director and Women Entrepreneur** on the Board of Salford Multi-State Housing and Construction Cooperative Society Limited.\n\nShe is an accomplished entrepreneur leading women-centric enterprise initiatives, cooperative community skilling, and micro-enterprise development across southern India. Her philosophy is *"Enterprise • Equity • Empowerment"*.';
   }
 
   // NH-66 / Highway City / Supergrid
@@ -232,7 +250,7 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
   }
 
   // Default helpful overview
-  return 'Greetings! I am Alfie, the official AI Assistant for **Salford Multi-State Housing and Construction Cooperative Society Limited** (Govt. of India MSCS Act 2002, Reg: MSCS/CR/1691/2026).\n\nI can assist you with:\n1. **NH-66 Highway City Supergrids** (4-Acre campuses & 350kW EV charging)\n2. **Factory-Built Smart Modular Homes** (30–60 day delivery)\n3. **Executive Leadership** (Chairman Sushanthlal Krishnan, Dr. K U Shaji Sharma, CEO Ajayakumar Meenoth)\n4. **Statutory Cooperative Governance & Membership**\n\nHow may I assist your inquiry today? (മലയാളത്തിലും ചോദിക്കാവുന്നതാണ്)';
+  return 'Greetings! I am Alfie, the official AI Assistant for **Salford Multi-State Housing and Construction Cooperative Society Limited** (Govt. of India MSCS Act 2002, Reg: MSCS/CR/1691/2026).\n\nI can assist you with:\n1. **NH-66 Highway City Supergrids** (4-Acre campuses & 350kW EV charging)\n2. **Factory-Built Smart Modular Homes** (30–60 day delivery)\n3. **Executive Leadership** (Chairman Sushanthlal Krishnan, Dr. K U Shaji Sharma, CEO Ajayakumar Meenoth, Sudheena Vinod)\n4. **Statutory Cooperative Governance & Membership**\n\nHow may I assist your inquiry today? (മലയാളത്തിലും ചോദിക്കാവുന്നതാണ്)';
 }
 
 export async function POST(req: Request) {
