@@ -88,6 +88,50 @@
       "order": 4,
       "isHidden": false,
       "category": "LEADERSHIP"
+    },
+    {
+      "id": "05",
+      "name": "Soudha Basheer",
+      "roleTitle": "Director - Coordination",
+      "badge": "Director - Coordination",
+      "department": "Salford Multi-State Housing and Construction Cooperative Society Limited",
+      "image": "/assets/team_soudha_basheer_hijab.jpg",
+      "bio": "Dedicated cooperative director spearheading inter-departmental coordination, stakeholder liaison, member welfare synchronization, and seamless execution across regional initiatives.",
+      "philosophy": "Coordination • Unity • Execution",
+      "motto": "Connecting Communities. Synchronizing Vision. Delivering Excellence.",
+      "credentials": [
+        "Director (Coordination) – Salford Multi-State Housing and Construction Cooperative Society Limited",
+        "Inter-Departmental Synergy – Aligning administrative, operational, and field divisions",
+        "Member Liaison & Welfare – Facilitating responsive member engagement and support networks",
+        "Project Coordination – Streamlining execution across housing and infrastructure initiatives",
+        "Community Outreach – Strengthening grassroots cooperative participation and inclusivity",
+        "Organizational Governance – Ensuring collaborative decision-making and timely delivery"
+      ],
+      "order": 5,
+      "isHidden": false,
+      "category": "LEADERSHIP"
+    },
+    {
+      "id": "06",
+      "name": "Suresh Kumar",
+      "roleTitle": "Director - Administration",
+      "badge": "Director - Administration",
+      "department": "Salford Multi-State Housing and Construction Cooperative Society Limited",
+      "image": "/assets/team_suresh_kumar_v3.jpg",
+      "bio": "Experienced administrative director overseeing institutional operations, statutory compliance workflows, human resource governance, and organizational efficiency across cooperative divisions.",
+      "philosophy": "Administration • Discipline • Excellence",
+      "motto": "Streamlining Operations. Upholding Integrity. Empowering Institutions.",
+      "credentials": [
+        "Director (Administration) – Salford Multi-State Housing and Construction Cooperative Society Limited",
+        "Institutional Administration – Directing corporate operations, policies, and administrative frameworks",
+        "Operational Governance – Ensuring smooth day-to-day execution across regional centers",
+        "Resource & Facility Management – Optimizing organizational assets and infrastructure logistics",
+        "Member Service Administration – Standardizing responsive administrative support for cooperative members",
+        "Statutory & Internal Compliance – Upholding transparent record-keeping and institutional accountability"
+      ],
+      "order": 6,
+      "isHidden": false,
+      "category": "LEADERSHIP"
     }
   ],
   "projects": [

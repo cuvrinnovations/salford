@@ -95,6 +95,44 @@ const INITIAL_TEAM: TeamMember[] = [
       'Cooperative Governance – Strategic board oversight and member-oriented value creation',
     ],
   },
+  {
+    id: '05',
+    name: 'Soudha Basheer',
+    role: 'Director - Coordination',
+    badge: 'Director - Coordination',
+    department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+    image: '/assets/team_soudha_basheer_hijab.jpg',
+    bio: 'Dedicated cooperative director spearheading inter-departmental coordination, stakeholder liaison, member welfare synchronization, and seamless execution across regional initiatives.',
+    philosophy: 'Coordination • Unity • Execution',
+    motto: 'Connecting Communities. Synchronizing Vision. Delivering Excellence.',
+    credentials: [
+      'Director (Coordination) – Salford Multi-State Housing and Construction Cooperative Society Limited',
+      'Inter-Departmental Synergy – Aligning administrative, operational, and field divisions',
+      'Member Liaison & Welfare – Facilitating responsive member engagement and support networks',
+      'Project Coordination – Streamlining execution across housing and infrastructure initiatives',
+      'Community Outreach – Strengthening grassroots cooperative participation and inclusivity',
+      'Organizational Governance – Ensuring collaborative decision-making and timely delivery',
+    ],
+  },
+  {
+    id: '06',
+    name: 'Suresh Kumar',
+    role: 'Director - Administration',
+    badge: 'Director - Administration',
+    department: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+    image: '/assets/team_suresh_kumar_v3.jpg',
+    bio: 'Experienced administrative director overseeing institutional operations, statutory compliance workflows, human resource governance, and organizational efficiency across cooperative divisions.',
+    philosophy: 'Administration • Discipline • Excellence',
+    motto: 'Streamlining Operations. Upholding Integrity. Empowering Institutions.',
+    credentials: [
+      'Director (Administration) – Salford Multi-State Housing and Construction Cooperative Society Limited',
+      'Institutional Administration – Directing corporate operations, policies, and administrative frameworks',
+      'Operational Governance – Ensuring smooth day-to-day execution across regional centers',
+      'Resource & Facility Management – Optimizing organizational assets and infrastructure logistics',
+      'Member Service Administration – Standardizing responsive administrative support for cooperative members',
+      'Statutory & Internal Compliance – Upholding transparent record-keeping and institutional accountability',
+    ],
+  },
 ];
 
 const ML_TEAM: Record<string, {
@@ -175,13 +213,76 @@ const ML_TEAM: Record<string, {
       'സഹകരണ ഭരണം – ബോർഡ് തല മേൽനോട്ടവും അംഗക്ഷേമ പദ്ധതികളും',
     ],
   },
+  '05': {
+    name: 'സൗദ ബഷീർ',
+    role: 'ഡയറക്ടർ - കോർഡിനേഷൻ',
+    badge: 'ഡയറക്ടർ - കോർഡിനേഷൻ',
+    department: 'സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്',
+    bio: 'സൊസൈറ്റിയുടെ വിവിധ വിഭാഗങ്ങളുടെ ഏകോപനം, അംഗക്ഷേമ പ്രവർത്തനങ്ങൾ, പദ്ധതി നിർവ്വഹണ മേൽനോട്ടം എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന ബോർഡ് ഡയറക്ടർ.',
+    philosophy: 'ഏകോപനം • ഐക്യം • കാര്യക്ഷമത',
+    motto: 'സമൂഹങ്ങളെ ഒന്നിപ്പിക്കുക. കാഴ്ചപ്പാടുകളെ ഏകോപിപ്പിക്കുക. മികവ് ഉറപ്പാക്കുക.',
+    credentials: [
+      'ഡയറക്ടർ (കോർഡിനേഷൻ) – സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്',
+      'വിഭാഗീയ ഏകോപനം – ഭരണപരവും പ്രവർത്തനപരവുമായ വിഭാഗങ്ങളുടെ കാര്യക്ഷമമായ ഏകോപനം',
+      'അംഗക്ഷേമവും സമ്പർക്കവും – സഹകരണ അംഗങ്ങളുടെ ആവശ്യങ്ങൾക്കും സേവനങ്ങൾക്കുമുള്ള മേൽനോട്ടം',
+      'പ്രോജക്ട് കോർഡിനേഷൻ – ഭവന-അടിസ്ഥാന സൗകര്യ പദ്ധതികളുടെ സമയബന്ധിതമായ നിർവ്വഹണം',
+      'സാമൂഹിക പങ്കാളിത്തം – ജനകീയ സഹകരണ സംരംഭങ്ങളുടെയും കൂട്ടായ്മകളുടെയും ശാക്തീകരണം',
+      'ഭരണസമിതി മേൽനോട്ടം – സുതാര്യവും ഒത്തൊരുമയുള്ളതുമായ സഹകരണ ഭരണനിർവ്വഹണം',
+    ],
+  },
+  '06': {
+    name: 'സുരേഷ് കുമാർ',
+    role: 'ഡയറക്ടർ - അഡ്മിനിസ്ട്രേഷൻ',
+    badge: 'ഡയറക്ടർ - അഡ്മിനിനിസ്ട്രേഷൻ',
+    department: 'സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്',
+    bio: 'സൊസൈറ്റിയുടെ ഭരണപരമായ പ്രവർത്തനങ്ങൾ, സ്ഥാപനതല ഏകോപനം, വിഭവ വിനിയോഗം, ദൈനംദിന ഭരണനിർവ്വഹണ മികവ് എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന ബോർഡ് ഡയറക്ടർ.',
+    philosophy: 'ഭരണമികവ് • അച്ചടക്കം • കാര്യക്ഷമത',
+    motto: 'പ്രവർത്തനങ്ങളെ ചിട്ടപ്പെടുത്തുക. സുതാര്യത ഉയർത്തിപ്പിടിക്കുക. സ്ഥാപനത്തെ ശാക്തീകരിക്കുക.',
+    credentials: [
+      'ഡയറക്ടർ (അഡ്മിനിസ്ട്രേഷൻ) – സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് ആൻഡ് കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്',
+      'സ്ഥാപനതല ഭരണനിർവ്വഹണം – ഓഫീസ് പ്രവർത്തനങ്ങളുടെയും ഭരണപരമായ നയങ്ങളുടെയും മേൽനോട്ടം',
+      'പ്രവർത്തന മികവ് – പ്രാദേശിക കേന്ദ്രങ്ങളിലെ ദൈനംദിന പ്രവർത്തനങ്ങളുടെ കാര്യക്ഷമമായ നടത്തിപ്പ്',
+      'വിഭവ-സൗകര്യ മാനേജ്‌മെന്റ് – സൊസൈറ്റിയുടെ ആസ്തികളുടെയും അടിസ്ഥാന സൗകര്യങ്ങളുടെയും ക്രമീകരണം',
+      'അംഗസേവന വിഭാഗം – സഹകരണ അംഗങ്ങൾക്കുള്ള വേഗത്തിലുള്ള ഭരണപരമായ സേവനങ്ങൾ ഉറപ്പാക്കൽ',
+      'ആഭ്യന്തര നിയന്ത്രണവും സുതാര്യതയും – കൃത്യമായ രേഖാ പരിപാലനവും ഉത്തരവാദിത്തമുള്ള ഭരണവും',
+    ],
+  },
 };
 
 export default function TeamSection() {
   const [team, setTeam] = useState<TeamMember[]>(INITIAL_TEAM);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [isSlideOpen, setIsSlideOpen] = useState(false);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [visibleCount, setVisibleCount] = useState(4);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const { language, t } = useLanguage();
+
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      if (window.innerWidth < 640) {
+        setVisibleCount(1);
+      } else if (window.innerWidth < 1024) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(4);
+      }
+    };
+    updateVisibleCount();
+    window.addEventListener('resize', updateVisibleCount);
+    return () => window.removeEventListener('resize', updateVisibleCount);
+  }, []);
+
+  const maxCarouselIndex = Math.max(0, team.length - visibleCount);
+  const safeCarouselIndex = Math.min(carouselIndex, maxCarouselIndex);
+
+  const handleNextCarousel = () => {
+    setCarouselIndex((prev) => (prev >= maxCarouselIndex ? 0 : prev + 1));
+  };
+
+  const handlePrevCarousel = () => {
+    setCarouselIndex((prev) => (prev <= 0 ? maxCarouselIndex : prev - 1));
+  };
 
   useEffect(() => {
     fetch('/api/content', { cache: 'no-store' })
@@ -280,80 +381,171 @@ export default function TeamSection() {
         <div className="the-line my-12" />
       </div>
 
-      {/* Profiles Interactive Container (Grid Cards + Slide-In Executive Profile Drawer) */}
-      <div id="team-profiles-container" className="relative overflow-hidden w-full min-h-[720px]">
-        {/* Team Cards Grid (Editorial Architecture Style) */}
-        <div className={`max-w-7xl mx-auto px-6 md:px-12 flex justify-center transition-opacity duration-300 ${
-          isSlideOpen ? 'opacity-0 lg:opacity-100' : 'opacity-100'
-        }`}>
-          <div className={`w-full ${
-            team.length === 1 
-              ? 'max-w-[280px] sm:max-w-xs' 
-              : team.length === 3
-                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl'
-                : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8'
-          }`}>
-            {team.map((member) => {
-              const mlM = ML_TEAM[member.id];
-              const mName = language === 'ml' && mlM ? mlM.name : member.name;
-              const mRole = language === 'ml' && mlM ? mlM.role : member.role;
-              const mBadge = language === 'ml' && mlM ? mlM.badge : member.badge;
-              const mBio = language === 'ml' && mlM ? mlM.bio : member.bio;
+      {/* Profiles Interactive Container (Carousel Cards + Slide-In Executive Profile Drawer) */}
+      <div id="team-profiles-container" className="relative overflow-hidden w-full min-h-[760px]">
+        {/* Team Cards Carousel (Shows 4 Members Initially on Desktop) */}
+        <div
+          className={`max-w-7xl mx-auto px-6 md:px-12 transition-opacity duration-300 ${
+            isSlideOpen ? 'opacity-0 lg:opacity-100' : 'opacity-100'
+          }`}
+        >
+          <div className="relative">
+            {/* Left Floating Arrow */}
+            {team.length > visibleCount && (
+              <button
+                onClick={handlePrevCarousel}
+                aria-label="Previous Board Member"
+                className="hidden md:flex absolute -left-5 lg:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center bg-black/90 border border-white/20 text-white hover:border-[#ff264a] hover:bg-[#ff264a] transition-all duration-300 shadow-xl cursor-pointer"
+              >
+                <ChevronLeft size={20} />
+              </button>
+            )}
 
-              return (
-                <div
-                  key={member.id}
-                  className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
-                >
-                  {/* Portrait Image Container - Symmetrical 3:4 Aspect Ratio */}
-                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-900">
-                    <Image
-                      src={member.image}
-                      alt={mName}
-                      fill
-                      className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                    />
-                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
-                  </div>
+            {/* Right Floating Arrow */}
+            {team.length > visibleCount && (
+              <button
+                onClick={handleNextCarousel}
+                aria-label="Next Board Member"
+                className="hidden md:flex absolute -right-5 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center bg-black/90 border border-white/20 text-white hover:border-[#ff264a] hover:bg-[#ff264a] transition-all duration-300 shadow-xl cursor-pointer"
+              >
+                <ChevronRight size={20} />
+              </button>
+            )}
 
-                  {/* Content Block */}
-                  <div className="p-6 flex flex-col flex-grow text-center bg-[#121212]">
-                    {/* Department / Badge */}
-                    <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-2">
-                      {mBadge}
+            {/* Carousel Viewport */}
+            <div
+              className="overflow-hidden w-full"
+              onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
+              onTouchEnd={(e) => {
+                if (touchStartX === null) return;
+                const diff = touchStartX - e.changedTouches[0].clientX;
+                if (diff > 45) handleNextCarousel();
+                else if (diff < -45) handlePrevCarousel();
+                setTouchStartX(null);
+              }}
+            >
+              <div
+                className="flex gap-6 transition-transform duration-500 ease-out"
+                style={{
+                  transform: `translateX(calc(-${safeCarouselIndex} * ((100% + 24px) / ${visibleCount})))`,
+                }}
+              >
+                {team.map((member) => {
+                  const mlM = ML_TEAM[member.id];
+                  const mName = language === 'ml' && mlM ? mlM.name : member.name;
+                  const mRole = language === 'ml' && mlM ? mlM.role : member.role;
+                  const mBadge = language === 'ml' && mlM ? mlM.badge : member.badge;
+                  const mBio = language === 'ml' && mlM ? mlM.bio : member.bio;
+
+                  return (
+                    <div
+                      key={member.id}
+                      style={{
+                        flex: `0 0 calc((100% - ${(visibleCount - 1) * 24}px) / ${visibleCount})`,
+                      }}
+                      className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
+                    >
+                      {/* Portrait Image Container - Symmetrical 3:4 Aspect Ratio */}
+                      <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-900">
+                        <Image
+                          src={member.image}
+                          alt={mName}
+                          fill
+                          className="object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                        />
+                        <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors" />
+                      </div>
+
+                      {/* Content Block */}
+                      <div className="p-6 flex flex-col flex-grow text-center bg-[#121212]">
+                        {/* Department / Badge */}
+                        <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-2">
+                          {mBadge}
+                        </div>
+
+                        {/* Member Name */}
+                        <h4 className="font-montserrat text-lg font-black text-white uppercase tracking-tight mb-1">
+                          {mName}
+                        </h4>
+
+                        {/* Role */}
+                        <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3 min-h-[2.75rem] flex items-center justify-center text-center leading-snug">
+                          {mRole}
+                        </h5>
+
+                        {/* Hairline Divider */}
+                        <div className="w-12 h-[1px] bg-white/20 mx-auto mb-4" />
+
+                        {/* Bio Snippet */}
+                        <p className="font-raleway text-neutral-400 text-xs leading-relaxed mb-6 flex-grow">
+                          {mBio}
+                        </p>
+
+                        {/* Action Button */}
+                        <div className="the-button-wrapper mt-auto pt-2 cursor-pointer">
+                          <button
+                            onClick={() => handleOpenProfile(member)}
+                            className="the-button cursor-pointer"
+                          >
+                            <span>{language === 'ml' ? 'പ്രൊഫൈൽ കാണുക' : 'View Profile'}</span>
+                          </button>
+                        </div>
+                      </div>
                     </div>
+                  );
+                })}
+              </div>
+            </div>
 
-                    {/* Member Name */}
-                    <h4 className="font-montserrat text-lg font-black text-white uppercase tracking-tight mb-1">
-                      {mName}
-                    </h4>
-
-                    {/* Role */}
-                    <h5 className="font-montserrat text-xs uppercase tracking-wider text-neutral-400 mb-3 min-h-[2.75rem] flex items-center justify-center text-center leading-snug">
-                      {mRole}
-                    </h5>
-
-                    {/* Hairline Divider */}
-                    <div className="w-12 h-[1px] bg-white/20 mx-auto mb-4" />
-
-                    {/* Bio Snippet */}
-                    <p className="font-raleway text-neutral-400 text-xs leading-relaxed mb-6 flex-grow">
-                      {mBio}
-                    </p>
-
-                    {/* Action Button */}
-                    <div className="the-button-wrapper mt-auto pt-2 cursor-pointer">
-                      <button
-                        onClick={() => handleOpenProfile(member)}
-                        className="the-button cursor-pointer"
-                      >
-                        <span>{language === 'ml' ? 'പ്രൊഫൈൽ കാണുക' : 'View Profile'}</span>
-                      </button>
-                    </div>
-                  </div>
+            {/* Carousel Controls & Pagination Indicator Bar */}
+            {team.length > visibleCount && (
+              <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">
+                <div className="font-montserrat text-[11px] uppercase tracking-[0.25em] text-neutral-400">
+                  {language === 'ml' ? 'ബോർഡ് അംഗങ്ങൾ' : 'Showing'}{' '}
+                  <span className="text-white font-bold">
+                    {String(safeCarouselIndex + 1).padStart(2, '0')}–
+                    {String(Math.min(team.length, safeCarouselIndex + visibleCount)).padStart(2, '0')}
+                  </span>{' '}
+                  / {String(team.length).padStart(2, '0')}
                 </div>
-              );
-            })}
+
+                {/* Pagination Dots */}
+                <div className="flex items-center space-x-2">
+                  {Array.from({ length: maxCarouselIndex + 1 }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setCarouselIndex(idx)}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      className={`h-1.5 transition-all duration-300 cursor-pointer ${
+                        safeCarouselIndex === idx
+                          ? 'w-8 bg-[#ff264a]'
+                          : 'w-2.5 bg-white/20 hover:bg-white/40'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {/* Prev / Next Buttons */}
+                <div className="flex items-center space-x-2">
+                  <button
+                    onClick={handlePrevCarousel}
+                    aria-label="Previous slide"
+                    className="px-3 py-2 border border-white/15 bg-[#121212] text-xs font-montserrat uppercase tracking-widest text-neutral-300 hover:border-[#ff264a] hover:text-white transition-colors flex items-center space-x-1 cursor-pointer"
+                  >
+                    <ChevronLeft size={14} />
+                    <span className="hidden sm:inline">{language === 'ml' ? 'മുമ്പത്തെ' : 'Prev'}</span>
+                  </button>
+                  <button
+                    onClick={handleNextCarousel}
+                    aria-label="Next slide"
+                    className="px-3 py-2 border border-white/15 bg-[#121212] text-xs font-montserrat uppercase tracking-widest text-neutral-300 hover:border-[#ff264a] hover:text-white transition-colors flex items-center space-x-1 cursor-pointer"
+                  >
+                    <span className="hidden sm:inline">{language === 'ml' ? 'അടുത്തത്' : 'Next'}</span>
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

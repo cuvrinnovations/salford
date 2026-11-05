@@ -73,6 +73,28 @@ async function main() {
       order: 4,
       category: 'LEADERSHIP',
     },
+    {
+      id: '05',
+      name: 'Soudha Basheer',
+      roleTitle: 'Director - Coordination',
+      organization: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+      bio: 'Dedicated cooperative director spearheading inter-departmental coordination, stakeholder liaison, member welfare synchronization, and seamless execution across regional initiatives.',
+      malayalamBio: 'സൊസൈറ്റിയുടെ വിവിധ വിഭാഗങ്ങളുടെ ഏകോപനം, അംഗക്ഷേമ പ്രവർത്തനങ്ങൾ, പദ്ധതി നിർവ്വഹണ മേൽനോട്ടം എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന ബോർഡ് ഡയറക്ടർ.',
+      image: '/assets/team_soudha_basheer_hijab.jpg',
+      order: 5,
+      category: 'LEADERSHIP',
+    },
+    {
+      id: '06',
+      name: 'Suresh Kumar',
+      roleTitle: 'Director - Administration',
+      organization: 'Salford Multi-State Housing and Construction Cooperative Society Limited',
+      bio: 'Experienced administrative director overseeing institutional operations, statutory compliance workflows, human resource governance, and organizational efficiency across cooperative divisions.',
+      malayalamBio: 'സൊസൈറ്റിയുടെ ഭരണപരമായ പ്രവർത്തനങ്ങൾ, സ്ഥാപനതല ഏകോപനം, വിഭവ വിനിയോഗം, ദൈനംദിന ഭരണനിർവ്വഹണ മികവ് എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന ബോർഡ് ഡയറക്ടർ.',
+      image: '/assets/team_suresh_kumar_v3.jpg',
+      order: 6,
+      category: 'LEADERSHIP',
+    },
   ];
 
   for (const member of teamMembers) {

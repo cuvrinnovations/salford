@@ -25,6 +25,8 @@ Key Facts to Answer Accurately:
    - Director & National Business Development Officer: Dr. K U Shaji Sharma (ഡോ. കെ. യു. ഷാജി ശർമ്മ) - Ph.D. in Yoga, General Secretary of All India Nidhi Federation, Director of Suvarnakumbh Nidhi Ltd, author of 'The Four Vedas' and 'Nidhi Operational Blueprint'.
    - Chief Executive Officer (CEO): Ajayakumar Meenoth (അജയകുമാർ മീനോത്ത്) - Retired Government Official, Former District Planning Officer / DPO Kasaragod, Kannur University governance, public ombudsman.
    - Director & Women Entrepreneur: Sudheena Vinod (സുധീന വിനോദ്) - Accomplished entrepreneur and board director directing women entrepreneurship, social enterprise initiatives, and cooperative empowerment programs.
+   - Director - Coordination: Soudha Basheer (സൗദ ബഷീർ) - Dedicated cooperative director spearheading inter-departmental coordination, stakeholder liaison, member welfare synchronization, and seamless execution across regional initiatives.
+   - Director - Administration: Suresh Kumar (സുരേഷ് കുമാർ) - Experienced administrative director overseeing institutional operations, statutory compliance workflows, human resource governance, and organizational efficiency across cooperative divisions.
 
 2. FLAGSHIP INITIATIVES:
    - NH-66 Highway City Supergrid: 4-acre standardized wayside transit hubs along the Kerala National Highway corridor (from Kasaragod to Thiruvananthapuram). Features 350kW ultra-fast EV charging hubs, executive co-working spaces with gigabit fiber, soundproofed rest dormitories, touchless contactless luxury sanitation, and landscaped family recreation parklands.
@@ -76,7 +78,9 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
         '1. **ചെയർമാൻ:** **ശ്രീ സുശാന്ത് ലാൽ കൃഷ്ണൻ (Sushanthlal Krishnan)** — സംരംഭകൻ, സ്റ്റാർ സിറ്റി അഡ്വർടൈസേഴ്സ് എം.ഡി, അഖില ഭാരതീയ ഗ്രാഹക് പഞ്ചായത്ത് കണ്ണൂർ ജില്ലാ സെക്രട്ടറി. നേതൃത്വ തത്വം: *"വിശ്വാസം • സുതാര്യത • പരിവർത്തനം"*.\n\n' +
         '2. **ഡയറക്ടറും നാഷണൽ ബിസിനസ് ഡെവലപ്‌മെന്റ് ഓഫീസറും (NBDO):** **ഡോ. കെ. യു. ഷാജി ശർമ്മ (Dr. K U Shaji Sharma)** — യോഗയിൽ പി.എച്ച്.ഡി (Ph.D.), അഖിലേന്ത്യാ നിധി ഫെഡറേഷൻ ജനറൽ സെക്രട്ടറി, സുവർണ്ണകുംഭം നിധി ലിമിറ്റഡ് ഡയറക്ടർ.\n\n' +
         '3. **ചീഫ് എക്സിക്യൂട്ടീവ് ഓഫീസർ (CEO):** **ശ്രീ അജയകുമാർ മീനോത്ത് (Ajayakumar Meenoth)** — മുൻ കാസർഗോഡ് ജില്ലാ പ്ലാനിംഗ് ഓഫീസർ (DPO), വിരമിച്ച മുതിർന്ന സർക്കാർ ഉദ്യോഗസ്ഥൻ.\n\n' +
-        '4. **ഡയറക്ടർ & വനിതാ സംരംഭക:** **ശ്രീമതി സുധീന വിനോദ് (Sudheena Vinod)** — വനിതാ സംരംഭകത്വ വികസനം, സോഷ്യൽ എന്റർപ്രൈസ് സംരംഭങ്ങൾ, സഹകരണ ശാക്തീകരണ പദ്ധതികൾ എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന പ്രമുഖ സംരംഭക.';
+        '4. **ഡയറക്ടർ & വനിതാ സംരംഭക:** **ശ്രീമതി സുധീന വിനോദ് (Sudheena Vinod)** — വനിതാ സംരംഭകത്വ വികസനം, സോഷ്യൽ എന്റർപ്രൈസ് സംരംഭങ്ങൾ, സഹകരണ ശാക്തീകരണ പദ്ധതികൾ എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന പ്രമുഖ സംരംഭക.\n\n' +
+        '5. **ഡയറക്ടർ - കോർഡിനേഷൻ:** **ശ്രീമതി സൗദ ബഷീർ (Soudha Basheer)** — സൊസൈറ്റിയുടെ വിവിധ വിഭാഗങ്ങളുടെ ഏകോപനം, അംഗക്ഷേമ പ്രവർത്തനങ്ങൾ, പദ്ധതി നിർവ്വഹണ മേൽനോട്ടം എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന ബോർഡ് ഡയറക്ടർ.\n\n' +
+        '6. **ഡയറക്ടർ - അഡ്മിനിസ്ട്രേഷൻ:** **ശ്രീ സുരേഷ് കുമാർ (Suresh Kumar)** — സൊസൈറ്റിയുടെ ഭരണപരമായ പ്രവർത്തനങ്ങൾ, സ്ഥാപനതല ഏകോപനം, ദൈനംദിന ഭരണനിർവ്വഹണ മികവ് എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്ന ബോർഡ് ഡയറക്ടർ.';
     }
 
     // 2. Chairman specific
@@ -126,6 +130,18 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
       q.includes('വനിതാ സംരംഭക')
     ) {
       return 'സാൽഫോർഡ് കോ-ഓപ്പറേറ്റീവിന്റെ ഡയറക്ടറും പ്രമുഖ വനിതാ സംരംഭകയുമാണ് **ശ്രീമതി സുധീന വിനോദ് (Sudheena Vinod)**.\n\nസാമൂഹിക-വാണിജ്യ സംരംഭകത്വ രംഗത്തെ സജീവ സാന്നിധ്യമായ അവർ, സഹകരണ പ്രസ്ഥാനത്തിലൂടെയുള്ള വനിതാ ശാക്തീകരണം, സ്ത്രീ സംരംഭകരുടെ കൂട്ടായ്മകൾ, മൈക്രോ-എന്റർപ്രൈസ് വികസനം എന്നിവയ്ക്ക് നേതൃത്വം നൽകുന്നു. നേതൃത്വ തത്വം: *"സംരംഭകത്വം • തുല്യത • ശാക്തീകരണം"*.';
+    }
+
+    // 4c. Soudha Basheer
+    if (
+      q.includes('സൗദ') ||
+      q.includes('ബഷീർ') ||
+      q.includes('soudha') ||
+      q.includes('basheer') ||
+      q.includes('കോർഡിനേഷൻ') ||
+      q.includes('coordination')
+    ) {
+      return 'സാൽഫോർഡ് കോ-ഓപ്പറേറ്റീവിന്റെ ഡയറക്ടർ (കോർഡിനേഷൻ) ആണ് **ശ്രീമതി സൗദ ബഷീർ (Soudha Basheer)**.\n\nസൊസൈറ്റിയുടെ വിവിധ വിഭാഗങ്ങളുടെ ഏകോപനം, അംഗക്ഷേമ പ്രവർത്തനങ്ങൾ, പദ്ധതികളുടെ സമയബന്ധിതമായ നിർവ്വഹണം എന്നിവയ്ക്ക് അവർ നേതൃത്വം നൽകുന്നു. നേതൃത്വ തത്വം: *"ഏകോപനം • ഐക്യം • കാര്യക്ഷമത"*.';
     }
 
     // 5. NH-66 Highway City / ഹൈവേ
@@ -222,6 +238,16 @@ function generateKnowledgeResponse(query: string, forceMalayalam = false): strin
   // Sudheena Vinod / Director & Women Entrepreneur
   if (q.includes('sudheena') || q.includes('vinod') || q.includes('women entrepreneur')) {
     return '**Sudheena Vinod** serves as **Director and Women Entrepreneur** on the Board of Salford Multi-State Housing and Construction Cooperative Society Limited.\n\nShe is an accomplished entrepreneur leading women-centric enterprise initiatives, cooperative community skilling, and micro-enterprise development across southern India. Her philosophy is *"Enterprise • Equity • Empowerment"*.';
+  }
+
+  // Soudha Basheer / Director - Coordination
+  if (q.includes('soudha') || q.includes('basheer') || q.includes('coordination')) {
+    return '**Soudha Basheer** serves as **Director - Coordination** on the Board of Salford Multi-State Housing and Construction Cooperative Society Limited.\n\nShe spearheads inter-departmental coordination, stakeholder liaison, member welfare synchronization, and seamless project execution across regional cooperative initiatives. Her philosophy is *"Coordination • Unity • Execution"*.';
+  }
+
+  // Suresh Kumar / Director - Administration
+  if (q.includes('suresh') || q.includes('administration')) {
+    return '**Suresh Kumar** serves as **Director - Administration** on the Board of Salford Multi-State Housing and Construction Cooperative Society Limited.\n\nHe oversees institutional operations, administrative frameworks, resource management, and day-to-day governance across regional cooperative divisions. His philosophy is *"Administration • Discipline • Excellence"*.';
   }
 
   // NH-66 / Highway City / Supergrid
