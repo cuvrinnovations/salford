@@ -682,14 +682,49 @@ export function hasDatabaseUrl(): boolean {
   return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.length > 5);
 }
 
+let dbTablesEnsured = false;
+async function ensureTeamDbTables() {
+  if (dbTablesEnsured || !hasDatabaseUrl()) return;
+  try {
+    await prisma.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS "SiteSetting" (
+        "key" TEXT NOT NULL PRIMARY KEY,
+        "value" TEXT NOT NULL,
+        "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    await prisma.$executeRawUnsafe(`
+      CREATE TABLE IF NOT EXISTS "TeamMember" (
+        "id" TEXT NOT NULL PRIMARY KEY,
+        "name" TEXT NOT NULL,
+        "roleTitle" TEXT NOT NULL,
+        "organization" TEXT,
+        "bio" TEXT NOT NULL,
+        "malayalamBio" TEXT,
+        "image" TEXT NOT NULL,
+        "order" INTEGER NOT NULL DEFAULT 0,
+        "isHidden" BOOLEAN NOT NULL DEFAULT false,
+        "category" TEXT NOT NULL DEFAULT 'LEADERSHIP',
+        "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    dbTablesEnsured = true;
+  } catch (err) {
+    console.warn('Auto table creation check skipped:', err);
+  }
+}
+
 // ----------------- TEAM OPERATIONS -----------------
 export async function getTeamMembers(includeHidden = false): Promise<CMSTeamMember[]> {
   const data = readLocalData();
   let list: CMSTeamMember[] = [...data.team];
 
   if (hasDatabaseUrl()) {
+    await ensureTeamDbTables();
+
+    // 1. Check if full team JSON snapshot is saved in SiteSetting (isolated try/catch)
     try {
-      // First check if full team JSON snapshot is saved in SiteSetting
       const setting = await prisma.siteSetting.findUnique({
         where: { key: 'cms_team_json' },
       });
@@ -702,8 +737,12 @@ export async function getTeamMembers(includeHidden = false): Promise<CMSTeamMemb
           list = mergeTeamWithDefaults(parsed.team, parsed.deletedIds || []);
         }
       }
+    } catch (err) {
+      console.warn('Prisma SiteSetting getTeamMembers read skipped:', err);
+    }
 
-      // Also merge any individual row updates from prisma.teamMember
+    // 2. Also merge individual row updates from prisma.teamMember (isolated try/catch)
+    try {
       const records = await prisma.teamMember.findMany({
         orderBy: { order: 'asc' },
       });
@@ -732,15 +771,19 @@ export async function getTeamMembers(includeHidden = false): Promise<CMSTeamMemb
                 ? r.bio.split('\n').filter((l) => l.trim().length > 0)
                 : [],
             order: r.order,
-            isHidden: r.isHidden,
+            isHidden: Boolean(r.isHidden),
             category: r.category,
           });
         }
         list = Array.from(byId.values());
       }
     } catch (err) {
-      console.warn('Prisma getTeamMembers failed, falling back to local store:', err);
+      console.warn('Prisma TeamMember findMany failed, falling back to current list:', err);
     }
+
+    // Keep local /tmp cache synchronized with authoritative DB state
+    data.team = list;
+    writeLocalData(data);
   }
 
   if (!includeHidden) {
@@ -750,14 +793,19 @@ export async function getTeamMembers(includeHidden = false): Promise<CMSTeamMemb
 }
 
 export async function saveTeamMember(member: CMSTeamMember): Promise<CMSTeamMember> {
+  // Always load current authoritative team list (including DB state) before modifying
+  const currentTeam = await getTeamMembers(true);
   const data = readLocalData();
+  data.team = [...currentTeam];
+
   const existingIdx = data.team.findIndex((m) => m.id === member.id);
 
   const mergedMember: CMSTeamMember =
     existingIdx >= 0
-      ? { ...data.team[existingIdx], ...member }
+      ? { ...data.team[existingIdx], ...member, isHidden: Boolean(member.isHidden) }
       : {
           ...member,
+          isHidden: Boolean(member.isHidden),
           credentials: Array.isArray(member.credentials) ? member.credentials : [],
         };
 
@@ -769,19 +817,10 @@ export async function saveTeamMember(member: CMSTeamMember): Promise<CMSTeamMemb
   writeLocalData(data);
 
   if (hasDatabaseUrl()) {
+    await ensureTeamDbTables();
     const credentialsText = Array.isArray(mergedMember.credentials)
       ? mergedMember.credentials.join('\n')
       : mergedMember.bio || '';
-
-    try {
-      await prisma.siteSetting.upsert({
-        where: { key: 'cms_team_json' },
-        update: { value: JSON.stringify({ team: data.team }) },
-        create: { key: 'cms_team_json', value: JSON.stringify({ team: data.team }) },
-      });
-    } catch (err) {
-      console.warn('Prisma siteSetting team snapshot upsert failed:', err);
-    }
 
     try {
       await prisma.teamMember.upsert({
@@ -796,6 +835,7 @@ export async function saveTeamMember(member: CMSTeamMember): Promise<CMSTeamMemb
           order: mergedMember.order,
           isHidden: Boolean(mergedMember.isHidden),
           category: mergedMember.category || 'LEADERSHIP',
+          updatedAt: new Date(),
         },
         create: {
           id: mergedMember.id,
@@ -813,21 +853,33 @@ export async function saveTeamMember(member: CMSTeamMember): Promise<CMSTeamMemb
     } catch (err) {
       console.warn('Prisma team upsert failed:', err);
     }
+
+    try {
+      await prisma.siteSetting.upsert({
+        where: { key: 'cms_team_json' },
+        update: { value: JSON.stringify({ team: data.team }), updatedAt: new Date() },
+        create: { key: 'cms_team_json', value: JSON.stringify({ team: data.team }) },
+      });
+    } catch (err) {
+      console.warn('Prisma siteSetting team snapshot upsert failed:', err);
+    }
   }
 
   return mergedMember;
 }
 
 export async function deleteTeamMember(id: string): Promise<boolean> {
+  const currentTeam = await getTeamMembers(true);
   const data = readLocalData();
-  data.team = data.team.filter((m) => m.id !== id);
+  data.team = currentTeam.filter((m) => m.id !== id);
   writeLocalData(data);
 
   if (hasDatabaseUrl()) {
+    await ensureTeamDbTables();
     try {
       await prisma.siteSetting.upsert({
         where: { key: 'cms_team_json' },
-        update: { value: JSON.stringify({ team: data.team, deletedIds: [id] }) },
+        update: { value: JSON.stringify({ team: data.team, deletedIds: [id] }), updatedAt: new Date() },
         create: { key: 'cms_team_json', value: JSON.stringify({ team: data.team, deletedIds: [id] }) },
       });
     } catch (err) {

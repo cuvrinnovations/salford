@@ -285,10 +285,10 @@ export default function TeamSection() {
   };
 
   useEffect(() => {
-    fetch('/api/content', { cache: 'no-store' })
+    fetch(`/api/content?_t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => {
-        if (data.team && Array.isArray(data.team) && data.team.length > 0) {
+        if (data.team && Array.isArray(data.team)) {
           setTeam(data.team.map((m: {
             id: string;
             name: string;
