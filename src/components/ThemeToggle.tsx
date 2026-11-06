@@ -21,7 +21,7 @@ export default function ThemeToggle({ className = '' }: ThemeToggleProps) {
         onClick={() => setTheme('red')}
         className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[10px] font-montserrat font-bold uppercase tracking-wider transition-all duration-300 ${
           theme === 'red'
-            ? 'bg-[#ff5f1f] text-white shadow-[0_0_12px_rgba(255,95,31,0.6)]'
+            ? 'bg-[#FF5C00] text-white shadow-[0_0_12px_rgba(255,92,0,0.6)]'
             : 'text-neutral-400 hover:text-white'
         }`}
         title="Neon Orange Accent"

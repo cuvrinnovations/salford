@@ -185,7 +185,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark bg-black text-white antialiased selection:bg-[#ff5f1f] selection:text-white overflow-x-hidden max-w-[100vw]"
+      className="dark bg-black text-white antialiased selection:bg-[#FF5C00] selection:text-white overflow-x-hidden max-w-[100vw]"
     >
       <head>
         <script

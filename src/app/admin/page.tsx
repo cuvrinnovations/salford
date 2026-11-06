@@ -525,7 +525,7 @@ export default function AdminDashboardPage() {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center space-y-4">
-          <Loader2 size={36} className="animate-spin text-[#ff5f1f] mx-auto" />
+          <Loader2 size={36} className="animate-spin text-[#FF5C00] mx-auto" />
           <p className="font-montserrat text-xs uppercase tracking-widest text-neutral-400">
             Verifying Administrator Credentials...
           </p>
@@ -538,7 +538,7 @@ export default function AdminDashboardPage() {
   const activeMembersCount = team.filter((m) => !m.isHidden).length;
 
   return (
-    <div data-lenis-prevent className="min-h-screen bg-black text-white flex flex-col md:flex-row selection:bg-[#ff5f1f] selection:text-white">
+    <div data-lenis-prevent className="min-h-screen bg-black text-white flex flex-col md:flex-row selection:bg-[#FF5C00] selection:text-white">
       {/* Toast Notification */}
       {statusMessage && (
         <div
@@ -551,7 +551,7 @@ export default function AdminDashboardPage() {
           {statusMessage.type === 'success' ? (
             <CheckCircle2 size={18} className="text-emerald-400" />
           ) : (
-            <AlertCircle size={18} className="text-[#ff5f1f]" />
+            <AlertCircle size={18} className="text-[#FF5C00]" />
           )}
           <span className="text-xs font-raleway font-semibold">{statusMessage.text}</span>
         </div>
@@ -562,7 +562,7 @@ export default function AdminDashboardPage() {
         {/* Brand Banner */}
         <div className="p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-full border border-white/20 p-1 bg-black flex items-center justify-center shrink-0 shadow-sm shadow-[#ff5f1f]/30">
+            <div className="relative w-10 h-10 rounded-full border border-white/20 p-1 bg-black flex items-center justify-center shrink-0 shadow-sm shadow-[#FF5C00]/30">
               <Image
                 src="/assets/salford_logo_emblem.png"
                 alt="Salford Logo"
@@ -576,7 +576,7 @@ export default function AdminDashboardPage() {
               <div className="font-montserrat text-sm font-black uppercase tracking-tight text-white">
                 Salford Admin
               </div>
-              <div className="text-[9px] font-mono text-[#ff5f1f] tracking-wider uppercase font-semibold">
+              <div className="text-[9px] font-mono text-[#FF5C00] tracking-wider uppercase font-semibold">
                 MSCS / CR / 1691 / 2026
               </div>
             </div>
@@ -589,7 +589,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('overview')}
             className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'overview'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -605,7 +605,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('about')}
             className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'about'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -617,7 +617,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('missionVision')}
             className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'missionVision'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -629,7 +629,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('divisions')}
             className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'divisions'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -646,7 +646,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('projects')}
             className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'projects'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -663,7 +663,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('impact')}
             className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'impact'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -680,7 +680,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('team')}
             className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'team'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -697,7 +697,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('facts')}
             className={`w-full flex items-center gap-3 px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'facts'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -713,7 +713,7 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab('inquiries')}
             className={`w-full flex items-center justify-between px-3 py-2 text-xs font-montserrat uppercase tracking-wider transition-colors ${
               activeTab === 'inquiries'
-                ? 'bg-[#ff5f1f] text-white font-bold'
+                ? 'bg-[#FF5C00] text-white font-bold'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -722,7 +722,7 @@ export default function AdminDashboardPage() {
               <span>Contact Leads</span>
             </div>
             {unreadInquiriesCount > 0 && (
-              <span className="text-[10px] bg-[#ff5f1f] text-white px-2 py-0.5 font-bold rounded-full font-mono animate-pulse">
+              <span className="text-[10px] bg-[#FF5C00] text-white px-2 py-0.5 font-bold rounded-full font-mono animate-pulse">
                 {unreadInquiriesCount}
               </span>
             )}
@@ -744,7 +744,7 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center justify-center gap-2 py-2 text-neutral-500 hover:text-[#ff5f1f] text-[11px] font-montserrat uppercase tracking-wider transition-colors"
+            className="w-full flex items-center justify-center gap-2 py-2 text-neutral-500 hover:text-[#FF5C00] text-[11px] font-montserrat uppercase tracking-wider transition-colors"
           >
             <LogOut size={14} />
             <span>End Session</span>
@@ -789,7 +789,7 @@ export default function AdminDashboardPage() {
                   });
                   setIsDivisionModalOpen(true);
                 }}
-                className="px-4 py-2 bg-[#ff5f1f] hover:bg-[#e04809] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#FF5C00] hover:bg-[#e05000] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Division</span>
@@ -813,7 +813,7 @@ export default function AdminDashboardPage() {
                   });
                   setIsProjectModalOpen(true);
                 }}
-                className="px-4 py-2 bg-[#ff5f1f] hover:bg-[#e04809] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#FF5C00] hover:bg-[#e05000] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Project Spec</span>
@@ -833,7 +833,7 @@ export default function AdminDashboardPage() {
                   });
                   setIsImpactModalOpen(true);
                 }}
-                className="px-4 py-2 bg-[#ff5f1f] hover:bg-[#e04809] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#FF5C00] hover:bg-[#e05000] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Impact Pillar</span>
@@ -861,7 +861,7 @@ export default function AdminDashboardPage() {
                   });
                   setIsMemberModalOpen(true);
                 }}
-                className="px-4 py-2 bg-[#ff5f1f] hover:bg-[#e04809] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#FF5C00] hover:bg-[#e05000] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Board Profile</span>
@@ -871,7 +871,7 @@ export default function AdminDashboardPage() {
             {activeTab === 'inquiries' && inquiries.length > 0 && (
               <button
                 onClick={handleExportInquiriesCSV}
-                className="px-4 py-2 border border-white/20 hover:border-[#ff5f1f] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+                className="px-4 py-2 border border-white/20 hover:border-[#FF5C00] text-white text-xs font-montserrat font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer"
               >
                 <Download size={14} />
                 <span>Export CSV</span>
@@ -894,7 +894,7 @@ export default function AdminDashboardPage() {
                 <div className="text-[11px] font-raleway text-neutral-400 mt-2">
                   Chairman, NBDO &amp; CEO listed
                 </div>
-                <div className="absolute top-4 right-4 text-[#ff5f1f]/80">
+                <div className="absolute top-4 right-4 text-[#FF5C00]/80">
                   <Users size={20} />
                 </div>
               </div>
@@ -909,7 +909,7 @@ export default function AdminDashboardPage() {
                 <div className="text-[11px] font-raleway text-neutral-400 mt-2">
                   Highway Plazas &amp; Modular Pods
                 </div>
-                <div className="absolute top-4 right-4 text-[#ff5f1f]/80">
+                <div className="absolute top-4 right-4 text-[#FF5C00]/80">
                   <Briefcase size={20} />
                 </div>
               </div>
@@ -924,7 +924,7 @@ export default function AdminDashboardPage() {
                 <div className="text-[11px] font-raleway text-neutral-400 mt-2">
                   {divisions.length} Divisions • {impacts.length} Impact Pillars
                 </div>
-                <div className="absolute top-4 right-4 text-[#ff5f1f]/80">
+                <div className="absolute top-4 right-4 text-[#FF5C00]/80">
                   <Layers size={20} />
                 </div>
               </div>
@@ -936,13 +936,13 @@ export default function AdminDashboardPage() {
                 <div className="text-3xl font-montserrat font-black text-white mt-2">
                   {inquiries.length}{' '}
                   {unreadInquiriesCount > 0 && (
-                    <span className="text-xs text-[#ff5f1f] font-bold">({unreadInquiriesCount} new)</span>
+                    <span className="text-xs text-[#FF5C00] font-bold">({unreadInquiriesCount} new)</span>
                   )}
                 </div>
                 <div className="text-[11px] font-raleway text-neutral-400 mt-2">
                   Transmissions received
                 </div>
-                <div className="absolute top-4 right-4 text-[#ff5f1f]/80">
+                <div className="absolute top-4 right-4 text-[#FF5C00]/80">
                   <Mail size={20} />
                 </div>
               </div>
@@ -956,11 +956,11 @@ export default function AdminDashboardPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <button
                   onClick={() => setActiveTab('about')}
-                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff5f1f] text-left transition-colors cursor-pointer"
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#FF5C00] text-left transition-colors cursor-pointer"
                 >
                   <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
                     <span>01. About &amp; Manifesto</span>
-                    <span className="text-[#ff5f1f]">&rarr;</span>
+                    <span className="text-[#FF5C00]">&rarr;</span>
                   </div>
                   <p className="font-raleway text-[11px] text-neutral-400 mt-1">
                     Edit central manifesto quote, authority citation, and dual flagship projects.
@@ -969,11 +969,11 @@ export default function AdminDashboardPage() {
 
                 <button
                   onClick={() => setActiveTab('missionVision')}
-                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff5f1f] text-left transition-colors cursor-pointer"
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#FF5C00] text-left transition-colors cursor-pointer"
                 >
                   <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
                     <span>02. Mission &amp; Vision</span>
-                    <span className="text-[#ff5f1f]">&rarr;</span>
+                    <span className="text-[#FF5C00]">&rarr;</span>
                   </div>
                   <p className="font-raleway text-[11px] text-neutral-400 mt-1">
                     Manage Mission statement, 3 Mission pillars, Vision statement, and 3 Vision milestones.
@@ -982,11 +982,11 @@ export default function AdminDashboardPage() {
 
                 <button
                   onClick={() => setActiveTab('divisions')}
-                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff5f1f] text-left transition-colors cursor-pointer"
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#FF5C00] text-left transition-colors cursor-pointer"
                 >
                   <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
                     <span>03. Divisions</span>
-                    <span className="text-[#ff5f1f]">&rarr;</span>
+                    <span className="text-[#FF5C00]">&rarr;</span>
                   </div>
                   <p className="font-raleway text-[11px] text-neutral-400 mt-1">
                     Manage Highway Supergrids, Smart Modular Homes, and NexMile Platform split blocks.
@@ -995,11 +995,11 @@ export default function AdminDashboardPage() {
 
                 <button
                   onClick={() => setActiveTab('projects')}
-                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff5f1f] text-left transition-colors cursor-pointer"
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#FF5C00] text-left transition-colors cursor-pointer"
                 >
                   <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
                     <span>04. Projects &amp; Works</span>
-                    <span className="text-[#ff5f1f]">&rarr;</span>
+                    <span className="text-[#FF5C00]">&rarr;</span>
                   </div>
                   <p className="font-raleway text-[11px] text-neutral-400 mt-1">
                     Edit specifications, image galleries, and filter tags for all works.
@@ -1008,11 +1008,11 @@ export default function AdminDashboardPage() {
 
                 <button
                   onClick={() => setActiveTab('impact')}
-                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff5f1f] text-left transition-colors cursor-pointer"
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#FF5C00] text-left transition-colors cursor-pointer"
                 >
                   <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
                     <span>05. Social Impact</span>
-                    <span className="text-[#ff5f1f]">&rarr;</span>
+                    <span className="text-[#FF5C00]">&rarr;</span>
                   </div>
                   <p className="font-raleway text-[11px] text-neutral-400 mt-1">
                     Manage 80% Women Workforce, 5,000 Green Jobs, and Zero Waste Construction pillars.
@@ -1021,11 +1021,11 @@ export default function AdminDashboardPage() {
 
                 <button
                   onClick={() => setActiveTab('team')}
-                  className="p-4 bg-black/60 border border-white/10 hover:border-[#ff5f1f] text-left transition-colors cursor-pointer"
+                  className="p-4 bg-black/60 border border-white/10 hover:border-[#FF5C00] text-left transition-colors cursor-pointer"
                 >
                   <div className="font-montserrat text-xs uppercase font-bold text-white flex items-center justify-between">
                     <span>06. Leadership Team</span>
-                    <span className="text-[#ff5f1f]">&rarr;</span>
+                    <span className="text-[#FF5C00]">&rarr;</span>
                   </div>
                   <p className="font-raleway text-[11px] text-neutral-400 mt-1">
                     Edit Chairman Sushanthlal, Dr. Shaji Sharma, CEO Ajayakumar, Malayalam bios &amp; portraits.
@@ -1089,7 +1089,7 @@ export default function AdminDashboardPage() {
                   type="text"
                   value={about.quoteAuthor}
                   onChange={(e) => setAbout({ ...about, quoteAuthor: e.target.value })}
-                  className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-montserrat font-bold text-[#ff5f1f]"
+                  className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-montserrat font-bold text-[#FF5C00]"
                 />
               </div>
             </div>
@@ -1102,7 +1102,7 @@ export default function AdminDashboardPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Project 1 */}
                 <div className="p-4 bg-black/60 border border-white/10 space-y-3">
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-[#ff5f1f]">
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-[#FF5C00]">
                     Flagship 01 Title
                   </label>
                   <input
@@ -1140,7 +1140,7 @@ export default function AdminDashboardPage() {
 
                 {/* Project 2 */}
                 <div className="p-4 bg-black/60 border border-white/10 space-y-3">
-                  <label className="block text-[11px] font-montserrat uppercase font-bold text-[#ff5f1f]">
+                  <label className="block text-[11px] font-montserrat uppercase font-bold text-[#FF5C00]">
                     Flagship 02 Title
                   </label>
                   <input
@@ -1181,7 +1181,7 @@ export default function AdminDashboardPage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#ff5f1f] hover:bg-[#e04809] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 bg-[#FF5C00] hover:bg-[#e05000] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {saving && <Loader2 size={14} className="animate-spin" />}
               <span>Save About Section</span>
@@ -1236,7 +1236,7 @@ export default function AdminDashboardPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Mission Card */}
               <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
-                <div className="flex items-center gap-2 text-[#ff5f1f] font-montserrat text-xs uppercase font-bold">
+                <div className="flex items-center gap-2 text-[#FF5C00] font-montserrat text-xs uppercase font-bold">
                   <Target size={16} />
                   <span>Mission Card</span>
                 </div>
@@ -1276,7 +1276,7 @@ export default function AdminDashboardPage() {
 
                 {/* Mission Pillars */}
                 <div className="space-y-3 pt-2 border-t border-white/10">
-                  <label className="block text-[10px] font-montserrat uppercase text-[#ff5f1f] font-bold">
+                  <label className="block text-[10px] font-montserrat uppercase text-[#FF5C00] font-bold">
                     3 Mission Pillars
                   </label>
                   {missionVision.missionPillars.map((pillar, idx) => (
@@ -1308,7 +1308,7 @@ export default function AdminDashboardPage() {
 
               {/* Vision Card */}
               <div className="p-6 bg-[#121212] border border-white/10 space-y-4">
-                <div className="flex items-center gap-2 text-[#ff5f1f] font-montserrat text-xs uppercase font-bold">
+                <div className="flex items-center gap-2 text-[#FF5C00] font-montserrat text-xs uppercase font-bold">
                   <Target size={16} />
                   <span>Vision Card</span>
                 </div>
@@ -1348,7 +1348,7 @@ export default function AdminDashboardPage() {
 
                 {/* Vision Milestones */}
                 <div className="space-y-3 pt-2 border-t border-white/10">
-                  <label className="block text-[10px] font-montserrat uppercase text-[#ff5f1f] font-bold">
+                  <label className="block text-[10px] font-montserrat uppercase text-[#FF5C00] font-bold">
                     3 Vision Milestones
                   </label>
                   {missionVision.visionMilestones.map((milestone, idx) => (
@@ -1382,7 +1382,7 @@ export default function AdminDashboardPage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 bg-[#ff5f1f] hover:bg-[#e04809] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 bg-[#FF5C00] hover:bg-[#e05000] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {saving && <Loader2 size={14} className="animate-spin" />}
               <span>Save Mission &amp; Vision</span>
@@ -1402,7 +1402,7 @@ export default function AdminDashboardPage() {
                     </div>
                     <div className="p-6">
                       <div
-                        className="text-[10px] font-montserrat uppercase tracking-wider text-[#ff5f1f] font-bold mb-1"
+                        className="text-[10px] font-montserrat uppercase tracking-wider text-[#FF5C00] font-bold mb-1"
                         dangerouslySetInnerHTML={{ __html: div.subtitle }}
                       />
                       <h3 className="font-montserrat text-lg font-bold text-white uppercase tracking-tight mb-2">
@@ -1424,7 +1424,7 @@ export default function AdminDashboardPage() {
                           setEditingDivision({ ...div });
                           setIsDivisionModalOpen(true);
                         }}
-                        className="px-3 py-1.5 bg-white/10 hover:bg-[#ff5f1f] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5C00] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <Edit size={12} />
                         <span>Edit</span>
@@ -1450,7 +1450,7 @@ export default function AdminDashboardPage() {
               {projects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="border border-white/10 bg-[#121212] flex flex-col justify-between overflow-hidden hover:border-[#ff5f1f]/50 transition-colors"
+                  className="border border-white/10 bg-[#121212] flex flex-col justify-between overflow-hidden hover:border-[#FF5C00]/50 transition-colors"
                 >
                   <div>
                     <div className="relative w-full h-44 bg-neutral-900 border-b border-white/10">
@@ -1460,13 +1460,13 @@ export default function AdminDashboardPage() {
                         fill
                         className="object-cover grayscale hover:grayscale-0 transition-all"
                       />
-                      <span className="absolute top-3 left-3 bg-black/80 border border-[#ff5f1f]/50 px-2 py-0.5 text-[9px] uppercase font-mono text-[#ff5f1f] font-bold">
+                      <span className="absolute top-3 left-3 bg-black/80 border border-[#FF5C00]/50 px-2 py-0.5 text-[9px] uppercase font-mono text-[#FF5C00] font-bold">
                         {proj.category}
                       </span>
                     </div>
 
                     <div className="p-6">
-                      <h3 className="font-montserrat text-base font-extrabold text-[#ff5f1f] uppercase tracking-tight mb-1">
+                      <h3 className="font-montserrat text-base font-extrabold text-[#FF5C00] uppercase tracking-tight mb-1">
                         {proj.title}
                       </h3>
                       <div className="text-xs font-montserrat uppercase text-white tracking-wider mb-3">
@@ -1500,7 +1500,7 @@ export default function AdminDashboardPage() {
                           setEditingProject({ ...proj });
                           setIsProjectModalOpen(true);
                         }}
-                        className="px-3 py-1.5 bg-white/10 hover:bg-[#ff5f1f] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5C00] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Edit size={12} />
                         <span>Edit</span>
@@ -1532,7 +1532,7 @@ export default function AdminDashboardPage() {
                       <Image src={imp.image} alt={imp.title} fill className="object-cover" />
                     </div>
                     <div className="p-6">
-                      <div className="text-[10px] font-montserrat uppercase tracking-wider text-[#ff5f1f] font-bold mb-1">
+                      <div className="text-[10px] font-montserrat uppercase tracking-wider text-[#FF5C00] font-bold mb-1">
                         {imp.badge}
                       </div>
                       <h3 className="font-montserrat text-lg font-bold text-white uppercase tracking-tight mb-2">
@@ -1551,7 +1551,7 @@ export default function AdminDashboardPage() {
                           setEditingImpact({ ...imp });
                           setIsImpactModalOpen(true);
                         }}
-                        className="px-3 py-1.5 bg-white/10 hover:bg-[#ff5f1f] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 bg-white/10 hover:bg-[#FF5C00] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 cursor-pointer"
                       >
                         <Edit size={12} />
                         <span>Edit</span>
@@ -1578,7 +1578,7 @@ export default function AdminDashboardPage() {
                 <div
                   key={member.id}
                   className={`border bg-[#121212] p-6 flex flex-col justify-between transition-all ${
-                    member.isHidden ? 'border-dashed border-white/20 opacity-60' : 'border-white/10 hover:border-[#ff5f1f]/50'
+                    member.isHidden ? 'border-dashed border-white/20 opacity-60' : 'border-white/10 hover:border-[#FF5C00]/50'
                   }`}
                 >
                   <div>
@@ -1593,7 +1593,7 @@ export default function AdminDashboardPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 font-mono bg-white/10 text-[#ff5f1f] font-bold truncate">
+                          <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 font-mono bg-white/10 text-[#FF5C00] font-bold truncate">
                             {member.badge || member.roleTitle}
                           </span>
                           <span className={`text-[9px] px-1.5 py-0.5 uppercase font-mono font-bold ${
@@ -1649,7 +1649,7 @@ export default function AdminDashboardPage() {
                           setEditingMember({ ...member });
                           setIsMemberModalOpen(true);
                         }}
-                        className="px-2.5 py-1.5 bg-white/10 hover:bg-[#ff5f1f] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-2.5 py-1.5 bg-white/10 hover:bg-[#FF5C00] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Edit size={12} />
                         <span>Edit</span>
@@ -1697,7 +1697,7 @@ export default function AdminDashboardPage() {
                         updated[index].number = e.target.value;
                         setFacts(updated);
                       }}
-                      className="w-full bg-[#161616] border border-white/15 px-3 py-2 text-white font-montserrat font-bold text-sm focus:outline-none focus:border-[#ff5f1f]"
+                      className="w-full bg-[#161616] border border-white/15 px-3 py-2 text-white font-montserrat font-bold text-sm focus:outline-none focus:border-[#FF5C00]"
                     />
                   </div>
 
@@ -1713,7 +1713,7 @@ export default function AdminDashboardPage() {
                         updated[index].title = e.target.value;
                         setFacts(updated);
                       }}
-                      className="w-full bg-[#161616] border border-white/15 px-3 py-2 text-white font-montserrat text-sm focus:outline-none focus:border-[#ff5f1f]"
+                      className="w-full bg-[#161616] border border-white/15 px-3 py-2 text-white font-montserrat text-sm focus:outline-none focus:border-[#FF5C00]"
                     />
                   </div>
                 </div>
@@ -1723,7 +1723,7 @@ export default function AdminDashboardPage() {
             <button
               onClick={handleSaveFacts}
               disabled={saving}
-              className="px-6 py-2.5 bg-[#ff5f1f] hover:bg-[#e04809] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 bg-[#FF5C00] hover:bg-[#e05000] text-white font-montserrat font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
               <span>Save Facts Changes</span>
@@ -1760,14 +1760,14 @@ export default function AdminDashboardPage() {
                       <tr
                         key={inq.id}
                         className={`hover:bg-white/5 transition-colors cursor-pointer ${
-                          inq.status === 'UNREAD' ? 'bg-[#ff5f1f]/5' : ''
+                          inq.status === 'UNREAD' ? 'bg-[#FF5C00]/5' : ''
                         }`}
                         onClick={() => setSelectedInquiry(inq)}
                       >
                         <td className="p-4">
                           <span className={`px-2 py-0.5 text-[9px] font-mono font-bold uppercase rounded ${
                             inq.status === 'UNREAD'
-                              ? 'bg-[#ff5f1f] text-white'
+                              ? 'bg-[#FF5C00] text-white'
                               : inq.status === 'READ'
                               ? 'bg-emerald-950 text-emerald-300'
                               : 'bg-neutral-800 text-neutral-400'
@@ -1870,7 +1870,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) => setEditingDivision({ ...editingDivision, image: e.target.value })}
                         className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-mono"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff5f1f] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#FF5C00] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
                         <Upload size={12} />
                         <span>Upload Photo</span>
                         <input
@@ -1917,7 +1917,7 @@ export default function AdminDashboardPage() {
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
                   <button type="button" onClick={() => setIsDivisionModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
-                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff5f1f] text-white text-xs font-montserrat font-bold uppercase">Save Division</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#FF5C00] text-white text-xs font-montserrat font-bold uppercase">Save Division</button>
                 </div>
               </form>
             </div>
@@ -1983,7 +1983,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) => setEditingImpact({ ...editingImpact, image: e.target.value })}
                         className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-mono"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff5f1f] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#FF5C00] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
                         <Upload size={12} />
                         <span>Upload Photo</span>
                         <input
@@ -2009,7 +2009,7 @@ export default function AdminDashboardPage() {
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
                   <button type="button" onClick={() => setIsImpactModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
-                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff5f1f] text-white text-xs font-montserrat font-bold uppercase">Save Pillar</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#FF5C00] text-white text-xs font-montserrat font-bold uppercase">Save Pillar</button>
                 </div>
               </form>
             </div>
@@ -2037,7 +2037,7 @@ export default function AdminDashboardPage() {
                       value={editingMember.name}
                       onChange={(e) => setEditingMember({ ...editingMember, name: e.target.value })}
                       placeholder="e.g. Sushanthlal Krishnan"
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff5f1f]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#FF5C00]"
                     />
                   </div>
 
@@ -2049,7 +2049,7 @@ export default function AdminDashboardPage() {
                       value={editingMember.roleTitle}
                       onChange={(e) => setEditingMember({ ...editingMember, roleTitle: e.target.value })}
                       placeholder="e.g. Chairman"
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff5f1f]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#FF5C00]"
                     />
                   </div>
                 </div>
@@ -2062,7 +2062,7 @@ export default function AdminDashboardPage() {
                       value={editingMember.badge || ''}
                       onChange={(e) => setEditingMember({ ...editingMember, badge: e.target.value })}
                       placeholder="e.g. Director & NBDO"
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff5f1f]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#FF5C00]"
                     />
                   </div>
 
@@ -2072,7 +2072,7 @@ export default function AdminDashboardPage() {
                       type="number"
                       value={editingMember.order}
                       onChange={(e) => setEditingMember({ ...editingMember, order: Number(e.target.value) })}
-                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#ff5f1f]"
+                      className="w-full bg-black/60 border border-white/15 px-3 py-2 text-white text-xs font-raleway focus:outline-none focus:border-[#FF5C00]"
                     />
                   </div>
                 </div>
@@ -2090,7 +2090,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) => setEditingMember({ ...editingMember, image: e.target.value })}
                         className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-raleway"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff5f1f] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#FF5C00] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
                         <Upload size={12} />
                         <span>Upload Photo</span>
                         <input
@@ -2143,7 +2143,7 @@ export default function AdminDashboardPage() {
                     id="member-hidden"
                     checked={editingMember.isHidden}
                     onChange={(e) => setEditingMember({ ...editingMember, isHidden: e.target.checked })}
-                    className="accent-[#ff5f1f]"
+                    className="accent-[#FF5C00]"
                   />
                   <label htmlFor="member-hidden" className="text-xs font-raleway text-neutral-300">
                     Hide this profile from public website
@@ -2152,7 +2152,7 @@ export default function AdminDashboardPage() {
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
                   <button type="button" onClick={() => setIsMemberModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
-                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff5f1f] text-white text-xs font-montserrat font-bold uppercase">Save Profile</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#FF5C00] text-white text-xs font-montserrat font-bold uppercase">Save Profile</button>
                 </div>
               </form>
             </div>
@@ -2229,7 +2229,7 @@ export default function AdminDashboardPage() {
                         onChange={(e) => setEditingProject({ ...editingProject, image: e.target.value })}
                         className="w-full bg-black/60 border border-white/15 px-3 py-1.5 text-white text-xs font-mono"
                       />
-                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#ff5f1f] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 hover:bg-[#FF5C00] text-white text-[10px] font-montserrat uppercase font-bold cursor-pointer">
                         <Upload size={12} />
                         <span>Upload Photo</span>
                         <input
@@ -2268,7 +2268,7 @@ export default function AdminDashboardPage() {
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
                   <button type="button" onClick={() => setIsProjectModalOpen(false)} className="px-4 py-2 border border-white/20 text-xs font-montserrat uppercase">Cancel</button>
-                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#ff5f1f] text-white text-xs font-montserrat font-bold uppercase">Save Project</button>
+                  <button type="submit" disabled={saving} className="px-6 py-2 bg-[#FF5C00] text-white text-xs font-montserrat font-bold uppercase">Save Project</button>
                 </div>
               </form>
             </div>
@@ -2281,7 +2281,7 @@ export default function AdminDashboardPage() {
             <div data-lenis-prevent className="bg-[#121212] border border-white/20 w-full max-w-lg max-h-[90vh] overflow-y-auto custom-drawer-scroll p-6 relative space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <span className={`text-[10px] font-mono px-2 py-0.5 uppercase font-bold ${
-                  selectedInquiry.status === 'UNREAD' ? 'bg-[#ff5f1f] text-white' : 'bg-emerald-950 text-emerald-300'
+                  selectedInquiry.status === 'UNREAD' ? 'bg-[#FF5C00] text-white' : 'bg-emerald-950 text-emerald-300'
                 }`}>
                   {selectedInquiry.status} Transmission
                 </span>
@@ -2291,7 +2291,7 @@ export default function AdminDashboardPage() {
               <div>
                 <div className="text-sm font-montserrat font-bold text-white uppercase">{selectedInquiry.name}</div>
                 <div className="text-xs font-raleway text-neutral-400 mt-1">
-                  Email: <a href={`mailto:${selectedInquiry.email}`} className="text-[#ff5f1f] hover:underline">{selectedInquiry.email}</a>
+                  Email: <a href={`mailto:${selectedInquiry.email}`} className="text-[#FF5C00] hover:underline">{selectedInquiry.email}</a>
                 </div>
                 {selectedInquiry.phone && (
                   <div className="text-xs font-raleway text-neutral-400">

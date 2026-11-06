@@ -104,7 +104,7 @@ export default function ImpactSection() {
             return (
               <div
                 key={item.id}
-                className="group border border-white/10 bg-neutral-950 flex flex-col hover:border-[#ff5f1f]/50 transition-all duration-400"
+                className="group border border-white/10 bg-neutral-950 flex flex-col hover:border-[#FF5C00]/50 transition-all duration-400"
               >
                 <div className="relative w-full h-52 overflow-hidden bg-neutral-900">
                   <Image
@@ -117,7 +117,7 @@ export default function ImpactSection() {
                 </div>
 
                 <div className="p-8 flex flex-col flex-grow">
-                  <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff5f1f] font-bold mb-3">
+                  <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#FF5C00] font-bold mb-3">
                     {displayBadge}
                   </div>
                   <h4 className="font-montserrat text-lg font-black text-white uppercase tracking-tight mb-4">
@@ -130,7 +130,7 @@ export default function ImpactSection() {
                   <div className="pt-4 border-t border-white/10">
                     <a
                       href="#contact"
-                      className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff5f1f] hover:text-white transition-colors inline-block"
+                      className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#FF5C00] hover:text-white transition-colors inline-block"
                     >
                       {language === 'ml' ? 'സാൽഫോർഡുമായി പങ്കാളിയാകൂ →' : 'Partner With Salford →'}
                     </a>
