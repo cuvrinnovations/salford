@@ -49,6 +49,7 @@ async function main() {
       malayalamBio: 'കോർപ്പറേറ്റ് നിയമാനുസൃത നിർവ്വഹണം, ബിസിനസ് മോട്ടിവേഷൻ, സോഷ്യൽ എന്റർപ്രൈസ് രംഗങ്ങളിലെ പ്രഗത്ഭനായ നേതാവ്. ദേശീയ തലത്തിലുള്ള ബിസിനസ് വികസനത്തിനും വളർച്ചയ്ക്കും നേതൃത്വം നൽകുന്നു.',
       image: '/assets/team_shaji_sharma.jpg',
       order: 2,
+      isHidden: true,
       category: 'LEADERSHIP',
     },
     {

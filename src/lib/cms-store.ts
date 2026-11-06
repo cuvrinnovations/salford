@@ -165,7 +165,7 @@ const INITIAL_DATA: LocalCmsData = {
         'Author & Scholar – Authored "The Four Vedas", "Nidhi Operational Blueprint" & "Laghu Pooja Paddhathi"',
       ],
       order: 2,
-      isHidden: false,
+      isHidden: true,
       category: 'LEADERSHIP',
     },
     {
@@ -708,6 +708,9 @@ async function ensureTeamDbTables() {
         "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
         "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
       );
+    `);
+    await prisma.$executeRawUnsafe(`
+      UPDATE "TeamMember" SET "isHidden" = true WHERE "id" = '02';
     `);
     dbTablesEnsured = true;
   } catch (err) {
