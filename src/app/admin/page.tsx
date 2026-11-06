@@ -126,16 +126,39 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     async function loadData() {
       try {
-        const meRes = await fetch('/api/admin/me');
+        if (typeof window !== 'undefined') {
+          const handoffTs = Number(sessionStorage.getItem('salford_login_handoff') || '0');
+          if (!handoffTs || Date.now() - handoffTs > 15000) {
+            sessionStorage.removeItem('salford_login_handoff');
+            await fetch('/api/admin/logout', { method: 'POST' });
+            router.replace('/admin/login');
+            return;
+          }
+        }
+
+        const meRes = await fetch('/api/admin/me', { cache: 'no-store' });
         if (!meRes.ok) {
-          router.push('/admin/login');
+          if (typeof window !== 'undefined') {
+            sessionStorage.removeItem('salford_login_handoff');
+          }
+          router.replace('/admin/login');
           return;
         }
         const meData = await meRes.json();
+        if (!meData?.authenticated || !meData?.user) {
+          if (typeof window !== 'undefined') {
+            sessionStorage.removeItem('salford_login_handoff');
+          }
+          router.replace('/admin/login');
+          return;
+        }
+        if (typeof window !== 'undefined') {
+          sessionStorage.removeItem('salford_login_handoff');
+        }
         setCurrentUser(meData.user);
 
         // Fetch all sections in parallel via the unified /api/content endpoint
-        const contentRes = await fetch('/api/content');
+        const contentRes = await fetch('/api/content', { cache: 'no-store' });
         const contentData = await contentRes.json();
 
         if (contentData.about) setAbout(contentData.about);
@@ -146,18 +169,18 @@ export default function AdminDashboardPage() {
         if (contentData.facts) setFacts(contentData.facts);
 
         // Fetch team (including hidden profiles)
-        const teamRes = await fetch('/api/admin/team');
+        const teamRes = await fetch('/api/admin/team', { cache: 'no-store' });
         const teamData = await teamRes.json();
         if (teamData.members) setTeam(teamData.members);
 
         // Fetch Inquiries
-        const inqRes = await fetch('/api/admin/inquiries');
+        const inqRes = await fetch('/api/admin/inquiries', { cache: 'no-store' });
         const inqData = await inqRes.json();
         if (inqData.inquiries) setInquiries(inqData.inquiries);
+        setLoading(false);
       } catch (err) {
         console.error('Failed to load CMS data:', err);
-      } finally {
-        setLoading(false);
+        router.replace('/admin/login');
       }
     }
     loadData();
@@ -165,8 +188,11 @@ export default function AdminDashboardPage() {
 
   // Logout handler
   const handleLogout = async () => {
+    if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('salford_admin_authenticated');
+    }
     await fetch('/api/admin/logout', { method: 'POST' });
-    router.push('/admin/login');
+    router.replace('/admin/login');
   };
 
   // Image Uploader
@@ -495,13 +521,13 @@ export default function AdminDashboardPage() {
     document.body.removeChild(link);
   };
 
-  if (loading) {
+  if (loading || !currentUser) {
     return (
       <div className="min-h-screen bg-black text-white flex items-center justify-center">
         <div className="text-center space-y-4">
           <Loader2 size={36} className="animate-spin text-[#ff264a] mx-auto" />
           <p className="font-montserrat text-xs uppercase tracking-widest text-neutral-400">
-            Connecting to Salford Cooperative CMS...
+            Verifying Administrator Credentials...
           </p>
         </div>
       </div>

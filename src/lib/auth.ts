@@ -2,9 +2,9 @@ import bcrypt from 'bcryptjs';
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 
-const JWT_SECRET_STRING = process.env.ADMIN_JWT_SECRET || 'salford-mscs-secret-key-2026-super-secure';
+const JWT_SECRET_STRING = process.env.ADMIN_JWT_SECRET || 'salford-mscs-secret-key-2026-v2-strict-auth';
 const JWT_SECRET = new TextEncoder().encode(JWT_SECRET_STRING);
-export const AUTH_COOKIE_NAME = 'salford_admin_session';
+export const AUTH_COOKIE_NAME = 'salford_admin_session_v2';
 
 export async function hashPassword(password: string): Promise<string> {
   const salt = await bcrypt.genSalt(10);
@@ -19,7 +19,7 @@ export async function signAdminToken(payload: { id: string; email: string; name:
   return new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
-    .setExpirationTime('7d')
+    .setExpirationTime('2h')
     .sign(JWT_SECRET);
 }
 

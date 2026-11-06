@@ -61,7 +61,7 @@ export async function POST(req: Request) {
       user: { id: adminId, email: email.toLowerCase(), name: adminName },
     });
 
-    // Set HTTP-only secure cookie
+    // Set HTTP-only session cookie (no 7-day persistent maxAge) and clear legacy cookie
     response.cookies.set({
       name: AUTH_COOKIE_NAME,
       value: token,
@@ -69,7 +69,13 @@ export async function POST(req: Request) {
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
       path: '/',
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+    });
+    response.cookies.set({
+      name: 'salford_admin_session',
+      value: '',
+      httpOnly: true,
+      path: '/',
+      maxAge: 0,
     });
 
     return response;

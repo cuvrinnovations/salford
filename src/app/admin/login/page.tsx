@@ -30,8 +30,10 @@ export default function AdminLoginPage() {
         throw new Error(data.error || 'Login failed');
       }
 
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem('salford_login_handoff', String(Date.now()));
+      }
       router.push('/admin');
-      router.refresh();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Invalid credentials');
     } finally {
