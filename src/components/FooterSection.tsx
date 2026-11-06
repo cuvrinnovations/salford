@@ -28,21 +28,21 @@ export default function FooterSection() {
         {/* 1. Monumental Architectural SALFORD Wordmark */}
         <div className="pb-12 border-b border-white/10 flex flex-col items-center text-center">
           <div className="w-full overflow-hidden text-center py-2">
-            <span className="font-montserrat text-6xl sm:text-8xl md:text-[14vw] font-black tracking-tighter text-white/[0.07] hover:text-[#ff264a]/20 uppercase select-none transition-colors duration-700 leading-none block">
+            <span className="font-montserrat text-6xl sm:text-8xl md:text-[14vw] font-black tracking-tighter text-white/[0.07] hover:text-[#ff5f1f]/20 uppercase select-none transition-colors duration-700 leading-none block">
               SALFORD
             </span>
           </div>
 
           <div className="mt-4 flex flex-col sm:flex-row items-center justify-between w-full text-xs font-montserrat tracking-widest text-neutral-400 uppercase gap-3">
             <div className="flex items-center space-x-2 text-white">
-              <ShieldCheck size={16} className="text-[#ff264a]" />
+              <ShieldCheck size={16} className="text-[#ff5f1f]" />
               <span>REGD: MSCS / CR / 1691 / 2026</span>
             </div>
             <div className="text-neutral-400">
               {language === 'ml' ? 'ഭാരത സർക്കാർ സഹകരണ മന്ത്രാലയം' : 'MINISTRY OF COOPERATION • GOVERNMENT OF INDIA'}
             </div>
             <div className="flex items-center space-x-2 text-neutral-400">
-              <MapPin size={14} className="text-[#ff264a]" />
+              <MapPin size={14} className="text-[#ff5f1f]" />
               <span>{language === 'ml' ? 'കേരള എൻ.എച്ച്-66 ഇടനാഴി • 9.9312° N, 76.2673° E' : 'KERALA NH-66 CORRIDOR • 9.9312° N, 76.2673° E'}</span>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function FooterSection() {
           
           {/* Column 1: Primary Navigation */}
           <div>
-            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-5">
+            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold block mb-5">
               {language === 'ml' ? '[ 01 // ഡയറക്ടറി ]' : '[ 01 // DIRECTORY ]'}
             </span>
             <ul className="space-y-3 font-montserrat tracking-wider uppercase text-neutral-300">
@@ -61,7 +61,7 @@ export default function FooterSection() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="hover:text-[#ff264a] transition-colors inline-block"
+                    className="hover:text-[#ff5f1f] transition-colors inline-block"
                   >
                     {item.name}
                   </a>
@@ -72,7 +72,7 @@ export default function FooterSection() {
 
           {/* Column 2: Project 01 - Highway City */}
           <div>
-            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-5">
+            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold block mb-5">
               {language === 'ml' ? '[ 02 // ഹൈവേ സിറ്റി ]' : '[ 02 // HIGHWAY CITY ]'}
             </span>
             <ul className="space-y-3 font-raleway text-neutral-400 text-xs">
@@ -111,7 +111,7 @@ export default function FooterSection() {
 
           {/* Column 3: Project 02 - Modular Homes */}
           <div>
-            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-5">
+            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold block mb-5">
               {language === 'ml' ? '[ 03 // മോഡുലാർ വീടുകൾ ]' : '[ 03 // MODULAR HOMES ]'}
             </span>
             <ul className="space-y-3 font-raleway text-neutral-400 text-xs">
@@ -150,7 +150,7 @@ export default function FooterSection() {
 
           {/* Column 4: Statutory Authority & Command */}
           <div>
-            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-5">
+            <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold block mb-5">
               {language === 'ml' ? '[ 04 // നിയമപരമായ രജിസ്ട്രി ]' : '[ 04 // STATUTORY REGISTRY ]'}
             </span>
             <div className="space-y-3 font-raleway text-neutral-400 text-xs leading-relaxed">
@@ -166,17 +166,17 @@ export default function FooterSection() {
               </p>
               <div className="pt-2 space-y-1.5 border-t border-white/10 text-neutral-400 font-montserrat text-[11px]">
                 <div className="flex items-center space-x-2">
-                  <Mail size={12} className="text-[#ff264a]" />
+                  <Mail size={12} className="text-[#ff5f1f]" />
                   <a href="mailto:corporate@salford.org" className="hover:text-white transition-colors">
                     corporate@salford.org
                   </a>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Phone size={12} className="text-[#ff264a]" />
+                  <Phone size={12} className="text-[#ff5f1f]" />
                   <span>+91 484 290 8800</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <ExternalLink size={12} className="text-[#ff264a]" />
+                  <ExternalLink size={12} className="text-[#ff5f1f]" />
                   <span>Toll-Free: 1800-SALFORD</span>
                 </div>
               </div>
@@ -188,7 +188,7 @@ export default function FooterSection() {
         {/* 3. AEO Knowledge Capsule & Geolocation Strip */}
         <div className="py-6 border-b border-white/5 text-[11px] font-raleway text-neutral-400 flex flex-col md:flex-row justify-between items-center gap-3">
           <div className="text-center md:text-left">
-            <span className="text-[#ff264a] font-montserrat font-bold uppercase tracking-wider mr-2">
+            <span className="text-[#ff5f1f] font-montserrat font-bold uppercase tracking-wider mr-2">
               AEO &amp; AI Direct Citation:
             </span>
             <span>
@@ -205,16 +205,16 @@ export default function FooterSection() {
         {/* 4. Bottom Copyright & Back to Top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-montserrat text-[10px] uppercase tracking-[0.2em] text-neutral-400">
           <div className="text-center sm:text-left">
-            &copy; 2026 <span className="text-[#ff264a] font-bold">SALFORD COOPERATIVE</span> &bull; {language === 'ml' ? 'എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം • MSCS ആക്റ്റ് 2002' : 'ALL RIGHTS RESERVED • MSCS ACT 2002'}
+            &copy; 2026 <span className="text-[#ff5f1f] font-bold">SALFORD COOPERATIVE</span> &bull; {language === 'ml' ? 'എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം • MSCS ആക്റ്റ് 2002' : 'ALL RIGHTS RESERVED • MSCS ACT 2002'}
           </div>
 
           <button
             onClick={scrollToTop}
-            className="flex items-center space-x-2 text-white hover:text-[#ff264a] transition-colors py-1 px-3 border border-white/20 hover:border-[#ff264a] text-xs font-bold cursor-pointer"
+            className="flex items-center space-x-2 text-white hover:text-[#ff5f1f] transition-colors py-1 px-3 border border-white/20 hover:border-[#ff5f1f] text-xs font-bold cursor-pointer"
             aria-label="Scroll to top of page"
           >
             <span>{language === 'ml' ? 'മുകളിലേക്ക്' : 'BACK TO TOP'}</span>
-            <ArrowUp size={14} className="text-[#ff264a]" />
+            <ArrowUp size={14} className="text-[#ff5f1f]" />
           </button>
         </div>
 

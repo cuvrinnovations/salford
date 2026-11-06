@@ -263,7 +263,7 @@ export default function WorksSection() {
             onClick={() => setActiveFilter('all')}
             className={`font-montserrat text-xs uppercase tracking-[0.2em] font-bold transition-all pb-1 border-b ${
               activeFilter === 'all'
-                ? 'text-[#ff264a] border-[#ff264a]'
+                ? 'text-[#ff5f1f] border-[#ff5f1f]'
                 : 'text-neutral-500 border-transparent hover:text-white'
             }`}
           >
@@ -273,7 +273,7 @@ export default function WorksSection() {
             onClick={() => setActiveFilter('highway')}
             className={`font-montserrat text-xs uppercase tracking-[0.2em] font-bold transition-all pb-1 border-b ${
               activeFilter === 'highway'
-                ? 'text-[#ff264a] border-[#ff264a]'
+                ? 'text-[#ff5f1f] border-[#ff5f1f]'
                 : 'text-neutral-500 border-transparent hover:text-white'
             }`}
           >
@@ -283,7 +283,7 @@ export default function WorksSection() {
             onClick={() => setActiveFilter('modular')}
             className={`font-montserrat text-xs uppercase tracking-[0.2em] font-bold transition-all pb-1 border-b ${
               activeFilter === 'modular'
-                ? 'text-[#ff264a] border-[#ff264a]'
+                ? 'text-[#ff5f1f] border-[#ff5f1f]'
                 : 'text-neutral-500 border-transparent hover:text-white'
             }`}
           >
@@ -307,7 +307,7 @@ export default function WorksSection() {
             return (
               <div
                 key={work.id}
-                className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
+                className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff5f1f]/60 transition-all duration-500 overflow-hidden"
               >
                 {/* Image Container with Smooth Zoom on Hover */}
                 <div className="relative w-full h-56 md:h-64 overflow-hidden bg-neutral-900">
@@ -324,12 +324,12 @@ export default function WorksSection() {
                 <div className="p-8 flex flex-col flex-grow text-center bg-[#121212]">
                   {/* Category / Date Tag */}
                   <div
-                    className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-3"
+                    className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff5f1f] font-bold mb-3"
                     dangerouslySetInnerHTML={{ __html: displayTag }}
                   />
 
                   {/* Card Title in Salford Crimson */}
-                  <h4 className="font-montserrat text-xl font-extrabold text-[#ff264a] uppercase tracking-tight mb-2">
+                  <h4 className="font-montserrat text-xl font-extrabold text-[#ff5f1f] uppercase tracking-tight mb-2">
                     {displayTitle}
                   </h4>
 
@@ -377,12 +377,12 @@ export default function WorksSection() {
             onClick={() => setSelectedWork(null)}
           >
             <div
-              className="relative max-w-4xl w-full bg-[#121212] border border-[#ff264a]/50 p-6 md:p-10 max-h-[90vh] overflow-y-auto custom-drawer-scroll"
+              className="relative max-w-4xl w-full bg-[#121212] border border-[#ff5f1f]/50 p-6 md:p-10 max-h-[90vh] overflow-y-auto custom-drawer-scroll"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setSelectedWork(null)}
-                className="absolute top-4 right-4 text-white hover:text-[#ff264a] p-2 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 text-white hover:text-[#ff5f1f] p-2 transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X size={26} />
@@ -401,7 +401,7 @@ export default function WorksSection() {
               {/* Header Details */}
               <div className="text-center mb-6">
                 <span
-                  className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-2"
+                  className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold block mb-2"
                   dangerouslySetInnerHTML={{ __html: displayTag }}
                 />
                 <h3 className="font-montserrat text-2xl md:text-3xl font-black uppercase text-white tracking-tight mb-2">
@@ -417,7 +417,7 @@ export default function WorksSection() {
 
               {/* Technical Specifications Bento */}
               <div className="border-t border-white/10 pt-6 mt-6">
-                <h4 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-4 text-center">
+                <h4 className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold mb-4 text-center">
                   {language === 'ml' ? 'സാങ്കേതിക സവിശേഷതകളും മാനദണ്ഡങ്ങളും' : 'Technical Highlights & Compliance'}
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-2xl mx-auto">
@@ -426,7 +426,7 @@ export default function WorksSection() {
                       key={i}
                       className="flex items-center space-x-3 p-3 bg-neutral-900/60 border border-white/5 text-xs text-neutral-200 font-raleway"
                     >
-                      <CheckCircle2 size={16} className="text-[#ff264a] flex-shrink-0" />
+                      <CheckCircle2 size={16} className="text-[#ff5f1f] flex-shrink-0" />
                       <span>{spec}</span>
                     </div>
                   ))}

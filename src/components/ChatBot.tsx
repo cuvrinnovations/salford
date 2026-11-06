@@ -163,11 +163,11 @@ export default function ChatBot() {
         {!isOpen && (
           <button
             onClick={() => setIsOpen(true)}
-            className="group relative flex items-center gap-3 pl-2 pr-5 py-2 bg-white text-neutral-900 border-2 border-[#ff264a] shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_12px_40px_rgba(255,38,74,0.45)] transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
+            className="group relative flex items-center gap-3 pl-2 pr-5 py-2 bg-white text-neutral-900 border-2 border-[#ff5f1f] shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_12px_40px_rgba(255,95,31,0.45)] transition-all duration-300 rounded-full cursor-pointer hover:scale-105"
             aria-label="Open Salford AI Assistant (Alfie)"
           >
             {/* High-Visibility Mascot Avatar (Alfie) */}
-            <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#ff264a] shadow-md shadow-[#ff264a]/30 shrink-0 bg-neutral-100">
+            <div className="relative w-11 h-11 rounded-full overflow-hidden border-2 border-[#ff5f1f] shadow-md shadow-[#ff5f1f]/30 shrink-0 bg-neutral-100">
               <Image
                 src="/assets/salford_alfie.jpg"
                 alt="Alfie - Salford AI Assistant"
@@ -185,7 +185,7 @@ export default function ChatBot() {
               <span className="font-montserrat text-xs uppercase tracking-widest font-black text-neutral-900">
                 {language === 'ml' ? 'ആൽഫി • സാൽഫോർഡ് AI' : 'Alfie • Salford AI'}
               </span>
-              <span className="text-[9px] font-mono text-[#ff264a] tracking-wider font-bold">
+              <span className="text-[9px] font-mono text-[#ff5f1f] tracking-wider font-bold">
                 {language === 'ml' ? 'ഓൺലൈൻ • സഹായത്തിന്' : 'Online • Assistant'}
               </span>
             </div>
@@ -200,12 +200,12 @@ export default function ChatBot() {
           className="fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] h-[590px] max-h-[85vh] bg-white border-2 border-neutral-200/90 shadow-2xl shadow-black/50 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-300 rounded-2xl"
         >
           {/* Top Decorative Border Accent */}
-          <div className="h-[3px] w-full bg-[#ff264a] shrink-0" />
+          <div className="h-[3px] w-full bg-[#ff5f1f] shrink-0" />
 
           {/* Chat Window Header (Crisp White with Crimson Accent) */}
           <div className="p-4 bg-white border-b border-neutral-200 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3.5">
-              <div className="relative w-12 h-12 rounded-2xl border-2 border-[#ff264a] p-0.5 bg-neutral-50 shadow-md shadow-[#ff264a]/20 flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="relative w-12 h-12 rounded-2xl border-2 border-[#ff5f1f] p-0.5 bg-neutral-50 shadow-md shadow-[#ff5f1f]/20 flex items-center justify-center shrink-0 overflow-hidden">
                 <Image
                   src="/assets/salford_alfie.jpg"
                   alt="Alfie - Salford AI Assistant"
@@ -222,7 +222,7 @@ export default function ChatBot() {
                   </span>
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 </div>
-                <div className="text-[10px] font-mono text-[#ff264a] uppercase tracking-wider font-bold">
+                <div className="text-[10px] font-mono text-[#ff5f1f] uppercase tracking-wider font-bold">
                   {language === 'ml' ? 'ഭാരത സർക്കാർ • MSCS/CR/1691/2026' : 'Govt. of India • MSCS/CR/1691/2026'}
                 </div>
               </div>
@@ -251,7 +251,7 @@ export default function ChatBot() {
                 className={`flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start items-start'}`}
               >
                 {msg.role === 'assistant' && (
-                  <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff264a]/70 bg-white shrink-0 mt-0.5 shadow-xs">
+                  <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff5f1f]/70 bg-white shrink-0 mt-0.5 shadow-xs">
                     <Image
                       src="/assets/salford_alfie.jpg"
                       alt="Alfie"
@@ -265,7 +265,7 @@ export default function ChatBot() {
                   <div
                     className={`max-w-[85%] p-3.5 leading-relaxed rounded-2xl ${
                       msg.role === 'user'
-                        ? 'rounded-tr-xs bg-[#ff264a] text-white font-medium shadow-sm'
+                        ? 'rounded-tr-xs bg-[#ff5f1f] text-white font-medium shadow-sm'
                         : 'rounded-tl-xs bg-white border border-neutral-200/90 text-neutral-800 shadow-xs whitespace-pre-wrap font-medium'
                     }`}
                   >
@@ -280,7 +280,7 @@ export default function ChatBot() {
 
             {isTyping && (
               <div className="flex gap-2.5 items-center">
-                <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff264a]/70 bg-white shrink-0 shadow-xs">
+                <div className="w-8 h-8 rounded-full overflow-hidden border-2 border-[#ff5f1f]/70 bg-white shrink-0 shadow-xs">
                   <Image
                     src="/assets/salford_alfie.jpg"
                     alt="Alfie"
@@ -290,9 +290,9 @@ export default function ChatBot() {
                   />
                 </div>
                 <div className="flex items-center gap-1.5 p-3 bg-white border border-neutral-200 w-20 rounded-2xl shadow-xs">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.2s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] animate-bounce [animation-delay:0.4s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f1f] animate-bounce" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f1f] animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f1f] animate-bounce [animation-delay:0.4s]" />
                 </div>
               </div>
             )}
@@ -311,7 +311,7 @@ export default function ChatBot() {
                 key={idx}
                 onClick={() => handleSendMessage(prompt.query)}
                 disabled={isTyping}
-                className="shrink-0 px-3 py-1 bg-white hover:bg-[#ff264a]/10 border border-neutral-300 hover:border-[#ff264a] text-[10px] font-montserrat uppercase tracking-wider text-neutral-700 hover:text-[#ff264a] transition-colors rounded-full cursor-pointer disabled:opacity-50 font-bold shadow-xs"
+                className="shrink-0 px-3 py-1 bg-white hover:bg-[#ff5f1f]/10 border border-neutral-300 hover:border-[#ff5f1f] text-[10px] font-montserrat uppercase tracking-wider text-neutral-700 hover:text-[#ff5f1f] transition-colors rounded-full cursor-pointer disabled:opacity-50 font-bold shadow-xs"
               >
                 {prompt.label}
               </button>
@@ -332,12 +332,12 @@ export default function ChatBot() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder={language === 'ml' ? 'ഹൈവേ സിറ്റി, മോഡുലാർ വീടുകൾ, ഭരണസമിതി...' : 'Ask about NH-66, Modular Homes, Board...'}
-                className="flex-1 bg-neutral-50 border border-neutral-300 px-3.5 py-2.5 text-xs text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-[#ff264a] focus:bg-white rounded-xl transition-colors font-medium"
+                className="flex-1 bg-neutral-50 border border-neutral-300 px-3.5 py-2.5 text-xs text-neutral-900 placeholder-neutral-400 focus:outline-none focus:border-[#ff5f1f] focus:bg-white rounded-xl transition-colors font-medium"
               />
               <button
                 type="submit"
                 disabled={!inputValue.trim() || isTyping}
-                className="p-2.5 bg-[#ff264a] hover:bg-[#d61b3c] text-white rounded-xl transition-colors cursor-pointer disabled:opacity-40 shadow-sm"
+                className="p-2.5 bg-[#ff5f1f] hover:bg-[#e04809] text-white rounded-xl transition-colors cursor-pointer disabled:opacity-40 shadow-sm"
                 aria-label="Send Message"
               >
                 <Send size={15} />

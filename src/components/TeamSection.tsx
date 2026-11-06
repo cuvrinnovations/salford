@@ -376,7 +376,7 @@ export default function TeamSection() {
               <button
                 onClick={handlePrevCarousel}
                 aria-label="Previous Board Member"
-                className="hidden md:flex absolute -left-5 lg:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center bg-black/90 border border-white/20 text-white hover:border-[#ff264a] hover:bg-[#ff264a] transition-all duration-300 shadow-xl cursor-pointer"
+                className="hidden md:flex absolute -left-5 lg:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center bg-black/90 border border-white/20 text-white hover:border-[#ff5f1f] hover:bg-[#ff5f1f] transition-all duration-300 shadow-xl cursor-pointer"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -387,7 +387,7 @@ export default function TeamSection() {
               <button
                 onClick={handleNextCarousel}
                 aria-label="Next Board Member"
-                className="hidden md:flex absolute -right-5 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center bg-black/90 border border-white/20 text-white hover:border-[#ff264a] hover:bg-[#ff264a] transition-all duration-300 shadow-xl cursor-pointer"
+                className="hidden md:flex absolute -right-5 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center bg-black/90 border border-white/20 text-white hover:border-[#ff5f1f] hover:bg-[#ff5f1f] transition-all duration-300 shadow-xl cursor-pointer"
               >
                 <ChevronRight size={20} />
               </button>
@@ -424,7 +424,7 @@ export default function TeamSection() {
                       style={{
                         flex: `0 0 calc((100% - ${(visibleCount - 1) * 24}px) / ${visibleCount})`,
                       }}
-                      className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff264a]/60 transition-all duration-500 overflow-hidden"
+                      className="group border border-white/10 bg-[#121212] flex flex-col hover:border-[#ff5f1f]/60 transition-all duration-500 overflow-hidden"
                     >
                       {/* Portrait Image Container - Symmetrical 3:4 Aspect Ratio */}
                       <div className="relative w-full aspect-[3/4] overflow-hidden bg-neutral-900">
@@ -440,7 +440,7 @@ export default function TeamSection() {
                       {/* Content Block */}
                       <div className="p-6 flex flex-col flex-grow text-center bg-[#121212]">
                         {/* Department / Badge */}
-                        <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-2">
+                        <div className="font-montserrat text-[10px] uppercase tracking-[0.2em] text-[#ff5f1f] font-bold mb-2">
                           {mBadge}
                         </div>
 
@@ -499,7 +499,7 @@ export default function TeamSection() {
                       aria-label={`Go to slide ${idx + 1}`}
                       className={`h-1.5 transition-all duration-300 cursor-pointer ${
                         safeCarouselIndex === idx
-                          ? 'w-8 bg-[#ff264a]'
+                          ? 'w-8 bg-[#ff5f1f]'
                           : 'w-2.5 bg-white/20 hover:bg-white/40'
                       }`}
                     />
@@ -511,7 +511,7 @@ export default function TeamSection() {
                   <button
                     onClick={handlePrevCarousel}
                     aria-label="Previous slide"
-                    className="px-3 py-2 border border-white/15 bg-[#121212] text-xs font-montserrat uppercase tracking-widest text-neutral-300 hover:border-[#ff264a] hover:text-white transition-colors flex items-center space-x-1 cursor-pointer"
+                    className="px-3 py-2 border border-white/15 bg-[#121212] text-xs font-montserrat uppercase tracking-widest text-neutral-300 hover:border-[#ff5f1f] hover:text-white transition-colors flex items-center space-x-1 cursor-pointer"
                   >
                     <ChevronLeft size={14} />
                     <span className="hidden sm:inline">{language === 'ml' ? 'മുമ്പത്തെ' : 'Prev'}</span>
@@ -519,7 +519,7 @@ export default function TeamSection() {
                   <button
                     onClick={handleNextCarousel}
                     aria-label="Next slide"
-                    className="px-3 py-2 border border-white/15 bg-[#121212] text-xs font-montserrat uppercase tracking-widest text-neutral-300 hover:border-[#ff264a] hover:text-white transition-colors flex items-center space-x-1 cursor-pointer"
+                    className="px-3 py-2 border border-white/15 bg-[#121212] text-xs font-montserrat uppercase tracking-widest text-neutral-300 hover:border-[#ff5f1f] hover:text-white transition-colors flex items-center space-x-1 cursor-pointer"
                   >
                     <span className="hidden sm:inline">{language === 'ml' ? 'അടുത്തത്' : 'Next'}</span>
                     <ChevronRight size={14} />
@@ -542,15 +542,15 @@ export default function TeamSection() {
           <div className="sticky top-0 z-20 bg-black/95 backdrop-blur-md border-b border-white/10 px-6 md:px-12 py-3 flex items-center justify-between">
             <button
               onClick={handleCloseProfile}
-              className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff264a] transition-colors group cursor-pointer"
+              className="flex items-center space-x-2 text-xs font-montserrat uppercase tracking-[0.2em] text-neutral-300 hover:text-[#ff5f1f] transition-colors group cursor-pointer"
             >
               <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
               <span>{language === 'ml' ? 'എല്ലാ നേതാക്കളിലേക്കും' : 'Back to All Leaders'}</span>
             </button>
 
             {/* Center Department Tag */}
-            <div className="hidden sm:flex items-center space-x-2 text-[10px] font-montserrat uppercase tracking-[0.25em] text-[#ff264a] font-bold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff264a] inline-block" />
+            <div className="hidden sm:flex items-center space-x-2 text-[10px] font-montserrat uppercase tracking-[0.25em] text-[#ff5f1f] font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff5f1f] inline-block" />
               <span>{language === 'ml' ? 'ഭരണസമിതി എക്സിക്യൂട്ടീവ് പ്രൊഫൈൽ' : 'Executive Governance Profile'}</span>
             </div>
 
@@ -604,11 +604,11 @@ export default function TeamSection() {
                 {/* Secretariat Metadata Strip */}
                 <div className="w-full max-w-[260px] sm:max-w-[280px] mt-3 p-2.5 bg-white/[0.03] border border-white/10 flex items-center justify-between text-[11px] font-montserrat text-neutral-400">
                   <div className="flex items-center space-x-1.5">
-                    <ShieldCheck size={14} className="text-[#ff264a]" />
+                    <ShieldCheck size={14} className="text-[#ff5f1f]" />
                     <span>{language === 'ml' ? 'ഭരണസമിതി' : 'Governing Board'}</span>
                   </div>
                   <div className="flex items-center space-x-1.5">
-                    <Mail size={14} className="text-[#ff264a]" />
+                    <Mail size={14} className="text-[#ff5f1f]" />
                     <span>corporate@salford.org</span>
                   </div>
                 </div>
@@ -616,7 +616,7 @@ export default function TeamSection() {
 
               {/* Right Column: Title, Philosophy, Bio, and Pointed Credentials */}
               <div className="lg:col-span-8 xl:col-span-8 flex flex-col text-left">
-                <div className="font-montserrat text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#ff264a] font-bold mb-1.5">
+                <div className="font-montserrat text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#ff5f1f] font-bold mb-1.5">
                   [ {activeBadge} &bull; {activeDepartment} ]
                 </div>
 
@@ -628,13 +628,13 @@ export default function TeamSection() {
                   {activeRole}
                 </h4>
 
-                <div className="w-16 h-[2px] bg-[#ff264a] mb-3.5" />
+                <div className="w-16 h-[2px] bg-[#ff5f1f] mb-3.5" />
 
                 {/* Philosophy & Motto Banner */}
                 {activePhilosophy && (
-                  <div className="mb-3.5 p-3 bg-white/[0.03] border-l-2 border-[#ff264a] font-montserrat">
+                  <div className="mb-3.5 p-3 bg-white/[0.03] border-l-2 border-[#ff5f1f] font-montserrat">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#ff264a] font-bold">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#ff5f1f] font-bold">
                         {language === 'ml' ? 'ദർശനം:' : 'Philosophy:'}
                       </span>
                       <span className="text-white text-xs font-semibold tracking-wide">
@@ -656,16 +656,16 @@ export default function TeamSection() {
 
                 {/* Pointed Leadership & Credentials Grid */}
                 <div className="border-t border-white/10 pt-3.5 mb-5">
-                  <h5 className="font-montserrat text-[11px] uppercase tracking-[0.2em] text-[#ff264a] font-bold mb-3">
+                  <h5 className="font-montserrat text-[11px] uppercase tracking-[0.2em] text-[#ff5f1f] font-bold mb-3">
                     {language === 'ml' ? 'ഭരണപരിചയവും യോഗ്യതകളും' : 'Professional Leadership & Institutional Credentials'}
                   </h5>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {activeCredentials.map((cred, i) => (
                       <div
                         key={i}
-                        className="flex items-start space-x-2.5 p-2.5 bg-white/[0.02] border border-white/10 text-xs text-neutral-200 font-raleway hover:border-[#ff264a]/30 transition-colors"
+                        className="flex items-start space-x-2.5 p-2.5 bg-white/[0.02] border border-white/10 text-xs text-neutral-200 font-raleway hover:border-[#ff5f1f]/30 transition-colors"
                       >
-                        <CheckCircle2 size={16} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
+                        <CheckCircle2 size={16} className="text-[#ff5f1f] flex-shrink-0 mt-0.5" />
                         <span className="leading-snug">{cred}</span>
                       </div>
                     ))}
@@ -682,7 +682,7 @@ export default function TeamSection() {
                   </button>
                   <button
                     onClick={handleNextMember}
-                    className="px-5 py-2.5 border border-white/20 text-white font-montserrat text-xs uppercase tracking-widest hover:border-[#ff264a] hover:text-[#ff264a] transition-colors cursor-pointer"
+                    className="px-5 py-2.5 border border-white/20 text-white font-montserrat text-xs uppercase tracking-widest hover:border-[#ff5f1f] hover:text-[#ff5f1f] transition-colors cursor-pointer"
                   >
                     {language === 'ml' ? 'അടുത്ത പ്രൊഫൈൽ →' : 'Next Profile →'}
                   </button>

@@ -59,7 +59,7 @@ export default function HeroSection() {
       {/* Center Introduction Content */}
       <div className="relative z-20 introduction text-center max-w-4xl px-6">
         <div className="mb-4 inline-block">
-          <span className="text-[10px] uppercase tracking-[0.25em] font-bold text-[#ff264a] border border-[#ff264a]/50 px-3 py-1 bg-black/60">
+          <span className="text-[10px] uppercase tracking-[0.25em] font-bold text-[#ff5f1f] border border-[#ff5f1f]/50 px-3 py-1 bg-black/60">
             {t('hero.badge', 'MSCS / CR / 1691 / 2026 • GOVT OF INDIA')}
           </span>
         </div>

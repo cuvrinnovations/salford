@@ -133,7 +133,7 @@ export default function ServicesSection() {
               <div className="w-full md:w-1/2 flex items-center justify-center p-8 md:p-16 lg:p-20 bg-black">
                 <div className="max-w-md text-center md:text-left">
                   <span
-                    className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold block mb-2"
+                    className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold block mb-2"
                     dangerouslySetInnerHTML={{ __html: displaySubtitle }}
                   />
                   <h4 className="font-montserrat text-2xl lg:text-3xl font-extrabold text-white uppercase tracking-tight mb-6">

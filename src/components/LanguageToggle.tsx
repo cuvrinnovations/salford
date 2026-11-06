@@ -21,17 +21,17 @@ export default function LanguageToggle({ className = '', showIcon = true }: Lang
     <button
       type="button"
       onClick={toggleLanguage}
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 bg-black/85 hover:bg-[#ff264a]/15 text-neutral-200 hover:text-white border border-white/20 hover:border-[#ff264a] rounded-full backdrop-blur-md transition-all duration-300 cursor-pointer group shadow-sm hover:shadow-[0_0_12px_rgba(255,38,74,0.35)] select-none shrink-0 ${className}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 bg-black/85 hover:bg-[#ff5f1f]/15 text-neutral-200 hover:text-white border border-white/20 hover:border-[#ff5f1f] rounded-full backdrop-blur-md transition-all duration-300 cursor-pointer group shadow-sm hover:shadow-[0_0_12px_rgba(255,95,31,0.35)] select-none shrink-0 ${className}`}
       title={targetTitle}
       aria-label={targetTitle}
     >
       {showIcon && (
         <Globe
           size={12}
-          className="text-[#ff264a] group-hover:rotate-45 transition-transform duration-300 shrink-0"
+          className="text-[#ff5f1f] group-hover:rotate-45 transition-transform duration-300 shrink-0"
         />
       )}
-      <span className="text-[10px] xl:text-[11px] font-bold tracking-wider group-hover:text-[#ff264a] transition-colors leading-none">
+      <span className="text-[10px] xl:text-[11px] font-bold tracking-wider group-hover:text-[#ff5f1f] transition-colors leading-none">
         {targetLabel}
       </span>
     </button>

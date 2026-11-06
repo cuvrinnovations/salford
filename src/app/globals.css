@@ -14,8 +14,8 @@
   :root {
     --background: #000000;
     --foreground: #ffffff;
-    --accent-red: #ff264a;
-    --accent-color: #ff264a;
+    --accent-red: #ff5f1f;
+    --accent-color: #ff5f1f;
   }
 
   [data-theme="white"] {
@@ -80,17 +80,17 @@
     border-radius: 0px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #ff264a;
+    background: #ff5f1f;
   }
 
   ::selection {
-    background: #ff264a;
+    background: #ff5f1f;
     color: #ffffff;
   }
 }
 
 /* ==========================================================================
-   SALFORD SIGNATURE ARCHITECTURAL DESIGN SYSTEM (WITH #ff264a CRIMSON ACCENT)
+   SALFORD SIGNATURE ARCHITECTURAL DESIGN SYSTEM (WITH #ff5f1f CRIMSON ACCENT)
    ========================================================================== */
 
 /* 1. Header & Navigation */
@@ -200,7 +200,7 @@
 }
 
 .introduction h1.home-page-title span {
-  color: #ff264a;
+  color: #ff5f1f;
 }
 
 .introduction h2.home-page-subtitle {
@@ -492,7 +492,7 @@ h2.section-subtitle {
 .facts-counter-title {
   font-family: 'Montserrat', sans-serif;
   font-size: 13px;
-  color: #ff264a;
+  color: #ff5f1f;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -503,7 +503,7 @@ h2.section-subtitle {
   display: block;
 }
 
-/* 7. Signature Corner Brackets Button (.the-button in #ff264a) */
+/* 7. Signature Corner Brackets Button (.the-button in #ff5f1f) */
 .the-button-wrapper {
   position: relative;
   width: 195px;
@@ -572,7 +572,7 @@ h2.section-subtitle {
   background-color: #ffffff !important;
 }
 
-/* 8. Works Gallery Items (Title in #ff264a on hover) */
+/* 8. Works Gallery Items (Title in #ff5f1f on hover) */
 .image-grid {
   display: flex;
   flex-wrap: wrap;
@@ -750,73 +750,73 @@ h2.section-subtitle {
 }
 
 /* Text overrides */
-[data-theme="white"] .text-\[\#ff264a\],
-[data-theme="white"] [class*="text-[#ff264a]"] {
+[data-theme="white"] .text-\[\#ff5f1f\],
+[data-theme="white"] [class*="text-[#ff5f1f]"] {
   color: #ffffff !important;
 }
 
 /* Border overrides */
-[data-theme="white"] .border-\[\#ff264a\],
-[data-theme="white"] [class*="border-[#ff264a]"] {
+[data-theme="white"] .border-\[\#ff5f1f\],
+[data-theme="white"] [class*="border-[#ff5f1f]"] {
   border-color: #ffffff !important;
 }
 
-[data-theme="white"] .border-\[\#ff264a\]\/50 {
+[data-theme="white"] .border-\[\#ff5f1f\]\/50 {
   border-color: rgba(255, 255, 255, 0.5) !important;
 }
 
-[data-theme="white"] .border-\[\#ff264a\]\/60 {
+[data-theme="white"] .border-\[\#ff5f1f\]\/60 {
   border-color: rgba(255, 255, 255, 0.6) !important;
 }
 
-[data-theme="white"] a[class*="border-[#ff264a]"] {
+[data-theme="white"] a[class*="border-[#ff5f1f]"] {
   border-bottom-color: #ffffff !important;
 }
 
 /* Background overrides */
-[data-theme="white"] .bg-\[\#ff264a\] {
+[data-theme="white"] .bg-\[\#ff5f1f\] {
   background-color: #ffffff !important;
   color: #000000 !important;
 }
 
-[data-theme="white"] .bg-\[\#ff264a\]\/10 {
+[data-theme="white"] .bg-\[\#ff5f1f\]\/10 {
   background-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-[data-theme="white"] .bg-\[\#ff264a\]\/20 {
+[data-theme="white"] .bg-\[\#ff5f1f\]\/20 {
   background-color: rgba(255, 255, 255, 0.2) !important;
 }
 
 /* Hover overrides */
-[data-theme="white"] .hover\:text-\[\#ff264a\]:hover,
-[data-theme="white"] [class*="hover:text-[#ff264a]"]:hover {
+[data-theme="white"] .hover\:text-\[\#ff5f1f\]:hover,
+[data-theme="white"] [class*="hover:text-[#ff5f1f]"]:hover {
   color: #ffffff !important;
 }
 
-[data-theme="white"] .hover\:border-\[\#ff264a\]:hover,
-[data-theme="white"] [class*="hover:border-[#ff264a]"]:hover {
+[data-theme="white"] .hover\:border-\[\#ff5f1f\]:hover,
+[data-theme="white"] [class*="hover:border-[#ff5f1f]"]:hover {
   border-color: #ffffff !important;
 }
 
-[data-theme="white"] .hover\:border-\[\#ff264a\]\/50:hover {
+[data-theme="white"] .hover\:border-\[\#ff5f1f\]\/50:hover {
   border-color: rgba(255, 255, 255, 0.5) !important;
 }
 
-[data-theme="white"] .hover\:border-\[\#ff264a\]\/60:hover {
+[data-theme="white"] .hover\:border-\[\#ff5f1f\]\/60:hover {
   border-color: rgba(255, 255, 255, 0.6) !important;
 }
 
 /* Group hover overrides */
-[data-theme="white"] .group:hover [class*="group-hover:text-[#ff264a]"] {
+[data-theme="white"] .group:hover [class*="group-hover:text-[#ff5f1f]"] {
   color: #ffffff !important;
 }
 
-[data-theme="white"] .group:hover [class*="group-hover:border-[#ff264a]"] {
+[data-theme="white"] .group:hover [class*="group-hover:border-[#ff5f1f]"] {
   border-color: rgba(255, 255, 255, 0.6) !important;
 }
 
 /* SVG stroke & fill overrides */
-[data-theme="white"] svg[class*="text-[#ff264a]"] {
+[data-theme="white"] svg[class*="text-[#ff5f1f]"] {
   color: #ffffff !important;
   stroke: #ffffff !important;
 }
@@ -830,7 +830,7 @@ h2.section-subtitle {
 /* Custom Drawer Scrollbar */
 .custom-drawer-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #ff264a rgba(255, 255, 255, 0.08);
+  scrollbar-color: #ff5f1f rgba(255, 255, 255, 0.08);
 }
 
 .custom-drawer-scroll::-webkit-scrollbar {
@@ -842,18 +842,18 @@ h2.section-subtitle {
 }
 
 .custom-drawer-scroll::-webkit-scrollbar-thumb {
-  background: #ff264a;
+  background: #ff5f1f;
   border-radius: 3px;
 }
 
 .custom-drawer-scroll::-webkit-scrollbar-thumb:hover {
-  background: #ff4d6d;
+  background: #ff7840;
 }
 
 /* Custom Chat Scrollbar */
 .chat-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #ff264a rgba(255, 255, 255, 0.1);
+  scrollbar-color: #ff5f1f rgba(255, 255, 255, 0.1);
   overscroll-behavior: contain;
 }
 
@@ -866,18 +866,18 @@ h2.section-subtitle {
 }
 
 .chat-scroll::-webkit-scrollbar-thumb {
-  background: #ff264a;
+  background: #ff5f1f;
   border-radius: 4px;
 }
 
 .chat-scroll::-webkit-scrollbar-thumb:hover {
-  background: #ff4d6d;
+  background: #ff7840;
 }
 
 /* Custom Light Chat Scrollbar */
 .chat-scroll-light {
   scrollbar-width: thin;
-  scrollbar-color: #ff264a rgba(0, 0, 0, 0.1);
+  scrollbar-color: #ff5f1f rgba(0, 0, 0, 0.1);
   overscroll-behavior: contain;
 }
 
@@ -890,12 +890,12 @@ h2.section-subtitle {
 }
 
 .chat-scroll-light::-webkit-scrollbar-thumb {
-  background: #ff264a;
+  background: #ff5f1f;
   border-radius: 4px;
 }
 
 .chat-scroll-light::-webkit-scrollbar-thumb:hover {
-  background: #d61b3c;
+  background: #e04809;
 }
 
 /* ==========================================================================

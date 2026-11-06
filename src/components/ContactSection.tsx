@@ -59,7 +59,7 @@ export default function ContactSection() {
               ? 'സാൽഫോർഡ് മൾട്ടി-സ്റ്റേറ്റ് ഹൗസിംഗ് & കൺസ്ട്രക്ഷൻ കോ-ഓപ്പറേറ്റീവ് സൊസൈറ്റി ലിമിറ്റഡ്'
               : 'Salford Multi-State Housing & Construction Cooperative Society Limited'}
           </p>
-          <p className="text-xs uppercase tracking-widest text-[#ff264a] font-bold mb-2">
+          <p className="text-xs uppercase tracking-widest text-[#ff5f1f] font-bold mb-2">
             {language === 'ml'
               ? 'രജി. നമ്പർ: MSCS/CR/1691/2026 • ഭാരത സർക്കാർ സഹകരണ മന്ത്രാലയം'
               : 'Reg. No: MSCS/CR/1691/2026 • Ministry of Cooperation, Govt. of India'}
@@ -69,11 +69,11 @@ export default function ContactSection() {
           </p>
         </div>
 
-        {/* Post Email Title in Signature #ff264a */}
+        {/* Post Email Title in Signature #ff5f1f */}
         <div className="my-6">
           <a
             href="mailto:contact@salford.org"
-            className="font-montserrat text-sm md:text-base font-bold tracking-[0.15em] uppercase text-[#ff264a] hover:text-white border-b border-[#ff264a] hover:border-white pb-1 transition-colors"
+            className="font-montserrat text-sm md:text-base font-bold tracking-[0.15em] uppercase text-[#ff5f1f] hover:text-white border-b border-[#ff5f1f] hover:border-white pb-1 transition-colors"
           >
             corporate@salford.org
           </a>
@@ -84,8 +84,8 @@ export default function ContactSection() {
         {/* Contact Form */}
         <div id="contact-form" className="w-full max-w-2xl mx-auto mt-10">
           {formSubmitted ? (
-            <div className="p-8 border border-[#ff264a]/50 bg-neutral-950 flex flex-col items-center justify-center space-y-3">
-              <CheckCircle2 size={32} className="text-[#ff264a]" />
+            <div className="p-8 border border-[#ff5f1f]/50 bg-neutral-950 flex flex-col items-center justify-center space-y-3">
+              <CheckCircle2 size={32} className="text-[#ff5f1f]" />
               <div className="font-montserrat text-sm uppercase tracking-widest text-white font-bold">
                 {language === 'ml' ? 'സന്ദേശം ലഭിച്ചു' : 'Transmission Received'}
               </div>

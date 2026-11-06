@@ -65,14 +65,14 @@ export default function AboutSection() {
         {/* Large Testimonial / Manifesto Block */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="flex justify-center mb-6">
-            <Quote size={40} className="text-[#ff264a]" />
+            <Quote size={40} className="text-[#ff5f1f]" />
           </div>
 
           <p className="font-montserrat text-lg md:text-2xl font-light leading-relaxed text-neutral-200 tracking-wide mb-8">
             {quote}
           </p>
 
-          <div className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
+          <div className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold">
             {quoteAuthor}
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function AboutSection() {
             </p>
             <a
               href={about.project1LinkHref || '#services'}
-              className="font-montserrat text-xs uppercase tracking-widest text-[#ff264a] border-b border-[#ff264a] hover:text-white hover:border-white transition-colors inline-block"
+              className="font-montserrat text-xs uppercase tracking-widest text-[#ff5f1f] border-b border-[#ff5f1f] hover:text-white hover:border-white transition-colors inline-block"
             >
               {p1Link}
             </a>
@@ -106,7 +106,7 @@ export default function AboutSection() {
             </p>
             <a
               href={about.project2LinkHref || '#services'}
-              className="font-montserrat text-xs uppercase tracking-widest text-[#ff264a] border-b border-[#ff264a] hover:text-white hover:border-white transition-colors inline-block"
+              className="font-montserrat text-xs uppercase tracking-widest text-[#ff5f1f] border-b border-[#ff5f1f] hover:text-white hover:border-white transition-colors inline-block"
             >
               {p2Link}
             </a>

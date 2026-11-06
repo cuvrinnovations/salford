@@ -94,11 +94,11 @@ export default function MissionVisionSection() {
         {/* 2-Column Split: Mission & Vision Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 mt-12">
           {/* Column 1: Our Mission */}
-          <div className="group border border-white/10 bg-[#121212] p-8 md:p-12 hover:border-[#ff264a]/50 transition-all duration-500 flex flex-col justify-between">
+          <div className="group border border-white/10 bg-[#121212] p-8 md:p-12 hover:border-[#ff5f1f]/50 transition-all duration-500 flex flex-col justify-between">
             <div>
               <div className="flex items-center space-x-3 mb-6">
-                <Target size={28} className="text-[#ff264a]" />
-                <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
+                <Target size={28} className="text-[#ff5f1f]" />
+                <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold">
                   {missionBadge}
                 </span>
               </div>
@@ -123,7 +123,7 @@ export default function MissionVisionSection() {
 
                   return (
                     <div key={index} className="flex items-start space-x-3">
-                      <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 size={18} className="text-[#ff5f1f] flex-shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-montserrat text-xs font-bold uppercase tracking-wider text-white mb-1">
                           {pTitle}
@@ -146,11 +146,11 @@ export default function MissionVisionSection() {
           </div>
 
           {/* Column 2: Our Vision */}
-          <div className="group border border-white/10 bg-[#121212] p-8 md:p-12 hover:border-[#ff264a]/50 transition-all duration-500 flex flex-col justify-between">
+          <div className="group border border-white/10 bg-[#121212] p-8 md:p-12 hover:border-[#ff5f1f]/50 transition-all duration-500 flex flex-col justify-between">
             <div>
               <div className="flex items-center space-x-3 mb-6">
-                <Compass size={28} className="text-[#ff264a]" />
-                <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff264a] font-bold">
+                <Compass size={28} className="text-[#ff5f1f]" />
+                <span className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#ff5f1f] font-bold">
                   {visionBadge}
                 </span>
               </div>
@@ -175,7 +175,7 @@ export default function MissionVisionSection() {
 
                   return (
                     <div key={index} className="flex items-start space-x-3">
-                      <CheckCircle2 size={18} className="text-[#ff264a] flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 size={18} className="text-[#ff5f1f] flex-shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-montserrat text-xs font-bold uppercase tracking-wider text-white mb-1">
                           {mTitle}

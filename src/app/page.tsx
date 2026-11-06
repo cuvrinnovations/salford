@@ -13,7 +13,7 @@ import ChatBot from '@/components/ChatBot';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white flex flex-col relative selection:bg-[#ff264a] selection:text-white">
+    <main className="min-h-screen bg-black text-white flex flex-col relative selection:bg-[#ff5f1f] selection:text-white">
       {/* 1. Salford Fixed Top Navigation */}
       <Navbar />
 

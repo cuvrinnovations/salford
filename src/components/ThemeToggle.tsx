@@ -15,19 +15,19 @@ export default function ThemeToggle({ className = '' }: ThemeToggleProps) {
       role="group"
       aria-label="Color theme switcher"
     >
-      {/* Current Red Option */}
+      {/* Current Neon Orange Option */}
       <button
         type="button"
         onClick={() => setTheme('red')}
         className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-full text-[10px] font-montserrat font-bold uppercase tracking-wider transition-all duration-300 ${
           theme === 'red'
-            ? 'bg-[#ff264a] text-white shadow-[0_0_12px_rgba(255,38,74,0.6)]'
+            ? 'bg-[#ff5f1f] text-white shadow-[0_0_12px_rgba(255,95,31,0.6)]'
             : 'text-neutral-400 hover:text-white'
         }`}
-        title="Current Red Accent"
+        title="Neon Orange Accent"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-white inline-block" />
-        <span>Red</span>
+        <span>Orange</span>
       </button>
 
       {/* White Option */}

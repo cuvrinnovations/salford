@@ -89,7 +89,7 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-white p-2 focus:outline-none hover:text-[#ff264a] transition-colors cursor-pointer"
+            className="text-white p-2 focus:outline-none hover:text-[#ff5f1f] transition-colors cursor-pointer"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -171,8 +171,8 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`font-montserrat text-sm font-bold tracking-widest uppercase block py-2 transition-colors ${
                     activeSection === link.id
-                      ? 'text-[#ff264a]'
-                      : 'text-white hover:text-[#ff264a]'
+                      ? 'text-[#ff5f1f]'
+                      : 'text-white hover:text-[#ff5f1f]'
                   }`}
                 >
                   {link.name}
