@@ -566,38 +566,115 @@ const INITIAL_DATA: LocalCmsData = {
 };
 
 const DATA_FILE_PATH = path.join(process.cwd(), 'data', 'cms-data.json');
+const TMP_DATA_FILE_PATH = path.join('/tmp', 'salford-cms-data.json');
 
-function ensureDataFile() {
-  const dir = path.dirname(DATA_FILE_PATH);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+const globalForCms = globalThis as unknown as {
+  __salfordCmsData?: LocalCmsData;
+};
+
+function mergeTeamWithDefaults(savedTeam?: CMSTeamMember[], deletedIds: string[] = []): CMSTeamMember[] {
+  if (!savedTeam || !Array.isArray(savedTeam) || savedTeam.length === 0) {
+    return INITIAL_DATA.team.filter((m) => !deletedIds.includes(m.id));
   }
-  if (!fs.existsSync(DATA_FILE_PATH)) {
-    fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(INITIAL_DATA, null, 2), 'utf-8');
+  const map = new Map<string, CMSTeamMember>();
+  for (const def of INITIAL_DATA.team) {
+    if (!deletedIds.includes(def.id)) {
+      map.set(def.id, { ...def });
+    }
   }
+  for (const item of savedTeam) {
+    if (deletedIds.includes(item.id)) continue;
+    const base = map.get(item.id);
+    if (base) {
+      map.set(item.id, {
+        ...base,
+        ...item,
+        badge: item.badge || base.badge,
+        philosophy: item.philosophy || base.philosophy,
+        motto: item.motto || base.motto,
+        bio: item.bio || base.bio,
+        credentials:
+          Array.isArray(item.credentials) && item.credentials.length > 0
+            ? item.credentials
+            : base.credentials,
+      });
+    } else {
+      map.set(item.id, item);
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.order - b.order);
 }
 
 function readLocalData(): LocalCmsData {
-  ensureDataFile();
+  let baseData: LocalCmsData = { ...INITIAL_DATA };
+
   try {
-    const raw = fs.readFileSync(DATA_FILE_PATH, 'utf-8');
-    const parsed = JSON.parse(raw);
-    return {
-      ...INITIAL_DATA,
-      ...parsed,
-      about: parsed.about || INITIAL_DATA.about,
-      missionVision: parsed.missionVision || INITIAL_DATA.missionVision,
-      divisions: parsed.divisions || INITIAL_DATA.divisions,
-      impacts: parsed.impacts || INITIAL_DATA.impacts,
-    };
+    if (fs.existsSync(DATA_FILE_PATH)) {
+      const raw = fs.readFileSync(DATA_FILE_PATH, 'utf-8');
+      const parsed = JSON.parse(raw);
+      baseData = {
+        ...INITIAL_DATA,
+        ...parsed,
+        team: mergeTeamWithDefaults(parsed.team),
+        about: parsed.about || INITIAL_DATA.about,
+        missionVision: parsed.missionVision || INITIAL_DATA.missionVision,
+        divisions: parsed.divisions || INITIAL_DATA.divisions,
+        impacts: parsed.impacts || INITIAL_DATA.impacts,
+      };
+    }
   } catch {
-    return INITIAL_DATA;
+    // Ignore read error and fall back to INITIAL_DATA
   }
+
+  try {
+    if (fs.existsSync(TMP_DATA_FILE_PATH)) {
+      const tmpRaw = fs.readFileSync(TMP_DATA_FILE_PATH, 'utf-8');
+      const tmpParsed = JSON.parse(tmpRaw);
+      baseData = {
+        ...baseData,
+        ...tmpParsed,
+        team: Array.isArray(tmpParsed.team) ? tmpParsed.team : baseData.team,
+        about: tmpParsed.about || baseData.about,
+        missionVision: tmpParsed.missionVision || baseData.missionVision,
+        divisions: tmpParsed.divisions || baseData.divisions,
+        impacts: tmpParsed.impacts || baseData.impacts,
+      };
+    }
+  } catch {
+    // Ignore /tmp read error
+  }
+
+  if (globalForCms.__salfordCmsData) {
+    baseData = {
+      ...baseData,
+      ...globalForCms.__salfordCmsData,
+    };
+  }
+
+  return baseData;
 }
 
 function writeLocalData(data: LocalCmsData) {
-  ensureDataFile();
-  fs.writeFileSync(DATA_FILE_PATH, JSON.stringify(data, null, 2), 'utf-8');
+  globalForCms.__salfordCmsData = data;
+  const serialized = JSON.stringify(data, null, 2);
+
+  // 1. Always write to /tmp (writable on Vercel / serverless Linux)
+  try {
+    fs.writeFileSync(TMP_DATA_FILE_PATH, serialized, 'utf-8');
+  } catch (err) {
+    console.warn('Could not write to /tmp CMS cache:', err);
+  }
+
+  // 2. Try writing to project data/cms-data.json (writable in local dev, read-only on Vercel)
+  try {
+    const dir = path.dirname(DATA_FILE_PATH);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(DATA_FILE_PATH, serialized, 'utf-8');
+  } catch {
+    // Ignore EROFS on read-only serverless filesystems
+  }
 }
 
 // Check if PostgreSQL Prisma is active and connected
@@ -607,34 +684,65 @@ export function hasDatabaseUrl(): boolean {
 
 // ----------------- TEAM OPERATIONS -----------------
 export async function getTeamMembers(includeHidden = false): Promise<CMSTeamMember[]> {
+  const data = readLocalData();
+  let list: CMSTeamMember[] = [...data.team];
+
   if (hasDatabaseUrl()) {
     try {
+      // First check if full team JSON snapshot is saved in SiteSetting
+      const setting = await prisma.siteSetting.findUnique({
+        where: { key: 'cms_team_json' },
+      });
+      if (setting?.value) {
+        const parsed = JSON.parse(setting.value) as {
+          team?: CMSTeamMember[];
+          deletedIds?: string[];
+        };
+        if (Array.isArray(parsed.team)) {
+          list = mergeTeamWithDefaults(parsed.team, parsed.deletedIds || []);
+        }
+      }
+
+      // Also merge any individual row updates from prisma.teamMember
       const records = await prisma.teamMember.findMany({
-        where: includeHidden ? undefined : { isHidden: false },
         orderBy: { order: 'asc' },
       });
       if (records.length > 0) {
-        return records.map((r) => ({
-          id: r.id,
-          name: r.name,
-          roleTitle: r.roleTitle,
-          department: r.organization || 'Salford Multi-State Housing and Construction Cooperative Society Limited',
-          image: r.image,
-          bio: r.bio,
-          malayalamBio: r.malayalamBio || undefined,
-          credentials: (r.bio ? r.bio.split('\n').filter((l) => l.trim().length > 0) : []),
-          order: r.order,
-          isHidden: r.isHidden,
-          category: r.category,
-        }));
+        const byId = new Map<string, CMSTeamMember>(list.map((m) => [m.id, m]));
+        for (const r of records) {
+          const existing = byId.get(r.id);
+          byId.set(r.id, {
+            id: r.id,
+            name: r.name,
+            roleTitle: r.roleTitle,
+            department:
+              r.organization ||
+              existing?.department ||
+              'Salford Multi-State Housing and Construction Cooperative Society Limited',
+            badge: existing?.badge || r.roleTitle,
+            image: existing?.image?.includes('_v3') ? existing.image : r.image,
+            bio: existing?.bio || r.bio,
+            malayalamBio: r.malayalamBio || existing?.malayalamBio || undefined,
+            philosophy: existing?.philosophy,
+            motto: existing?.motto,
+            credentials:
+              existing?.credentials && existing.credentials.length > 0
+                ? existing.credentials
+                : r.bio
+                ? r.bio.split('\n').filter((l) => l.trim().length > 0)
+                : [],
+            order: r.order,
+            isHidden: r.isHidden,
+            category: r.category,
+          });
+        }
+        list = Array.from(byId.values());
       }
     } catch (err) {
       console.warn('Prisma getTeamMembers failed, falling back to local store:', err);
     }
   }
 
-  const data = readLocalData();
-  let list = data.team;
   if (!includeHidden) {
     list = list.filter((m) => !m.isHidden);
   }
@@ -645,39 +753,61 @@ export async function saveTeamMember(member: CMSTeamMember): Promise<CMSTeamMemb
   const data = readLocalData();
   const existingIdx = data.team.findIndex((m) => m.id === member.id);
 
+  const mergedMember: CMSTeamMember =
+    existingIdx >= 0
+      ? { ...data.team[existingIdx], ...member }
+      : {
+          ...member,
+          credentials: Array.isArray(member.credentials) ? member.credentials : [],
+        };
+
   if (existingIdx >= 0) {
-    data.team[existingIdx] = { ...data.team[existingIdx], ...member };
+    data.team[existingIdx] = mergedMember;
   } else {
-    data.team.push(member);
+    data.team.push(mergedMember);
   }
   writeLocalData(data);
 
   if (hasDatabaseUrl()) {
+    const credentialsText = Array.isArray(mergedMember.credentials)
+      ? mergedMember.credentials.join('\n')
+      : mergedMember.bio || '';
+
+    try {
+      await prisma.siteSetting.upsert({
+        where: { key: 'cms_team_json' },
+        update: { value: JSON.stringify({ team: data.team }) },
+        create: { key: 'cms_team_json', value: JSON.stringify({ team: data.team }) },
+      });
+    } catch (err) {
+      console.warn('Prisma siteSetting team snapshot upsert failed:', err);
+    }
+
     try {
       await prisma.teamMember.upsert({
-        where: { id: member.id },
+        where: { id: mergedMember.id },
         update: {
-          name: member.name,
-          roleTitle: member.roleTitle,
-          organization: member.department,
-          bio: member.credentials.join('\n'),
-          malayalamBio: member.malayalamBio,
-          image: member.image,
-          order: member.order,
-          isHidden: member.isHidden,
-          category: member.category,
+          name: mergedMember.name,
+          roleTitle: mergedMember.roleTitle,
+          organization: mergedMember.department,
+          bio: credentialsText || mergedMember.bio || '',
+          malayalamBio: mergedMember.malayalamBio,
+          image: mergedMember.image,
+          order: mergedMember.order,
+          isHidden: Boolean(mergedMember.isHidden),
+          category: mergedMember.category || 'LEADERSHIP',
         },
         create: {
-          id: member.id,
-          name: member.name,
-          roleTitle: member.roleTitle,
-          organization: member.department,
-          bio: member.credentials.join('\n'),
-          malayalamBio: member.malayalamBio,
-          image: member.image,
-          order: member.order,
-          isHidden: member.isHidden,
-          category: member.category,
+          id: mergedMember.id,
+          name: mergedMember.name,
+          roleTitle: mergedMember.roleTitle,
+          organization: mergedMember.department,
+          bio: credentialsText || mergedMember.bio || '',
+          malayalamBio: mergedMember.malayalamBio,
+          image: mergedMember.image,
+          order: mergedMember.order,
+          isHidden: Boolean(mergedMember.isHidden),
+          category: mergedMember.category || 'LEADERSHIP',
         },
       });
     } catch (err) {
@@ -685,7 +815,7 @@ export async function saveTeamMember(member: CMSTeamMember): Promise<CMSTeamMemb
     }
   }
 
-  return member;
+  return mergedMember;
 }
 
 export async function deleteTeamMember(id: string): Promise<boolean> {
@@ -694,6 +824,15 @@ export async function deleteTeamMember(id: string): Promise<boolean> {
   writeLocalData(data);
 
   if (hasDatabaseUrl()) {
+    try {
+      await prisma.siteSetting.upsert({
+        where: { key: 'cms_team_json' },
+        update: { value: JSON.stringify({ team: data.team, deletedIds: [id] }) },
+        create: { key: 'cms_team_json', value: JSON.stringify({ team: data.team, deletedIds: [id] }) },
+      });
+    } catch (err) {
+      console.warn('Prisma siteSetting delete snapshot failed:', err);
+    }
     try {
       await prisma.teamMember.delete({ where: { id } });
     } catch (err) {

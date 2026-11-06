@@ -318,7 +318,7 @@ export default function TeamSection() {
   }, []);
 
   // Set default member for slide panel so transitions are seamless
-  const activeMember = selectedMember || team[0];
+  const activeMember = selectedMember || team[0] || INITIAL_TEAM[0];
   const mlActive = ML_TEAM[activeMember.id];
   const activeName = language === 'ml' && mlActive ? mlActive.name : activeMember.name;
   const activeRole = language === 'ml' && mlActive ? mlActive.role : activeMember.role;
