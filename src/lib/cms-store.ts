@@ -871,6 +871,104 @@ export async function saveTeamMember(member: CMSTeamMember): Promise<CMSTeamMemb
   return mergedMember;
 }
 
+export async function reorderTeamMembers(orderedIds: string[]): Promise<CMSTeamMember[]> {
+  const currentTeam = await getTeamMembers(true);
+  const byId = new Map<string, CMSTeamMember>(currentTeam.map((m) => [m.id, m]));
+
+  const ordered: CMSTeamMember[] = [];
+  const seen = new Set<string>();
+
+  for (const id of orderedIds) {
+    const member = byId.get(id);
+    if (member && !seen.has(id)) {
+      ordered.push(member);
+      seen.add(id);
+    }
+  }
+
+  // Append any remaining members not included in orderedIds to avoid accidental data loss
+  for (const member of currentTeam) {
+    if (!seen.has(member.id)) {
+      ordered.push(member);
+      seen.add(member.id);
+    }
+  }
+
+  const reorderedTeam: CMSTeamMember[] = ordered.map((member, index) => ({
+    ...member,
+    order: index + 1,
+  }));
+
+  const data = readLocalData();
+  data.team = reorderedTeam;
+  writeLocalData(data);
+
+  if (hasDatabaseUrl()) {
+    await ensureTeamDbTables();
+
+    let deletedIds: string[] = [];
+    try {
+      const existingSetting = await prisma.siteSetting.findUnique({
+        where: { key: 'cms_team_json' },
+      });
+      if (existingSetting?.value) {
+        const parsed = JSON.parse(existingSetting.value) as { deletedIds?: string[] };
+        if (Array.isArray(parsed.deletedIds)) {
+          deletedIds = parsed.deletedIds;
+        }
+      }
+    } catch (err) {
+      console.warn('Prisma siteSetting deletedIds read skipped:', err);
+    }
+
+    try {
+      await Promise.all(
+        reorderedTeam.map((member) => {
+          const credentialsText = Array.isArray(member.credentials)
+            ? member.credentials.join('\n')
+            : member.bio || '';
+
+          return prisma.teamMember.upsert({
+            where: { id: member.id },
+            update: {
+              order: member.order,
+              updatedAt: new Date(),
+            },
+            create: {
+              id: member.id,
+              name: member.name,
+              roleTitle: member.roleTitle,
+              organization: member.department,
+              bio: credentialsText || member.bio || '',
+              malayalamBio: member.malayalamBio,
+              image: member.image,
+              order: member.order,
+              isHidden: Boolean(member.isHidden),
+              category: member.category || 'LEADERSHIP',
+            },
+          });
+        })
+      );
+    } catch (err) {
+      console.warn('Prisma team reorder upsert failed:', err);
+    }
+
+    try {
+      const snapshotPayload =
+        deletedIds.length > 0 ? { team: reorderedTeam, deletedIds } : { team: reorderedTeam };
+      await prisma.siteSetting.upsert({
+        where: { key: 'cms_team_json' },
+        update: { value: JSON.stringify(snapshotPayload), updatedAt: new Date() },
+        create: { key: 'cms_team_json', value: JSON.stringify(snapshotPayload) },
+      });
+    } catch (err) {
+      console.warn('Prisma siteSetting team reorder snapshot failed:', err);
+    }
+  }
+
+  return reorderedTeam;
+}
+
 export async function deleteTeamMember(id: string): Promise<boolean> {
   const currentTeam = await getTeamMembers(true);
   const data = readLocalData();

@@ -26,7 +26,13 @@ import {
   FileText,
   Target,
   Sparkles,
-  HeartHandshake
+  HeartHandshake,
+  GripVertical,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  ArrowDown,
+  ArrowUpDown
 } from 'lucide-react';
 import type {
   CMSTeamMember,
@@ -116,6 +122,11 @@ export default function AdminDashboardPage() {
 
   // File Upload State
   const [uploadingImage, setUploadingImage] = useState(false);
+
+  // Team Reorder State
+  const [reorderingTeam, setReorderingTeam] = useState(false);
+  const [draggedMemberId, setDraggedMemberId] = useState<string | null>(null);
+  const [dragOverMemberId, setDragOverMemberId] = useState<string | null>(null);
 
   const showNotification = (type: 'success' | 'error', text: string) => {
     setStatusMessage({ type, text });
@@ -358,9 +369,13 @@ export default function AdminDashboardPage() {
       if (!res.ok) throw new Error('Failed to save team member');
 
       if (isNew) {
-        setTeam([...team, editingMember]);
+        setTeam([...team, editingMember].sort((a, b) => a.order - b.order));
       } else {
-        setTeam(team.map((m) => (m.id === editingMember.id ? editingMember : m)));
+        setTeam(
+          team
+            .map((m) => (m.id === editingMember.id ? editingMember : m))
+            .sort((a, b) => a.order - b.order)
+        );
       }
 
       setIsMemberModalOpen(false);
@@ -371,6 +386,101 @@ export default function AdminDashboardPage() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const persistTeamOrder = async (nextOrdered: CMSTeamMember[], previousTeam: CMSTeamMember[]) => {
+    const normalized = nextOrdered.map((member, idx) => ({
+      ...member,
+      order: idx + 1,
+    }));
+
+    setTeam(normalized);
+    setReorderingTeam(true);
+
+    try {
+      const res = await fetch('/api/admin/team', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderedIds: normalized.map((m) => m.id) }),
+      });
+
+      if (!res.ok) throw new Error('Reorder failed');
+      const data = await res.json();
+      if (Array.isArray(data.members)) {
+        setTeam(data.members);
+      }
+      showNotification('success', 'Leadership team display order updated.');
+    } catch {
+      setTeam(previousTeam);
+      showNotification('error', 'Failed to save leadership team order');
+    } finally {
+      setReorderingTeam(false);
+    }
+  };
+
+  const handleMoveTeamMember = async (fromIndex: number, toIndex: number) => {
+    if (
+      reorderingTeam ||
+      fromIndex === toIndex ||
+      fromIndex < 0 ||
+      toIndex < 0 ||
+      fromIndex >= team.length ||
+      toIndex >= team.length
+    ) {
+      return;
+    }
+
+    const previousTeam = [...team];
+    const nextTeam = [...team];
+    const [moved] = nextTeam.splice(fromIndex, 1);
+    nextTeam.splice(toIndex, 0, moved);
+
+    await persistTeamOrder(nextTeam, previousTeam);
+  };
+
+  const handleTeamDragStart = (e: React.DragEvent<HTMLDivElement>, memberId: string) => {
+    const target = e.target as HTMLElement | null;
+    if (reorderingTeam || target?.closest('button, select, input, textarea, a')) {
+      e.preventDefault();
+      return;
+    }
+    setDraggedMemberId(memberId);
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', memberId);
+  };
+
+  const handleTeamDragOver = (e: React.DragEvent<HTMLDivElement>, targetMemberId: string) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    if (draggedMemberId && draggedMemberId !== targetMemberId && dragOverMemberId !== targetMemberId) {
+      setDragOverMemberId(targetMemberId);
+    }
+  };
+
+  const handleTeamDragLeave = (e: React.DragEvent<HTMLDivElement>, targetMemberId: string) => {
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null) && dragOverMemberId === targetMemberId) {
+      setDragOverMemberId(null);
+    }
+  };
+
+  const handleTeamDrop = async (e: React.DragEvent<HTMLDivElement>, targetMemberId: string) => {
+    e.preventDefault();
+    const sourceId = draggedMemberId || e.dataTransfer.getData('text/plain');
+    setDraggedMemberId(null);
+    setDragOverMemberId(null);
+
+    if (!sourceId || sourceId === targetMemberId) return;
+
+    const fromIndex = team.findIndex((m) => m.id === sourceId);
+    const toIndex = team.findIndex((m) => m.id === targetMemberId);
+    if (fromIndex === -1 || toIndex === -1) return;
+
+    await handleMoveTeamMember(fromIndex, toIndex);
+  };
+
+  const handleTeamDragEnd = () => {
+    setDraggedMemberId(null);
+    setDragOverMemberId(null);
   };
 
   const handleToggleHideMember = async (member: CMSTeamMember) => {
@@ -1573,99 +1683,184 @@ export default function AdminDashboardPage() {
         {/* ================= TAB 06: TEAM ================= */}
         {activeTab === 'team' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {team.map((member) => (
-                <div
-                  key={member.id}
-                  className={`border bg-[#121212] p-6 flex flex-col justify-between transition-all ${
-                    member.isHidden ? 'border-dashed border-white/20 opacity-60' : 'border-white/10 hover:border-[#FF5C00]/50'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-start gap-4 mb-4">
-                      <div className="relative w-16 h-20 bg-neutral-900 border border-white/15 overflow-hidden shrink-0">
-                        <Image
-                          src={member.image || '/assets/team_founder_bw.jpg'}
-                          alt={member.name}
-                          fill
-                          className="object-cover grayscale"
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 font-mono bg-white/10 text-[#FF5C00] font-bold truncate">
-                            {member.badge || member.roleTitle}
-                          </span>
-                          <span className={`text-[9px] px-1.5 py-0.5 uppercase font-mono font-bold ${
-                            member.isHidden ? 'bg-amber-950 text-amber-300' : 'bg-emerald-950 text-emerald-300'
-                          }`}>
-                            {member.isHidden ? 'Hidden' : 'Live'}
-                          </span>
-                        </div>
-                        <h3 className="font-montserrat text-sm font-bold text-white uppercase mt-1 truncate">
-                          {member.name}
-                        </h3>
-                        <p className="font-raleway text-[11px] text-neutral-400 truncate mt-0.5">
-                          {member.roleTitle}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="font-raleway text-neutral-400 text-xs line-clamp-3 mb-4">
-                      {member.bio}
-                    </p>
-
-                    {member.malayalamBio && (
-                      <div className="text-[11px] text-neutral-500 font-sans line-clamp-2 mb-4 italic">
-                        {member.malayalamBio}
-                      </div>
-                    )}
-
-                    <div className="border-t border-white/10 pt-3 mb-4">
-                      <div className="text-[10px] font-montserrat uppercase tracking-wider text-neutral-500 font-bold mb-1">
-                        Credentials ({member.credentials.length})
-                      </div>
-                      <ul className="text-[11px] text-neutral-400 space-y-1 font-raleway line-clamp-2">
-                        {member.credentials.slice(0, 2).map((c, i) => (
-                          <li key={i} className="truncate">• {c}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
-                    <button
-                      onClick={() => handleToggleHideMember(member)}
-                      className="text-xs text-neutral-400 hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
-                      title={member.isHidden ? 'Make visible' : 'Hide from website'}
-                    >
-                      {member.isHidden ? <Eye size={14} className="text-amber-400" /> : <EyeOff size={14} />}
-                      <span>{member.isHidden ? 'Show' : 'Hide'}</span>
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => {
-                          setEditingMember({ ...member });
-                          setIsMemberModalOpen(true);
-                        }}
-                        className="px-2.5 py-1.5 bg-white/10 hover:bg-[#FF5C00] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
-                      >
-                        <Edit size={12} />
-                        <span>Edit</span>
-                      </button>
-
-                      <button
-                        onClick={() => handleDeleteMember(member.id, member.name)}
-                        className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
-                        title="Delete"
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  </div>
+            {/* Reorder Guidance & Status Strip */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 bg-[#121212] border border-white/10">
+              <div className="flex items-center gap-2.5 text-xs font-raleway text-neutral-300">
+                <ArrowUpDown size={14} className="text-[#FF5C00] shrink-0" />
+                <span>
+                  Drag and drop cards, use the arrow controls, or select a position number to reorder how leaders appear on the public website.
+                </span>
+              </div>
+              {reorderingTeam && (
+                <div className="flex items-center gap-2 text-[11px] font-montserrat uppercase tracking-wider text-[#FF5C00] font-bold shrink-0">
+                  <Loader2 size={13} className="animate-spin" />
+                  <span>Saving Order...</span>
                 </div>
-              ))}
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {team.map((member, index) => {
+                const isDragging = draggedMemberId === member.id;
+                const isDragOver = dragOverMemberId === member.id && draggedMemberId !== member.id;
+
+                return (
+                  <div
+                    key={member.id}
+                    draggable={!reorderingTeam}
+                    onDragStart={(e) => handleTeamDragStart(e, member.id)}
+                    onDragOver={(e) => handleTeamDragOver(e, member.id)}
+                    onDragLeave={(e) => handleTeamDragLeave(e, member.id)}
+                    onDrop={(e) => handleTeamDrop(e, member.id)}
+                    onDragEnd={handleTeamDragEnd}
+                    className={`border bg-[#121212] p-6 flex flex-col justify-between transition-all ${
+                      isDragging
+                        ? 'opacity-45 border-[#FF5C00]/60 scale-[0.99]'
+                        : isDragOver
+                        ? 'border-[#FF5C00] ring-1 ring-[#FF5C00]/60 bg-[#FF5C00]/5'
+                        : member.isHidden
+                        ? 'border-dashed border-white/20 opacity-60'
+                        : 'border-white/10 hover:border-[#FF5C00]/50'
+                    }`}
+                  >
+                    <div>
+                      {/* Reorder Toolbar */}
+                      <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+                        <div
+                          className="flex items-center gap-2 cursor-grab active:cursor-grabbing select-none"
+                          title="Drag card to reorder"
+                        >
+                          <GripVertical size={15} className="text-neutral-500 hover:text-[#FF5C00] transition-colors" />
+                          <label className="sr-only" htmlFor={`team-order-${member.id}`}>
+                            Display position for {member.name}
+                          </label>
+                          <select
+                            id={`team-order-${member.id}`}
+                            value={index}
+                            disabled={reorderingTeam}
+                            onChange={(e) => handleMoveTeamMember(index, Number(e.target.value))}
+                            className="bg-black/80 border border-white/15 hover:border-[#FF5C00] focus:border-[#FF5C00] focus:outline-none px-2 py-1 text-[10px] font-mono font-bold text-white uppercase cursor-pointer disabled:opacity-40"
+                            title="Jump to position"
+                          >
+                            {team.map((_, posIdx) => (
+                              <option key={posIdx} value={posIdx} className="bg-[#121212] text-white">
+                                #{String(posIdx + 1).padStart(2, '0')} / {String(team.length).padStart(2, '0')}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleMoveTeamMember(index, index - 1)}
+                            disabled={index === 0 || reorderingTeam}
+                            aria-label={`Move ${member.name} earlier`}
+                            title="Move earlier"
+                            className="p-1.5 border border-white/10 bg-black/60 text-neutral-300 hover:border-[#FF5C00] hover:text-white transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-neutral-300 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ArrowUp size={13} className="md:hidden" />
+                            <ArrowLeft size={13} className="hidden md:block" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleMoveTeamMember(index, index + 1)}
+                            disabled={index === team.length - 1 || reorderingTeam}
+                            aria-label={`Move ${member.name} later`}
+                            title="Move later"
+                            className="p-1.5 border border-white/10 bg-black/60 text-neutral-300 hover:border-[#FF5C00] hover:text-white transition-colors disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-neutral-300 cursor-pointer disabled:cursor-not-allowed"
+                          >
+                            <ArrowDown size={13} className="md:hidden" />
+                            <ArrowRight size={13} className="hidden md:block" />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className="relative w-16 h-20 bg-neutral-900 border border-white/15 overflow-hidden shrink-0">
+                          <Image
+                            src={member.image || '/assets/team_founder_bw.jpg'}
+                            alt={member.name}
+                            fill
+                            className="object-cover grayscale"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-1">
+                            <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 font-mono bg-white/10 text-[#FF5C00] font-bold truncate">
+                              {member.badge || member.roleTitle}
+                            </span>
+                            <span className={`text-[9px] px-1.5 py-0.5 uppercase font-mono font-bold ${
+                              member.isHidden ? 'bg-amber-950 text-amber-300' : 'bg-emerald-950 text-emerald-300'
+                            }`}>
+                              {member.isHidden ? 'Hidden' : 'Live'}
+                            </span>
+                          </div>
+                          <h3 className="font-montserrat text-sm font-bold text-white uppercase mt-1 truncate">
+                            {member.name}
+                          </h3>
+                          <p className="font-raleway text-[11px] text-neutral-400 truncate mt-0.5">
+                            {member.roleTitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="font-raleway text-neutral-400 text-xs line-clamp-3 mb-4">
+                        {member.bio}
+                      </p>
+
+                      {member.malayalamBio && (
+                        <div className="text-[11px] text-neutral-500 font-sans line-clamp-2 mb-4 italic">
+                          {member.malayalamBio}
+                        </div>
+                      )}
+
+                      <div className="border-t border-white/10 pt-3 mb-4">
+                        <div className="text-[10px] font-montserrat uppercase tracking-wider text-neutral-500 font-bold mb-1">
+                          Credentials ({member.credentials.length})
+                        </div>
+                        <ul className="text-[11px] text-neutral-400 space-y-1 font-raleway line-clamp-2">
+                          {member.credentials.slice(0, 2).map((c, i) => (
+                            <li key={i} className="truncate">• {c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
+                      <button
+                        onClick={() => handleToggleHideMember(member)}
+                        className="text-xs text-neutral-400 hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+                        title={member.isHidden ? 'Make visible' : 'Hide from website'}
+                      >
+                        {member.isHidden ? <Eye size={14} className="text-amber-400" /> : <EyeOff size={14} />}
+                        <span>{member.isHidden ? 'Show' : 'Hide'}</span>
+                      </button>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => {
+                            setEditingMember({ ...member });
+                            setIsMemberModalOpen(true);
+                          }}
+                          className="px-2.5 py-1.5 bg-white/10 hover:bg-[#FF5C00] text-white text-[11px] font-montserrat uppercase font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                        >
+                          <Edit size={12} />
+                          <span>Edit</span>
+                        </button>
+
+                        <button
+                          onClick={() => handleDeleteMember(member.id, member.name)}
+                          className="p-1.5 text-neutral-500 hover:text-red-400 transition-colors cursor-pointer"
+                          title="Delete"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
