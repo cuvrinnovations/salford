@@ -2,6 +2,41 @@
 
 import { useEffect, useRef } from 'react';
 
+interface WaveOptions {
+  count: number;
+  range: { x: number; y: number };
+  duration: { min: number; max: number }; // milliseconds
+  thickness: number;
+  strokeColor: string;
+  level: number; // fraction of hero height from bottom
+}
+
+const MOBILE_BREAKPOINT = 768;
+
+const getWaveOptions = (viewportWidth: number): WaveOptions => {
+  const isMobile = viewportWidth < MOBILE_BREAKPOINT;
+
+  if (isMobile) {
+    return {
+      count: 9,
+      range: { x: 12, y: 24 },
+      duration: { min: 1800, max: 3200 },
+      thickness: 4,
+      strokeColor: '#000000',
+      level: 0.08, // lower wave baseline on mobile
+    };
+  }
+
+  return {
+    count: 15,
+    range: { x: 20, y: 70 },
+    duration: { min: 1600, max: 2800 },
+    thickness: 6,
+    strokeColor: '#000000',
+    level: 0.15, // bottom 15% of viewport
+  };
+};
+
 export default function WaveAnimation() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -12,20 +47,12 @@ export default function WaveAnimation() {
     if (!ctx) return;
 
     let animId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const opt = {
-      count: 15,
-      range: { x: 20, y: 70 },
-      duration: { min: 25, max: 45 },
-      thickness: 6,
-      strokeColor: '#000000',
-      level: 0.15, // bottom 15% of viewport
-    };
+    let width = (canvas.width = canvas.clientWidth || window.innerWidth);
+    let height = (canvas.height = canvas.clientHeight || window.innerHeight);
+    let opt = getWaveOptions(width);
 
     const random = (min: number, max: number) => {
-      return Math.floor(Math.random() * (max - min + 1) + min);
+      return Math.random() * (max - min) + min;
     };
 
     // Quadratic easing in/out function for sine wave mesh
@@ -45,37 +72,42 @@ export default function WaveAnimation() {
       initialY = 0;
       targetX = 0;
       targetY = 0;
-      tick = 0;
+      elapsed = 0;
       duration = 0;
 
       constructor(pos: { x: number; y: number }) {
         this.anchorX = pos.x;
         this.anchorY = pos.y;
-        this.x = pos.x;
-        this.y = pos.y;
+        this.x = pos.x + random(-opt.range.x, opt.range.x);
+        this.y = pos.y + random(-opt.range.y, opt.range.y);
         this.setTarget();
+        this.elapsed = random(0, this.duration);
+        this.x = ease(this.elapsed, this.initialX, this.targetX - this.initialX, this.duration);
+        this.y = ease(this.elapsed, this.initialY, this.targetY - this.initialY, this.duration);
       }
 
       setTarget() {
         this.initialX = this.x;
         this.initialY = this.y;
-        this.targetX = this.anchorX + random(0, 2 * opt.range.x) - opt.range.x;
-        this.targetY = this.anchorY + random(0, 2 * opt.range.y) - opt.range.y;
-        this.tick = 0;
+        this.targetX = this.anchorX + random(-opt.range.x, opt.range.x);
+        this.targetY = this.anchorY + random(-opt.range.y, opt.range.y);
+        this.elapsed = 0;
         this.duration = random(opt.duration.min, opt.duration.max);
       }
 
-      update() {
+      update(dtMs: number) {
+        this.elapsed += dtMs;
         const dx = this.targetX - this.x;
         const dy = this.targetY - this.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (Math.abs(dist) <= 0.5 || this.tick >= this.duration) {
+        if (this.elapsed >= this.duration || dist <= 0.5) {
+          this.x = this.targetX;
+          this.y = this.targetY;
           this.setTarget();
         } else {
-          this.y = ease(this.tick, this.initialY, this.targetY - this.initialY, this.duration);
-          this.x = ease(this.tick, this.initialX, this.targetX - this.initialX, this.duration);
-          this.tick++;
+          this.y = ease(this.elapsed, this.initialY, this.targetY - this.initialY, this.duration);
+          this.x = ease(this.elapsed, this.initialX, this.targetX - this.initialX, this.duration);
         }
       }
     }
@@ -84,10 +116,10 @@ export default function WaveAnimation() {
 
     const initPoints = () => {
       points = [];
-      const totalPoints = opt.count + 2;
+      const totalPoints = opt.count + 3;
       const step = (width + 2 * opt.range.x) / (opt.count - 1);
 
-      for (let g = totalPoints; g > 0; g--) {
+      for (let g = 0; g < totalPoints; g++) {
         points.push(
           new Point({
             x: step * (g - 1) - opt.range.x,
@@ -95,27 +127,39 @@ export default function WaveAnimation() {
           })
         );
       }
-      // Reverse so points go left to right
-      points.reverse();
     };
 
     initPoints();
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const nextWidth = canvas.clientWidth || window.innerWidth;
+      const nextHeight = canvas.clientHeight || window.innerHeight;
+
+      // Ignore minor mobile address-bar height jitters when width is unchanged
+      if (nextWidth === width && Math.abs(nextHeight - height) < 80) {
+        return;
+      }
+
+      width = canvas.width = nextWidth;
+      height = canvas.height = nextHeight;
+      opt = getWaveOptions(width);
       initPoints();
     };
 
     window.addEventListener('resize', handleResize);
 
-    const render = () => {
+    let lastTime = performance.now();
+
+    const render = (now: number) => {
+      const dtMs = Math.min(Math.max(now - lastTime, 0), 50);
+      lastTime = now;
+
       ctx.clearRect(0, 0, width, height);
 
       // Update points
       for (let i = 0; i < points.length; i++) {
-        points[i].update();
+        points[i].update(dtMs);
       }
 
       // Draw quadratic curve wave filled with black downwards
@@ -134,8 +178,15 @@ export default function WaveAnimation() {
         }
 
         // Close path down to bottom corners and fill black
-        ctx.lineTo(width + opt.range.x + opt.thickness, height + opt.thickness);
-        ctx.lineTo(-opt.range.x - opt.thickness, height + opt.thickness);
+        const lastPoint = points[points.length - 1];
+        ctx.lineTo(
+          Math.max(width + opt.range.x, lastPoint.x) + opt.thickness,
+          height + opt.thickness
+        );
+        ctx.lineTo(
+          Math.min(-opt.range.x, points[0].x) - opt.thickness,
+          height + opt.thickness
+        );
         ctx.closePath();
         ctx.fillStyle = '#000000';
         ctx.fill();
@@ -145,7 +196,7 @@ export default function WaveAnimation() {
       animId = requestAnimationFrame(render);
     };
 
-    render();
+    animId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(animId);
